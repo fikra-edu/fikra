@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e6fd9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math Trainer">
+<title>Genius Math Trainer - 3 Days</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --ink:#14203a; --muted:#5b6b85;
+  --primary:#1e6fd9; --primary-d:#1558ad; --line:#d9e2f0;
+  --ok:#12813f; --ok-bg:#e6f6ec; --ok-line:#9ad9b0;
+  --bad:#b3261e; --bad-bg:#fdeceb; --bad-line:#f0a8a2;
+  --hint:#8a5300; --hint-bg:#fff6e3; --hint-line:#f0c66b;
+  --gold:#a97c00;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.5;
+  padding:0 0 28px 0;
+}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px}
+header.top{
+  background:linear-gradient(135deg,#1e6fd9,#2f9be0); color:#fff;
+  padding:16px 14px 14px 14px; border-radius:0 0 20px 20px;
+  box-shadow:0 4px 14px rgba(20,40,80,.15);
+}
+header.top h1{font-size:20px;margin:0 0 2px 0;font-weight:800;letter-spacing:.2px}
+header.top .sub{font-size:13.5px;opacity:.92}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(20,40,80,.07);border:1px solid #eaf0f8}
+h2{font-size:18px;margin:0 0 10px 0}
+h3{font-size:16px;margin:16px 0 8px 0}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:14px}
+button{font-family:inherit}
+.btn{
+  display:block;width:100%;border:none;border-radius:14px;
+  padding:16px 18px;font-size:18px;font-weight:700;
+  background:var(--primary);color:#fff;cursor:pointer;
+  min-height:56px;touch-action:manipulation;
+}
+.btn:active{background:var(--primary-d)}
+.btn.sec{background:#e8effa;color:var(--primary-d)}
+.btn.ghost{background:transparent;color:var(--primary-d);border:2px solid var(--line);font-weight:600}
+.btn.small{padding:12px 14px;font-size:16px;min-height:48px}
+.btn:disabled{opacity:.55}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.chip{display:inline-block;background:#eef3fb;color:#2a4a7a;border-radius:999px;padding:6px 11px;font-size:13px;margin:3px 4px 3px 0;font-weight:600}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.mid{background:var(--hint-bg);color:var(--hint)}
+.day{border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:#fff}
+.day.done{border-color:var(--ok-line);background:#fbfffc}
+.day.locked{opacity:.62;background:#f7f9fc}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day .dt{font-size:17px;font-weight:800}
+.day .dd{font-size:14px;color:var(--muted);margin:6px 0 12px 0}
+.badge{font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 10px;background:#eef3fb;color:#2a4a7a;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.lock{background:#eef1f6;color:#7b8798}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;gap:8px}
+.pbar{height:10px;background:#e3ebf7;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.pbar>i{display:block;height:100%;background:linear-gradient(90deg,#1e6fd9,#31a3e6);width:0%;transition:width .25s ease}
+.skilltag{font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#2a4a7a;background:#eaf1fb;display:inline-block;border-radius:8px;padding:5px 9px;margin-bottom:10px}
+.qtext{font-size:20px;font-weight:700;line-height:1.45;margin:6px 0 16px 0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:#fff;border:2px solid var(--line);border-radius:14px;
+  padding:14px;font-size:17.5px;font-weight:600;color:var(--ink);cursor:pointer;
+  min-height:58px;touch-action:manipulation;
+}
+.opt .lt{flex:0 0 30px;height:30px;border-radius:50%;background:#eef3fb;color:#2a4a7a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.opt.correct{border-color:var(--ok-line);background:var(--ok-bg);color:#0d5c2d}
+.opt.correct .lt{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad-line);background:var(--bad-bg);color:#8c1d17}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+.inputrow{display:flex;gap:10px;align-items:stretch}
+input[type=text]{
+  flex:1;font-size:22px;font-weight:700;padding:14px;border-radius:14px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);min-height:58px;width:100%;
+}
+input[type=text]:focus{outline:none;border-color:var(--primary)}
+.fb{border-radius:14px;padding:14px;margin-top:14px;border:2px solid}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.fb .fh{font-weight:800;font-size:16.5px;margin-bottom:6px}
+.fb.ok .fh{color:var(--ok)}
+.fb.bad .fh{color:var(--bad)}
+.fb .body{font-size:16px}
+.hintbox{background:var(--hint-bg);border:2px solid var(--hint-line);border-radius:14px;padding:13px;margin-top:12px;color:#5f3c00;font-size:16px}
+.hintbox b{color:var(--hint)}
+.actions{margin-top:16px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:#f7faff;border:1px solid #e4ecf9;border-radius:14px;padding:12px}
+.stat .n{font-size:24px;font-weight:800;line-height:1.2}
+.stat .l{font-size:13px;color:var(--muted)}
+.scorebig{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+table.log{width:100%;border-collapse:collapse;font-size:15px}
+table.log th,table.log td{padding:9px 6px;border-bottom:1px solid #e8eef8;text-align:center}
+table.log th{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+table.log td:first-child,table.log th:first-child{text-align:left}
+.diff.up{color:var(--ok);font-weight:800}
+.diff.down{color:var(--bad);font-weight:800}
+.diff.flat{color:var(--muted)}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI","Tahoma",Arial,sans-serif}
+.ar h3{font-size:17px;margin:0 0 8px 0}
+.ar .rep{white-space:pre-wrap;font-size:15.5px;line-height:1.85;background:#fbfcfe;border:1px solid #e6ecf6;border-radius:12px;padding:12px}
+.ar .rep b{color:#0f3d75}
+.notice{background:#fff8e6;border:2px solid #f0c66b;border-radius:14px;padding:12px;font-size:15px;color:#6b4700;margin:12px 0}
+svg{display:block;margin:6px auto 14px auto;max-width:100%;height:auto}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
+.divider{height:1px;background:#e8eef8;margin:16px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ---------- skills ---------- */
+var SKILLS = [
+  {id:"number-forms", en:"Number Forms", ar:"صيغ الأعداد"},
+  {id:"rounding", en:"Rounding", ar:"التقريب"},
+  {id:"properties-add", en:"Properties of Addition", ar:"خصائص الجمع"},
+  {id:"mass", en:"Mass", ar:"الكتلة"},
+  {id:"sub-regroup", en:"Subtraction with Regrouping", ar:"الطرح مع الاستلاف"},
+  {id:"multistep-wp", en:"Multistep Word Problems", ar:"مسائل كلامية متعددة الخطوات"},
+  {id:"estimation", en:"Estimation", ar:"التقدير"},
+  {id:"area", en:"Area", ar:"المساحة"},
+  {id:"area-complex", en:"Area (Complex Shapes)", ar:"مساحة الأشكال المركبة"},
+  {id:"mult-compare", en:"Multiplicative Comparison (Multistep)", ar:"المقارنة الضربية"},
+  {id:"gcf", en:"Greatest Common Factor", ar:"القاسم المشترك الأكبر"},
+  {id:"multiples", en:"Common Multiples", ar:"المضاعفات المشتركة"}
+];
+
+/* ---------- question bank: 5 per skill (day1 x2, day2 x1, day3 x2) ---------- */
+var BANK = [
+/* ===== 1. Number Forms ===== */
+{id:"nf1", skill:"number-forms", day:1, type:"mcq",
+ q:"Which is the expanded form of 5,408?",
+ options:["5,000 + 400 + 8","5,000 + 40 + 8","500 + 400 + 8","5,000 + 480"], answer:0,
+ hint:"Write the value of each digit: 5 is in the thousands place, 4 is in the hundreds place, 0 is in the tens place, 8 is in the ones place.",
+ exp:"5,408 has 5 thousands, 4 hundreds, 0 tens and 8 ones, so the expanded form is 5,000 + 400 + 8. The 0 tens place adds nothing, so we do not write it."},
+{id:"nf2", skill:"number-forms", day:1, type:"short",
+ q:"Write 7,000 + 200 + 60 + 3 in standard form.", answer:7263, unit:"",
+ hint:"Put the thousands digit first, then the hundreds, then the tens, then the ones.",
+ exp:"7,000 + 200 + 60 + 3 = 7,263. Each part tells you the digit of its place."},
+{id:"nf3", skill:"number-forms", day:2, type:"mcq",
+ q:"Which is the word form of 2,045?",
+ options:["two thousand, forty-five","two thousand, four hundred five","twenty thousand, forty-five","two hundred forty-five"], answer:0,
+ hint:"Say the thousands part first. The digit in the hundreds place is 0, so we do not say a hundreds word.",
+ exp:"2,045 = two thousand and forty-five. The 0 in the hundreds place means there is no hundreds word. 2,405 would be two thousand, four hundred five."},
+{id:"nf4", skill:"number-forms", day:3, type:"mcq",
+ q:"Which number has 6 in the tens place?",
+ options:["4,360","4,630","6,430","3,406"], answer:0,
+ hint:"The tens place is the second digit from the right: hundreds is third, thousands is fourth.",
+ exp:"In 4,360 the digits from the right are 0 ones, 6 tens, 3 hundreds, 4 thousands. In 4,630 the 6 is in the hundreds place, and in 3,406 it is in the ones place."},
+{id:"nf5", skill:"number-forms", day:3, type:"mcq",
+ q:"Which shows 3,000 + 90 + 7 in standard form?",
+ options:["3,097","397","3,907","3,970"], answer:0,
+ hint:"There is no hundreds part, so the hundreds digit is 0.",
+ exp:"3,000 + 90 + 7 = 3,097. The empty hundreds place is written as 0."},
+
+/* ===== 2. Rounding ===== */
+{id:"rd1", skill:"rounding", day:1, type:"mcq",
+ q:"Round 4,672 to the nearest hundred.",
+ options:["4,700","4,600","5,000","4,670"], answer:0,
+ hint:"To round to the nearest hundred, look only at the tens digit. Here the tens digit is 7, which is 5 or more, so the hundreds digit goes up.",
+ exp:"The tens digit is 7, so round up: 4,672 becomes 4,700. If the tens digit were 4 or less, it would stay 4,600."},
+{id:"rd2", skill:"rounding", day:1, type:"short",
+ q:"Round 3,485 to the nearest thousand.", answer:3000, unit:"",
+ hint:"Look at the hundreds digit. It is 4, which is less than 5, so the thousands digit stays the same.",
+ exp:"The hundreds digit is 4, which is less than 5, so 3,485 rounds down to 3,000."},
+{id:"rd3", skill:"rounding", day:2, type:"mcq",
+ q:"Which number rounds to 4,000 when rounded to the nearest thousand?",
+ options:["3,512","3,489","4,501","2,950"], answer:0,
+ hint:"A number rounds to 4,000 if it is from 3,500 up to 4,499.",
+ exp:"3,512 has a 5 in the hundreds place, so it rounds up to 4,000. 3,489 rounds to 3,000, 4,501 rounds to 5,000 and 2,950 rounds to 3,000."},
+{id:"rd4", skill:"rounding", day:3, type:"mcq",
+ q:"Round 28,365 to the nearest thousand.",
+ options:["28,000","28,400","29,000","28,300"], answer:0,
+ hint:"Look at the hundreds digit only: it is 3.",
+ exp:"The hundreds digit is 3, which is less than 5, so 28,365 rounds down to 28,000."},
+{id:"rd5", skill:"rounding", day:3, type:"short",
+ q:"Round 6,751 to the nearest hundred.", answer:6800, unit:"",
+ hint:"Look at the tens digit. It is 5, so the hundreds digit goes up from 7 to 8.",
+ exp:"The tens digit is 5, so round up: 6,751 becomes 6,800."},
+
+/* ===== 3. Properties of Addition ===== */
+{id:"pa1", skill:"properties-add", day:1, type:"mcq",
+ q:"17 + 25 = 25 + ___ . Which number completes the sentence?",
+ options:["17","25","8","42"], answer:0,
+ hint:"This is the commutative property: you can change the order of the addends and the sum stays the same.",
+ exp:"Commutative property of addition: 17 + 25 = 25 + 17. Only the order changes, so the missing addend is 17."},
+{id:"pa2", skill:"properties-add", day:1, type:"mcq",
+ q:"(12 + 8) + 15 = 12 + (___ + 15). Which number completes the sentence?",
+ options:["8","12","15","35"], answer:0,
+ hint:"This is the associative property: only the grouping changes, the numbers and their order stay the same.",
+ exp:"Associative property of addition: (12 + 8) + 15 = 12 + (8 + 15). The same three addends are grouped in a different way, so the missing number is 8."},
+{id:"pa3", skill:"properties-add", day:2, type:"mcq",
+ q:"Which property does 46 + 0 = 46 show?",
+ options:["Identity property of addition","Commutative property of addition","Associative property of addition","Distributive property"], answer:0,
+ hint:"What happens to a number when you add zero to it?",
+ exp:"Adding 0 does not change the number, and that is the identity property of addition: 46 + 0 = 46."},
+{id:"pa4", skill:"properties-add", day:3, type:"mcq",
+ q:"Which sentence shows the associative property of addition?",
+ options:["(9 + 4) + 6 = 9 + (4 + 6)","9 + 4 = 4 + 9","9 + 0 = 9","9 + 4 = 13"], answer:0,
+ hint:"The associative property changes the grouping with brackets, not the order.",
+ exp:"(9 + 4) + 6 = 9 + (4 + 6) keeps the same addends in the same order and only moves the brackets, so it shows the associative property. 9 + 4 = 4 + 9 shows the commutative property."},
+{id:"pa5", skill:"properties-add", day:3, type:"short",
+ q:"Use the commutative property: 38 + 62 = 62 + ___ . Type the missing number only.", answer:38, unit:"",
+ hint:"The commutative property swaps the two addends.",
+ exp:"By the commutative property, 38 + 62 = 62 + 38, so the missing number is 38."},
+
+/* ===== 4. Mass ===== */
+{id:"ms1", skill:"mass", day:1, type:"short",
+ q:"How many grams are in 3 kilograms?", answer:3000, unit:"g",
+ hint:"1 kilogram = 1,000 grams.",
+ exp:"1 kg = 1,000 g, so 3 kg = 3 x 1,000 = 3,000 g."},
+{id:"ms2", skill:"mass", day:1, type:"mcq",
+ q:"Which is the same as 2,500 grams?",
+ options:["2 kg 500 g","25 kg","2 kg 50 g","250 kg"], answer:0,
+ hint:"Every 1,000 grams makes 1 kilogram. How many full thousands are in 2,500?",
+ exp:"2,500 g = 2,000 g + 500 g = 2 kg 500 g. Dividing by 1,000 gives 2 kg with 500 g left over."},
+{id:"ms3", skill:"mass", day:2, type:"mcq",
+ q:"A bag of rice has a mass of 2 kg. A bag of sugar has a mass of 1,500 g. What is the total mass in grams?",
+ options:["3,500 g","2,150 g","350 g","3,050 g"], answer:0,
+ hint:"Change the kilograms to grams first, then add.",
+ exp:"2 kg = 2,000 g. 2,000 + 1,500 = 3,500 g. You cannot add kilograms to grams before changing them to the same unit."},
+{id:"ms4", skill:"mass", day:3, type:"mcq",
+ q:"Which has the greater mass: 1,200 g or 1 kg?",
+ options:["1,200 g","1 kg","They are equal","You cannot compare them"], answer:0,
+ hint:"Change 1 kg into grams.",
+ exp:"1 kg = 1,000 g, and 1,200 g is more than 1,000 g, so 1,200 g is greater."},
+{id:"ms5", skill:"mass", day:3, type:"short",
+ q:"A sack has a mass of 4 kg 250 g. What is that in grams?", answer:4250, unit:"g",
+ hint:"Change the 4 kg into grams, then add the 250 g.",
+ exp:"4 kg = 4,000 g, and 4,000 + 250 = 4,250 g."},
+
+/* ===== 5. Subtraction with Regrouping ===== */
+{id:"sr1", skill:"sub-regroup", day:1, type:"short",
+ q:"5,000 - 2,468 = ?", answer:2532, unit:"",
+ hint:"You cannot take 8 from 0, so regroup from the thousands. The 5,000 becomes 4 thousands, 9 hundreds, 9 tens and 10 ones.",
+ exp:"Regroup the zeros first: 5,000 becomes 4,999 + 1. Then 4,999 - 2,468 = 2,531, and 2,531 + 1 = 2,532. Check: 2,532 + 2,468 = 5,000."},
+{id:"sr2", skill:"sub-regroup", day:1, type:"mcq",
+ q:"4,302 - 1,785 = ?",
+ options:["2,517","2,617","2,527","3,517"], answer:0,
+ hint:"Start from the ones: 2 minus 5 needs regrouping from the tens, and the tens is 0, so you must go to the hundreds.",
+ exp:"Regroup 4,302 as 3 thousands, 12 hundreds, 9 tens and 12 ones. Then 12 - 5 = 7 ones, 9 - 8 = 1 ten, 12 - 7 = 5 hundreds, 3 - 1 = 2 thousands, giving 2,517."},
+{id:"sr3", skill:"sub-regroup", day:2, type:"short",
+ q:"6,005 - 3,478 = ?", answer:2527, unit:"",
+ hint:"The tens and hundreds are zeros. Regroup from the thousands first.",
+ exp:"6,005 = 5,999 + 6. Then 5,999 - 3,478 = 2,521, and 2,521 + 6 = 2,527. Check: 2,527 + 3,478 = 6,005."},
+{id:"sr4", skill:"sub-regroup", day:3, type:"mcq",
+ q:"3,040 - 1,276 = ?",
+ options:["1,764","1,864","2,236","1,774"], answer:0,
+ hint:"The ones digit is 0, so you need to regroup from the tens and then the hundreds.",
+ exp:"Regroup 3,040 as 2 thousands, 9 hundreds, 13 tens and 10 ones. Then 10 - 6 = 4, 13 - 7 = 6, 9 - 2 = 7, 2 - 1 = 1, giving 1,764."},
+{id:"sr5", skill:"sub-regroup", day:3, type:"short",
+ q:"8,002 - 4,567 = ?", answer:3435, unit:"",
+ hint:"The tens and ones are zeros. Regroup from the thousands first.",
+ exp:"8,002 = 7,999 + 3. Then 7,999 - 4,567 = 3,432, and 3,432 + 3 = 3,435. Check: 3,435 + 4,567 = 8,002."},
+
+/* ===== 6. Multistep Word Problems ===== */
+{id:"mw1", skill:"multistep-wp", day:1, type:"mcq",
+ q:"Sara had 240 stickers. She gave 45 to her brother and shared the rest equally among 3 friends. How many stickers did each friend get?",
+ options:["65","80","195","60"], answer:0,
+ hint:"Two steps: first find the rest after the 45, then divide that by 3.",
+ exp:"240 - 45 = 195 stickers left. 195 / 3 = 65, so each friend got 65 stickers. 80 is 240 / 3, which forgets the 45 she gave away."},
+{id:"mw2", skill:"multistep-wp", day:1, type:"short",
+ q:"A baker made 8 trays with 12 cookies on each tray. He sold 34 cookies. How many cookies are left?", answer:62, unit:"cookies",
+ hint:"Multiply to find the total number of cookies, then subtract what he sold.",
+ exp:"8 x 12 = 96 cookies. 96 - 34 = 62 cookies left."},
+{id:"mw3", skill:"multistep-wp", day:2, type:"mcq",
+ q:"Ali saved 35 pounds every week for 6 weeks. Then he spent 80 pounds. How much money does he have left?",
+ options:["130 pounds","210 pounds","290 pounds","115 pounds"], answer:0,
+ hint:"Multiply the weekly amount by the number of weeks first, then subtract what he spent.",
+ exp:"35 x 6 = 210 pounds saved. 210 - 80 = 130 pounds left."},
+{id:"mw4", skill:"multistep-wp", day:3, type:"short",
+ q:"There are 5 buses with 45 students in each bus. 12 students go home by car. How many students are still on the buses?", answer:213, unit:"students",
+ hint:"Find the total number of students first.",
+ exp:"5 x 45 = 225 students. 225 - 12 = 213 students still on the buses."},
+{id:"mw5", skill:"multistep-wp", day:3, type:"mcq",
+ q:"Mona bought 4 packs of pencils with 9 pencils in each pack. She gave 7 pencils to her sister. How many pencils does she have left?",
+ options:["29","36","43","27"], answer:0,
+ hint:"Multiply first, then subtract.",
+ exp:"4 x 9 = 36 pencils. 36 - 7 = 29 pencils left."},
+
+/* ===== 7. Estimation ===== */
+{id:"es1", skill:"estimation", day:1, type:"mcq",
+ q:"Which is the best estimate of 398 + 205 by rounding each number to the nearest hundred?",
+ options:["600","500","700","603"], answer:0,
+ hint:"Round each number first: 398 is close to 400, and 205 is close to 200.",
+ exp:"398 rounds to 400 and 205 rounds to 200, so the estimate is 400 + 200 = 600. The exact answer is 603, and 600 is the estimate closest to it."},
+{id:"es2", skill:"estimation", day:1, type:"short",
+ q:"Estimate 612 - 187 by rounding each number to the nearest hundred.", answer:400, unit:"",
+ hint:"612 is close to 600. 187 is close to 200.",
+ exp:"612 rounds to 600 and 187 rounds to 200, so the estimate is 600 - 200 = 400. The exact answer is 425."},
+{id:"es3", skill:"estimation", day:2, type:"mcq",
+ q:"Which is the best estimate of 48 x 3 by rounding 48 to the nearest ten?",
+ options:["150","120","160","144"], answer:0,
+ hint:"48 is closer to 50 than to 40.",
+ exp:"48 rounds to 50, and 50 x 3 = 150. The exact answer is 144, so 150 is a good estimate."},
+{id:"es4", skill:"estimation", day:3, type:"mcq",
+ q:"Which is the best estimate of 297 + 503?",
+ options:["800","700","900","796"], answer:0,
+ hint:"Round each number to the nearest hundred.",
+ exp:"297 rounds to 300 and 503 rounds to 500, so the estimate is 800. The exact answer is 800 too."},
+{id:"es5", skill:"estimation", day:3, type:"short",
+ q:"Estimate 1,980 + 3,050 by rounding each number to the nearest thousand.", answer:5000, unit:"",
+ hint:"1,980 is close to 2,000. 3,050 is close to 3,000.",
+ exp:"1,980 rounds to 2,000 and 3,050 rounds to 3,000, so the estimate is 5,000. The exact answer is 5,030."},
+
+/* ===== 8. Area ===== */
+{id:"ar1", skill:"area", day:1, type:"short",
+ q:"A rectangle is 6 cm long and 4 cm wide. What is its area in square centimetres?", answer:24, unit:"cm²",
+ hint:"Area of a rectangle = length x width.",
+ exp:"6 x 4 = 24, so the area is 24 square centimetres (24 cm²)."},
+{id:"ar2", skill:"area", day:1, type:"mcq",
+ q:"A square has a side of 7 cm. What is its area?",
+ options:["49 cm²","28 cm²","14 cm²","21 cm²"], answer:0,
+ hint:"A square has four equal sides, so area = side x side.",
+ exp:"7 x 7 = 49, so the area is 49 cm². 28 cm is the perimeter, not the area."},
+{id:"ar3", skill:"area", day:2, type:"mcq",
+ q:"A rectangle has an area of 36 m² and a length of 9 m. What is its width?",
+ options:["4 m","6 m","27 m","45 m"], answer:0,
+ hint:"Width = area / length.",
+ exp:"36 / 9 = 4, so the width is 4 m. Check: 9 x 4 = 36 m²."},
+{id:"ar4", skill:"area", day:3, type:"short",
+ q:"A rectangle is 12 cm long and 5 cm wide. What is its area in square centimetres?", answer:60, unit:"cm²",
+ hint:"Multiply the length by the width.",
+ exp:"12 x 5 = 60, so the area is 60 cm²."},
+{id:"ar5", skill:"area", day:3, type:"mcq",
+ q:"The area of a rectangle is 24 cm² and its width is 3 cm. What is its length?",
+ options:["8 cm","21 cm","7 cm","72 cm"], answer:0,
+ hint:"Length = area / width.",
+ exp:"24 / 3 = 8, so the length is 8 cm. Check: 8 x 3 = 24 cm²."},
+
+/* ===== 9. Area of Complex Shapes ===== */
+{id:"ac1", skill:"area-complex", day:1, type:"mcq",
+ q:"A shape is made of two rectangles: one is 6 cm by 2 cm, and the other is 3 cm by 4 cm. What is the total area of the shape?",
+ options:["24 cm²","20 cm²","15 cm²","36 cm²"], answer:0,
+ hint:"Find the area of each rectangle on its own, then add the two areas.",
+ exp:"First rectangle: 6 x 2 = 12 cm². Second rectangle: 3 x 4 = 12 cm². Total: 12 + 12 = 24 cm²."},
+{id:"ac2", skill:"area-complex", day:1, type:"short",
+ q:"An L-shaped garden is made of a rectangle 8 m by 3 m and a rectangle 4 m by 2 m. What is the total area in square metres?", answer:32, unit:"m²",
+ hint:"Split the L into the two rectangles you already have, find each area, then add.",
+ exp:"8 x 3 = 24 m² and 4 x 2 = 8 m². Total area = 24 + 8 = 32 m²."},
+{id:"ac3", skill:"area-complex", day:2, type:"mcq",
+ q:"A shape is made of a rectangle 5 cm by 4 cm and a rectangle 2 cm by 3 cm. What is the total area?",
+ options:["26 cm²","20 cm²","14 cm²","30 cm²"], answer:0,
+ hint:"Two areas, then one addition.",
+ exp:"5 x 4 = 20 cm² and 2 x 3 = 6 cm². Total = 20 + 6 = 26 cm²."},
+{id:"ac4", skill:"area-complex", day:3, type:"mcq",
+ q:"A room is 9 m by 4 m. A square of 2 m by 2 m is cut out of one corner. What is the area of the shape that is left?",
+ options:["32 m²","36 m²","34 m²","40 m²"], answer:0,
+ hint:"Find the area of the whole room first, then subtract the area of the square.",
+ exp:"Whole room: 9 x 4 = 36 m². The square corner: 2 x 2 = 4 m². What is left: 36 - 4 = 32 m².",
+ svg:"<svg viewBox='0 0 270 132' width='270' height='132' role='img' aria-label='a 9 by 4 rectangle with a 2 by 2 square cut out of the top right corner'><polygon points='10,10 164,10 164,54 208,54 208,98 10,98' fill='#e8f1fd' stroke='#1e6fd9' stroke-width='2.5'/><text x='86' y='120' font-size='13' fill='#1558ad' font-family='sans-serif'>9 m</text><text x='214' y='60' font-size='13' fill='#1558ad' font-family='sans-serif'>4 m</text><text x='166' y='34' font-size='11' fill='#b3261e' font-family='sans-serif'>cut</text></svg>"},
+{id:"ac5", skill:"area-complex", day:3, type:"short",
+ q:"A shape is made of a rectangle 7 cm by 3 cm and a rectangle 2 cm by 5 cm. What is the total area in square centimetres?", answer:31, unit:"cm²",
+ hint:"Multiply inside each rectangle first, then add.",
+ exp:"7 x 3 = 21 cm² and 2 x 5 = 10 cm². Total = 21 + 10 = 31 cm²."},
+
+/* ===== 10. Multiplicative Comparison (Multistep) ===== */
+{id:"mc1", skill:"mult-compare", day:1, type:"short",
+ q:"Ahmed has 7 marbles. Omar has 4 times as many marbles as Ahmed. How many marbles do they have altogether?", answer:35, unit:"marbles",
+ hint:"First find how many Omar has (7 x 4), then add Ahmed's 7.",
+ exp:"Omar has 7 x 4 = 28 marbles. Together: 28 + 7 = 35 marbles."},
+{id:"mc2", skill:"mult-compare", day:1, type:"mcq",
+ q:"A red rope is 6 m long. A blue rope is 3 times as long as the red rope. How much longer is the blue rope than the red rope?",
+ options:["12 m","18 m","6 m","24 m"], answer:0,
+ hint:"The blue rope is 6 x 3. Then subtract the length of the red rope.",
+ exp:"Blue rope: 6 x 3 = 18 m. Difference: 18 - 6 = 12 m. 18 m is the whole blue rope, but the question asks how much longer it is."},
+{id:"mc3", skill:"mult-compare", day:2, type:"mcq",
+ q:"Sara read 12 pages. Hana read 5 times as many pages as Sara, then read 4 more pages. How many pages did Hana read?",
+ options:["64","60","21","16"], answer:0,
+ hint:"Multiply first (12 x 5), then add the extra 4 pages.",
+ exp:"12 x 5 = 60 pages, then 60 + 4 = 64 pages. 60 forgets the 4 extra pages."},
+{id:"mc4", skill:"mult-compare", day:3, type:"short",
+ q:"A small box has 9 books. A big box has 6 times as many books as the small box. How many books are in both boxes together?", answer:63, unit:"books",
+ hint:"Find the big box first (9 x 6), then add the small box.",
+ exp:"Big box: 9 x 6 = 54 books. Together: 54 + 9 = 63 books."},
+{id:"mc5", skill:"mult-compare", day:3, type:"mcq",
+ q:"Karim has 8 stamps. Nour has 4 times as many stamps as Karim. How many more stamps does Nour have than Karim?",
+ options:["24","32","12","40"], answer:0,
+ hint:"Find how many Nour has, then subtract Karim's 8.",
+ exp:"Nour: 8 x 4 = 32 stamps. 32 - 8 = 24 more stamps."},
+
+/* ===== 11. Greatest Common Factor ===== */
+{id:"gc1", skill:"gcf", day:1, type:"short",
+ q:"What is the greatest common factor of 12 and 18?", answer:6, unit:"",
+ hint:"List the factors of each number: 12: 1,2,3,4,6,12 and 18: 1,2,3,6,9,18. Pick the greatest one in both lists.",
+ exp:"The common factors of 12 and 18 are 1, 2, 3 and 6, so the greatest common factor is 6."},
+{id:"gc2", skill:"gcf", day:1, type:"mcq",
+ q:"What is the greatest common factor of 16 and 24?",
+ options:["8","4","2","48"], answer:0,
+ hint:"Factors of 16: 1, 2, 4, 8, 16. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24.",
+ exp:"The common factors are 1, 2, 4 and 8, so the greatest common factor is 8. 48 is the least common multiple, not the greatest common factor."},
+{id:"gc3", skill:"gcf", day:2, type:"mcq",
+ q:"What is the greatest common factor of 20 and 30?",
+ options:["10","5","2","60"], answer:0,
+ hint:"Factors of 20: 1, 2, 4, 5, 10, 20. Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30.",
+ exp:"The common factors are 1, 2, 5 and 10, so the greatest common factor is 10."},
+{id:"gc4", skill:"gcf", day:3, type:"short",
+ q:"What is the greatest common factor of 9 and 15?", answer:3, unit:"",
+ hint:"Factors of 9: 1, 3, 9. Factors of 15: 1, 3, 5, 15.",
+ exp:"The common factors of 9 and 15 are 1 and 3, so the greatest common factor is 3."},
+{id:"gc5", skill:"gcf", day:3, type:"mcq",
+ q:"What is the greatest common factor of 24 and 36?",
+ options:["12","6","4","72"], answer:0,
+ hint:"Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+ exp:"The common factors are 1, 2, 3, 4, 6 and 12, so the greatest common factor is 12."},
+
+/* ===== 12. Common Multiples ===== */
+{id:"cm1", skill:"multiples", day:1, type:"mcq",
+ q:"What is the least common multiple of 3 and 4?",
+ options:["12","7","24","6"], answer:0,
+ hint:"List the multiples: 3, 6, 9, 12, 15 ... and 4, 8, 12, 16 ... Find the first number in both lists.",
+ exp:"Multiples of 3: 3, 6, 9, 12 ... Multiples of 4: 4, 8, 12 ... The first common multiple is 12."},
+{id:"cm²", skill:"multiples", day:1, type:"short",
+ q:"What is the least common multiple of 6 and 8?", answer:24, unit:"",
+ hint:"Multiples of 6: 6, 12, 18, 24 ... Multiples of 8: 8, 16, 24 ...",
+ exp:"Multiples of 6: 6, 12, 18, 24. Multiples of 8: 8, 16, 24. The least common multiple is 24. Note that 6 x 8 = 48 is a common multiple but not the least one."},
+{id:"cm3", skill:"multiples", day:2, type:"mcq",
+ q:"Which number is a common multiple of 2 and 5?",
+ options:["20","15","12","25"], answer:0,
+ hint:"A common multiple of 2 and 5 must be even and end in 0 or 5.",
+ exp:"20 is even and ends in 0, so it is a multiple of both 2 and 5. 15 and 25 are not even, and 12 does not end in 0 or 5."},
+{id:"cm4", skill:"multiples", day:3, type:"short",
+ q:"What is the least common multiple of 4 and 10?", answer:20, unit:"",
+ hint:"Multiples of 4: 4, 8, 12, 16, 20 ... Multiples of 10: 10, 20 ...",
+ exp:"Multiples of 4: 4, 8, 12, 16, 20. Multiples of 10: 10, 20. The least common multiple is 20."},
+{id:"cm5", skill:"multiples", day:3, type:"mcq",
+ q:"Which list shows common multiples of 3 and 6?",
+ options:["6, 12, 18","3, 9, 15","6, 9, 12","12, 15, 18"], answer:0,
+ hint:"Every common multiple must be a multiple of 6 as well as a multiple of 3.",
+ exp:"6, 12 and 18 are all multiples of 6, and every multiple of 6 is also a multiple of 3. 3, 9 and 15 are not multiples of 6."}
+];
+
+/* ================= app ================= */
+var LS_KEY = "genius_math_3day_v1";
+var store = null;
+var storageOK = true;
+var run = null;
+
+function emptyStore(){ return {results:{}, sessions:[]}; }
+function loadStore(){
+  if(store) return store;
+  try{
+    var raw = window.localStorage.getItem(LS_KEY);
+    store = raw ? JSON.parse(raw) : emptyStore();
+  }catch(e){ storageOK = false; store = emptyStore(); }
+  if(!store || typeof store !== "object") store = emptyStore();
+  if(!store.results) store.results = {};
+  if(!store.sessions) store.sessions = [];
+  return store;
+}
+function saveStore(){
+  try{ window.localStorage.setItem(LS_KEY, JSON.stringify(store)); }
+  catch(e){ storageOK = false; }
+}
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function skillById(id){
+  for(var i=0;i<SKILLS.length;i++){ if(SKILLS[i].id===id) return SKILLS[i]; }
+  return {id:id, en:id, ar:id};
+}
+function skillOrder(id){
+  for(var i=0;i<SKILLS.length;i++){ if(SKILLS[i].id===id) return i; }
+  return 99;
+}
+function findQ(id){
+  for(var i=0;i<BANK.length;i++){ if(BANK[i].id===id) return BANK[i]; }
+  return null;
+}
+function sortBySkill(a,b){ return skillOrder(a.skill)-skillOrder(b.skill); }
+
+/* ---------- plan builders ---------- */
+function day1List(){ return BANK.filter(function(q){ return q.day===1; }).sort(sortBySkill); }
+function day2Repeats(){
+  var st = loadStore();
+  var out = [];
+  for(var id in st.results){
+    var r = st.results[id];
+    if(r && r.day === 1 && r.status !== "first"){
+      var q = findQ(id);
+      if(q) out.push(q);
+    }
+  }
+  return out.sort(sortBySkill);
+}
+function day2New(){ return BANK.filter(function(q){ return q.day===2; }).sort(sortBySkill); }
+function day3List(){ return BANK.filter(function(q){ return q.day===3; }).sort(sortBySkill); }
+
+function latestSession(day){
+  var st = loadStore();
+  for(var i=st.sessions.length-1;i>=0;i--){ if(st.sessions[i].day===day) return st.sessions[i]; }
+  return null;
+}
+function sessionsSorted(){
+  return loadStore().sessions.slice().sort(function(a,b){ return a.ts-b.ts; });
+}
+
+/* ---------- rendering helpers ---------- */
+function el(html){
+  var app = document.getElementById("app");
+  app.innerHTML = html;
+  window.scrollTo(0,0);
+}
+function topBar(title, sub, backFn){
+  return '<header class="top"><div class="wrap" style="padding:0">'+
+    (backFn? '<div style="margin-bottom:6px"><button class="btn ghost small" style="width:auto;padding:6px 12px;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.5);font-size:14px" onclick="'+backFn+'">&larr; Back</button></div>':'')+
+    '<h1>'+esc(title)+'</h1><div class="sub">'+sub+'</div></div></header>';
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  var st = loadStore();
+  var d1 = latestSession(1), d2 = latestSession(2), d3 = latestSession(3);
+  var last = st.sessions.length ? st.sessions[st.sessions.length-1] : null;
+
+  var h = topBar("Genius Math Trainer", "3-day plan &middot; Grade 4 &middot; 12 skills from the Dec 19 parent report");
+
+  h += '<div class="wrap">';
+
+  if(!storageOK){
+    h += '<div class="notice">Saving is turned off in this browser view, so the results will disappear when you close the page. Open the file in Chrome to keep the log.</div>';
+  }
+
+  h += dayCard(1, "Day 1: Review and practise", "24 questions, 2 for each of the 12 skills. Every answer gets an explanation.", d1, true);
+  h += dayCard(2, "Day 2: Fix and extend", day2Desc(d2), d2, !!d1);
+  h += dayCard(3, "Day 3: Full test", "24 new questions, 2 for each skill. At the end you see the change from Day 1.", d3, !!d1);
+
+  h += '<div class="row" style="margin-top:6px">';
+  h += '<button class="btn sec" onclick="renderLog()">Results log</button>';
+  h += '<button class="btn sec" onclick="renderReportPicker()">Parent report</button>';
+  h += '</div>';
+
+  h += '<div class="card"><h2>The 12 skills</h2>';
+  h += skillChips(last);
+  h += '<p class="muted" style="margin-bottom:0">Green: solved on the first try. Orange: needed a hint. Red: still needs work.</p></div>';
+
+  h += '<div class="card"><h2>How it works</h2>';
+  h += '<p class="muted" style="margin-top:0">Day 1: review each weak skill, 2 questions each, with an explanation after every answer. Day 2: the questions you did not solve on the first try, plus new questions on the same skills. Day 3: a full test, then the log compares the three days.</p></div>';
+  h += '<div class="foot">Works offline. Results are saved on this device only.</div>';
+  h += '</div>';
+  el(h);
+}
+
+function day2Desc(sess){
+  var rep = day2Repeats().length;
+  if(!sess) return "Repeats of the questions you did not solve on the first try in Day 1, plus 12 new questions on the same skills.";
+  return (rep? rep+" repeat questions" : "No repeats needed") + " plus 12 new questions on the same skills.";
+}
+
+function skillChips(sess){
+  if(!sess) return SKILLS.map(function(s){ return '<span class="chip">'+esc(s.en)+'</span>'; }).join("");
+  return SKILLS.map(function(s){
+    var p = sess.perSkill[s.id];
+    var cls = "chip";
+    if(p){
+      if(p.notSolved>0) cls = "chip bad";
+      else if(p.helped>0) cls = "chip mid";
+      else cls = "chip ok";
+    }
+    return '<span class="'+cls+'">'+esc(s.en)+'</span>';
+  }).join("");
+}
+
+function dayCard(n, title, desc, sess, unlocked){
+  var cls = "day", badge = "", btn = "";
+  if(!unlocked){
+    cls += " locked";
+    badge = '<span class="badge lock">Locked</span>';
+    btn = '<button class="btn sec" disabled>Finish Day 1 first</button>';
+  } else if(sess){
+    cls += " done";
+    badge = '<span class="badge ok">Done</span>';
+    btn = '<button class="btn sec" onclick="startDay('+n+')">Practise Day '+n+' again</button>';
+  } else {
+    badge = '<span class="badge">Ready</span>';
+    btn = '<button class="btn" onclick="startDay('+n+')">Start Day '+n+'</button>';
+  }
+  var score = sess? '<div class="dd" style="margin:8px 0 10px 0;color:#0d5c2d;font-weight:700">Score '+ (sess.first+sess.helped) +' / '+sess.total+' &middot; first try '+sess.firstPct+'% &middot; '+shortDate(sess.ts)+'</div>' : '';
+  return '<div class="'+cls+'"><div class="dh"><div class="dt">'+title+'</div>'+badge+'</div>'+
+         '<div class="dd">'+desc+'</div>'+score+btn+'</div>';
+}
+
+/* ---------- START ---------- */
+function startDay(day){
+  var list;
+  if(day===1) list = day1List();
+  else if(day===2) list = day2Repeats().concat(day2New());
+  else list = day3List();
+  if(!list.length){ alert("No questions for this day."); return; }
+  run = {day:day, list:list, idx:0, perQ:[], cur:null, startedAt:Date.now()};
+  renderIntro();
+}
+
+function renderIntro(){
+  var day = run.day, n = run.list.length;
+  var used = {};
+  for(var i=0;i<run.list.length;i++) used[run.list[i].skill] = true;
+  var chips = SKILLS.filter(function(s){ return used[s.id]; }).map(function(s){ return '<span class="chip">'+esc(s.en)+'</span>'; }).join("");
+  var title = day===1 ? "Day 1: Review and practise" : (day===2 ? "Day 2: Fix and extend" : "Day 3: Full test");
+  var lead;
+  if(day===1) lead = "These are the 12 skills from your last test that need practice. Two questions for each skill.";
+  else if(day===2) lead = (day2Repeats().length ? "First the questions you did not solve on the first try, then new questions on the same skills." : "You solved everything on the first try in Day 1, so today is new questions on the same skills.");
+  else lead = "A full test: 24 questions, two for each skill. Try to solve each one on the first try.";
+  var h = topBar(title, n+" questions", "renderHome()");
+  h += '<div class="wrap"><div class="card">';
+  h += '<p style="margin-top:0;font-size:17px">'+lead+'</p>';
+  h += '<div style="margin:12px 0">'+chips+'</div>';
+  h += '<p class="muted" style="margin-bottom:0">Every question has a hint, and you get an explanation after you answer.</p>';
+  h += '</div>';
+  h += '<div class="actions"><button class="btn" onclick="nextQuestion()">Start</button></div>';
+  h += '<div class="actions"><button class="btn ghost" onclick="renderHome()">Back</button></div>';
+  h += '</div>';
+  el(h);
+}
+
+function nextQuestion(){
+  if(run.idx >= run.list.length){ finishSession(); return; }
+  run.cur = {q:run.list[run.idx], attempts:0, hintShown:false, resolved:false, status:null, wrongPicks:[]};
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q = run.cur.q;
+  var sk = skillById(q.skill);
+  var n = run.idx+1, tot = run.list.length;
+  var h = topBar("Day "+run.day, "Question "+n+" of "+tot+" &middot; "+esc(sk.en), "quitRun()");
+  h += '<div class="wrap">';
+  h += '<div class="qbar"><span>'+esc(sk.en)+'</span><span>'+n+' / '+tot+'</span></div>';
+  h += '<div class="pbar"><i style="width:'+Math.round((run.idx+1)/tot*100)+'%"></i></div>';
+  h += '<div class="card">';
+  h += '<div class="skilltag">'+esc(sk.en)+'</div>';
+  if(q.svg) h += q.svg;
+  h += '<div class="qtext">'+esc(q.q)+'</div>';
+  if(q.type==="mcq"){
+    h += '<div class="opts" id="opts">';
+    for(var i=0;i<q.options.length;i++){
+      h += '<button class="opt" id="opt'+i+'" onclick="pickOption('+i+')"><span class="lt">'+"ABCD"[i]+'</span><span>'+esc(q.options[i])+'</span></button>';
+    }
+    h += '</div>';
+  } else {
+    h += '<div class="inputrow"><input type="text" id="shortIn" inputmode="numeric" autocomplete="off" placeholder="Type the number" onkeydown="if(event.key===\'Enter\'){checkShort();}"></div>';
+    h += '<div class="actions"><button class="btn" id="checkBtn" onclick="checkShort()">Check answer</button></div>';
+  }
+  h += '<div id="hintBtnSlot"><div class="actions" style="margin-top:12px"><button class="btn ghost" onclick="showHint()">Show a hint</button></div></div>';
+  h += '<div id="hintSlot"></div>';
+  h += '<div id="fbSlot"></div>';
+  h += '<div id="actSlot"></div>';
+  h += '</div>';
+  h += '<div class="foot">'+ (q.type==="mcq" ? "Pick one answer." : "Type the number only.") +'</div>';
+  h += '</div>';
+  el(h);
+  if(q.type==="short"){
+    var inp = document.getElementById("shortIn");
+    if(inp) inp.focus();
+  }
+}
+
+function showHint(){
+  var c = run.cur;
+  if(c.resolved) return;
+  c.hintShown = true;
+  var slot = document.getElementById("hintSlot");
+  if(slot && !slot.innerHTML){
+    slot.innerHTML = '<div class="hintbox"><b>Hint:</b> '+esc(c.q.hint)+'</div>';
+  }
+  var hb = document.getElementById("hintBtnSlot");
+  if(hb) hb.innerHTML = "";
+}
+
+function hintBtnHtml(){
+  return '<div class="actions"><button class="btn ghost" onclick="showHint()">Show a hint</button></div>';
+}
+
+function pickOption(i){
+  var c = run.cur, q = c.q;
+  if(c.resolved) return;
+  if(c.wrongPicks.indexOf(i)>=0) return;
+  var ok = (i === q.answer);
+  if(ok){ resolveQuestion(true, i); }
+  else {
+    c.attempts++;
+    c.wrongPicks.push(i);
+    var b = document.getElementById("opt"+i);
+    if(b){ b.classList.add("wrong"); b.classList.remove("dim"); b.disabled = true; }
+    if(c.attempts >= 2){ resolveQuestion(false, i); }
+    else {
+      var slot = document.getElementById("hintSlot");
+      if(slot) slot.innerHTML = '<div class="hintbox"><b>Not quite.</b> That one is not correct. Read the hint and try again.<br><b>Hint:</b> '+esc(q.hint)+'</div>';
+      var hbtn = document.getElementById("hintBtnSlot");
+      if(hbtn) hbtn.innerHTML = "";
+      c.hintShown = true;
+      var fb = document.getElementById("fbSlot");
+      if(fb) fb.innerHTML = '';
+    }
+  }
+}
+
+function checkShort(){
+  var c = run.cur, q = c.q;
+  if(c.resolved) return;
+  var inp = document.getElementById("shortIn");
+  if(!inp) return;
+  var raw = String(inp.value||"").trim();
+  if(!raw) { inp.focus(); return; }
+  var num = Number(raw.replace(/[^0-9.\-]/g,""));
+  if(!isFinite(num) || raw.replace(/[^0-9]/g,"")===""){ inp.focus(); return; }
+  if(num === q.answer){ resolveQuestion(true, null); }
+  else {
+    c.attempts++;
+    if(c.attempts >= 2){ resolveQuestion(false, null); }
+    else {
+      inp.value = "";
+      inp.focus();
+      c.hintShown = true;
+      var slot = document.getElementById("hintSlot");
+      if(slot) slot.innerHTML = '<div class="hintbox"><b>Not quite.</b> Try again with the hint.<br><b>Hint:</b> '+esc(q.hint)+'</div>';
+      var hbtn2 = document.getElementById("hintBtnSlot");
+      if(hbtn2) hbtn2.innerHTML = "";
+    }
+  }
+}
+
+function fmtNum(n){
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function resolveQuestion(correct, pickedIdx){
+  var c = run.cur, q = c.q;
+  c.resolved = true;
+  c.status = correct ? ((c.attempts===0 && !c.hintShown) ? "first" : "helped") : "notSolved";
+  var st = loadStore();
+  st.results[q.id] = {status:c.status, day:run.day, ts:Date.now()};
+  saveStore();
+  run.perQ.push({id:q.id, skill:q.skill, status:c.status});
+
+  if(q.type==="mcq"){
+    for(var i=0;i<q.options.length;i++){
+      var b = document.getElementById("opt"+i);
+      if(!b) continue;
+      b.disabled = true;
+      if(i===q.answer) b.classList.add("correct");
+      else if(c.wrongPicks.indexOf(i)>=0) b.classList.add("wrong");
+      else b.classList.add("dim");
+    }
+  } else {
+    var inp = document.getElementById("shortIn");
+    if(inp){ inp.disabled = true; }
+    var cb = document.getElementById("checkBtn");
+    if(cb){ cb.style.display = "none"; }
+  }
+
+  var fb = document.getElementById("fbSlot");
+  var head, cls;
+  if(c.status==="first"){ head = "Correct, first try."; cls = "ok"; }
+  else if(c.status==="helped"){ head = "Correct now."; cls = "ok"; }
+  else { head = "Not yet. Here is the answer."; cls = "bad"; }
+  var answerLine = (q.type==="short") ? '<div class="body" style="margin-bottom:8px"><b>Answer:</b> '+fmtNum(q.answer)+(q.unit? " "+esc(q.unit):"")+'</div>' : "";
+  if(fb) fb.innerHTML = '<div class="fb '+cls+'"><div class="fh">'+head+'</div>'+answerLine+'<div class="body">'+esc(q.exp)+'</div></div>';
+
+  var hintSlot = document.getElementById("hintSlot");
+  if(hintSlot) hintSlot.innerHTML = "";
+  var hb = document.getElementById("hintBtnSlot");
+  if(hb) hb.innerHTML = "";
+
+  var act = document.getElementById("actSlot");
+  var last = (run.idx === run.list.length-1);
+  if(act) act.innerHTML = '<div class="actions"><button class="btn" onclick="advance()">'+(last? "See my result" : "Next question")+'</button></div>';
+}
+
+function advance(){
+  run.idx++;
+  nextQuestion();
+}
+
+function quitRun(){
+  if(run && run.perQ && run.perQ.length && !confirm("Leave this session? The answers you already made are kept, but the day will not be saved as a result.")) return;
+  run = null;
+  renderHome();
+}
+
+/* ---------- SESSION SUMMARY ---------- */
+function computeStats(perQ){
+  var s = {total:perQ.length, first:0, helped:0, notSolved:0, perSkill:{}};
+  for(var i=0;i<perQ.length;i++){
+    var r = perQ[i], p = s.perSkill[r.skill] || (s.perSkill[r.skill] = {total:0, first:0, helped:0, notSolved:0});
+    p.total++;
+    if(r.status==="first"){ s.first++; p.first++; }
+    else if(r.status==="helped"){ s.helped++; p.helped++; }
+    else { s.notSolved++; p.notSolved++; }
+  }
+  s.pct = Math.round((s.first+s.helped)/s.total*100);
+  s.firstPct = Math.round(s.first/s.total*100);
+  return s;
+}
+
+function finishSession(){
+  var stats = computeStats(run.perQ);
+  var sess = {
+    day: run.day, ts: Date.now(), total: stats.total,
+    first: stats.first, helped: stats.helped, notSolved: stats.notSolved,
+    pct: stats.pct, firstPct: stats.firstPct, perSkill: stats.perSkill,
+    repeats: (run.day===2 ? run.list.length - day2New().length : 0)
+  };
+  store.sessions.push(sess);
+  saveStore();
+  run = null;
+  renderSummary(sess);
+}
+
+function prevSessionOf(sess){
+  var list = sessionsSorted();
+  var idx = -1;
+  for(var i=0;i<list.length;i++){ if(list[i].ts===sess.ts) idx = i; }
+  return idx>0 ? list[idx-1] : null;
+}
+function baselineSession(sess){
+  if(sess.day===1) return null;
+  var best = null;
+  var list = sessionsSorted();
+  for(var i=0;i<list.length;i++){
+    if(list[i].day===1 && list[i].ts < sess.ts) best = list[i];
+  }
+  return best;
+}
+
+function renderSummary(sess){
+  var base = baselineSession(sess);
+  var prev = prevSessionOf(sess);
+  var h = topBar("Day "+sess.day+" result", shortDate(sess.ts)+" &middot; Genius");
+  h += '<div class="wrap">';
+
+  h += '<div class="card" style="text-align:center">';
+  h += '<div class="muted">Score</div>';
+  h += '<div class="scorebig">'+(sess.first+sess.helped)+' / '+sess.total+'</div>';
+  h += '<div class="muted" style="margin-bottom:6px">'+sess.pct+'%</div>';
+  h += '<div class="statgrid">';
+  h += '<div class="stat"><div class="n" style="color:#12813f">'+sess.first+'</div><div class="l">First try ('+sess.firstPct+'%)</div></div>';
+  h += '<div class="stat"><div class="n" style="color:#8a5300">'+sess.helped+'</div><div class="l">After a hint</div></div>';
+  h += '<div class="stat"><div class="n" style="color:#b3261e">'+sess.notSolved+'</div><div class="l">Needs more work</div></div>';
+  h += '<div class="stat"><div class="n">'+sess.total+'</div><div class="l">Questions</div></div>';
+  h += '</div>';
+  if(base){
+    var d = sess.pct - base.pct;
+    var cls = d>0? "diff up": (d<0? "diff down":"diff flat");
+    var sign = d>0? "+"+d : String(d);
+    h += '<div style="margin-top:8px" class="'+cls+'">'+sign+' points vs Day 1 ('+base.pct+'%)</div>';
+  } else {
+    h += '<div class="muted" style="margin-top:8px">This is the starting point. Day 3 is compared with it.</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><h2>Skills today</h2>';
+  h += skillListHtml(sess);
+  h += '</div>';
+
+  h += '<div class="card ar">';
+  h += '<h3>تقرير ولي الأمر</h3>';
+  h += '<div class="rep" id="arRep">'+esc(buildArabicReport(sess)).replace(/\n/g,"\n")+'</div>';
+  h += '</div>';
+
+  h += '<div class="row">';
+  h += '<button class="btn sec" onclick="copyReport()">Copy the report</button>';
+  h += '<button class="btn sec" onclick="renderLog()">Results log</button>';
+  h += '</div>';
+  h += '<div class="actions"><button class="btn" onclick="renderHome()">Back to the plan</button></div>';
+  h += '<div class="foot">The report is saved in the results log on this device.</div>';
+  h += '</div>';
+  el(h);
+}
+
+function skillListHtml(sess){
+  var out = "";
+  for(var i=0;i<SKILLS.length;i++){
+    var s = SKILLS[i], p = sess.perSkill[s.id];
+    if(!p) continue;
+    var cls = p.notSolved>0? "chip bad" : (p.helped>0? "chip mid" : "chip ok");
+    var note = p.notSolved>0? (p.notSolved+" to redo") : (p.helped>0? (p.helped+" with a hint") : "first try");
+    out += '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef2f9;font-size:15.5px">'+
+      '<span>'+esc(s.en)+'</span><span class="'+cls+'">'+note+'</span></div>';
+  }
+  return out;
+}
+
+/* ---------- ARABIC PARENT REPORT ---------- */
+var AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var AR_DAYS = ["","الأول","التاني","التالت"];
+function arDate(ts){
+  var d = new Date(ts);
+  var hh = d.getHours(), mm = d.getMinutes();
+  var ampm = hh < 12 ? "ص" : "م";
+  var h12 = hh % 12; if(h12===0) h12 = 12;
+  return d.getDate()+" "+AR_MONTHS[d.getMonth()]+" "+d.getFullYear()+" - "+h12+":"+(mm<10?"0":"")+mm+" "+ampm;
+}
+function pctOf(a,b){ return b? Math.round(a/b*100) : 0; }
+
+function buildArabicReport(sess){
+  var base = baselineSession(sess);
+  var L = [];
+  L.push("تقرير ولي الأمر - عبقري - الصف الرابع لغات");
+  L.push("اليوم "+AR_DAYS[sess.day]+" · "+arDate(sess.ts));
+  L.push("");
+  L.push("الدرجة: "+(sess.first+sess.helped)+" من "+sess.total+" ("+sess.pct+"٪)");
+  L.push("الاستقلالية: "+sess.first+" من أول محاولة ("+sess.firstPct+"٪)، و"+sess.helped+" بعد التلميح، و"+sess.notSolved+" لسه محتاجين شرح.");
+  if(sess.day===2 && sess.repeats) L.push("النهاردة فيه "+sess.repeats+" سؤال كان اتعاد من اليوم الأول.");
+
+  var good = [], mid = [], bad = [];
+  for(var i=0;i<SKILLS.length;i++){
+    var s = SKILLS[i], p = sess.perSkill[s.id];
+    if(!p) continue;
+    if(p.notSolved>0) bad.push(s.ar+" ("+p.notSolved+" غلط)");
+    else if(p.helped>0) mid.push(s.ar+" ("+p.helped+" بعد تلميح)");
+    else good.push(s.ar);
+  }
+  L.push("");
+  L.push("مهارات حلها صح من أول محاولة:");
+  if(good.length){ for(var g=0;g<good.length;g++) L.push("• "+good[g]); }
+  else L.push("مفيش");
+  if(mid.length){
+    L.push("");
+    L.push("مهارات محتاجة تلميح:");
+    for(var m=0;m<mid.length;m++) L.push("• "+mid[m]);
+  }
+  L.push("");
+  if(bad.length){
+    L.push("مهارات لسه محتاجة تدريب:");
+    for(var b=0;b<bad.length;b++) L.push("• "+bad[b]);
+  } else {
+    L.push("مهارات لسه محتاجة تدريب: مفيش");
+  }
+
+  if(base){
+    var diff = sess.pct - base.pct;
+    L.push("");
+    L.push("مقارنة باليوم الأول ("+base.pct+"٪): "+(diff>0? "تحسن "+diff+" نقطة مئوية" : (diff<0? "نزل "+Math.abs(diff)+" نقطة مئوية" : "نفس النتيجة"))+".");
+    var up = [], still = [];
+    for(var j=0;j<SKILLS.length;j++){
+      var sk = SKILLS[j], a = base.perSkill[sk.id], b = sess.perSkill[sk.id];
+      if(!a || !b) continue;
+      var pa = pctOf(a.first, a.total), pb = pctOf(b.first, b.total);
+      if(pb > pa) up.push(sk.ar);
+      if(b.notSolved>0) still.push(sk.ar);
+    }
+    if(up.length) L.push("مهارات اتحسنت: "+up.join("، ")+".");
+    if(still.length) L.push("مهارات لسه محتاجة شغل: "+still.join("، ")+".");
+  } else {
+    L.push("");
+    L.push("ده أول يوم، فدي نقطة البداية اللي هنقارن بيها اليوم التالت.");
+  }
+
+  L.push("");
+  if(sess.day===1) L.push("الخطوة الجاية: بكرة اليوم التاني - إعادة الأسئلة اللي محلهماش من أول محاولة، مع أسئلة جديدة على نفس المهارات.");
+  else if(sess.day===2) L.push("الخطوة الجاية: بكرة اليوم التالت - اختبار كامل 24 سؤال، وفي الآخر مقارنة بالنتيجة في السجل.");
+  else L.push("الخطوة الجاية: الخطة خلصت. راجع المهارات اللي لسه محتاجة شغل، ونرجع نتدرب عليها لو حبيت.");
+  return L.join("\n");
+}
+
+function copyReport(){
+  var node = document.getElementById("arRep");
+  if(!node) return;
+  var txt = node.textContent;
+  function done(ok){ alert(ok? "تم نسخ التقرير" : "مش عارف أنسخ تلقائيًا. اختار النص وانسخه بنفسك."); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ legacyCopy(txt, done); });
+  } else { legacyCopy(txt, done); }
+}
+function legacyCopy(txt, done){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    done(ok);
+  }catch(e){ done(false); }
+}
+
+/* ---------- LOG ---------- */
+function renderLog(){
+  var list = sessionsSorted();
+  var h = topBar("Results log", "Every day on this device", "renderHome()");
+  h += '<div class="wrap">';
+  if(!list.length){
+    h += '<div class="card"><p>No results yet. Start with Day 1.</p><button class="btn" onclick="renderHome()">Back</button></div></div>';
+    el(h); return;
+  }
+  h += '<div class="card"><h2>Days</h2><table class="log"><thead><tr><th>Day</th><th>Score</th><th>First try</th><th>vs Day 1</th><th>Date</th></tr></thead><tbody>';
+  for(var i=0;i<list.length;i++){
+    var s = list[i];
+    var diffHtml = '<span class="diff flat">-</span>';
+    if(s.day !== 1){
+      var base = null;
+      for(var k=0;k<list.length;k++){ if(list[k].day===1 && list[k].ts < s.ts) base = list[k]; }
+      if(base){
+        var d = s.pct - base.pct;
+        if(d>0) diffHtml = '<span class="diff up">+'+d+'</span>';
+        else if(d<0) diffHtml = '<span class="diff down">'+d+'</span>';
+        else diffHtml = '<span class="diff flat">0</span>';
+      }
+    }
+    h += '<tr><td style="white-space:nowrap">Day '+s.day+'</td><td>'+(s.first+s.helped)+'/'+s.total+'<br><span class="muted">'+s.pct+'%</span></td><td>'+s.firstPct+'%</td><td>'+diffHtml+'</td><td class="muted" style="white-space:nowrap">'+shortDate(s.ts).replace(" "+new Date(s.ts).getFullYear(),"")+'</td></tr>';
+  }
+  h += '</tbody></table>';
+  h += '<p class="muted" style="margin-bottom:0">The change is measured against Day 1, the starting point.</p>';
+  if(list.length>1){
+    var f = list[0], l = list[list.length-1];
+    var tot = l.pct - f.pct;
+    h += '<div class="divider"></div><div style="font-size:15.5px">From the first result ('+f.pct+'%) to the last ('+l.pct+'%): <b class="'+(tot>0?"diff up":(tot<0?"diff down":"diff flat"))+'">'+(tot>0?"+"+tot:(tot<0?tot:"0"))+' points</b></div>';
+  }
+  h += '</div>';
+  h += '<div class="actions"><button class="btn sec" onclick="renderReportPicker()">Parent report</button></div>';
+  h += '<div class="actions"><button class="btn ghost" onclick="clearAll()">Clear the log</button></div>';
+  h += '<div class="foot">Clearing the log deletes the saved days on this device only.</div>';
+  h += '</div>';
+  el(h);
+}
+function clearAll(){
+  if(!confirm("Delete all saved results on this device?")) return;
+  store = emptyStore(); saveStore(); renderHome();
+}
+
+/* ---------- REPORT PICKER ---------- */
+function renderReportPicker(){
+  var list = sessionsSorted();
+  var h = topBar("Parent report", "&#1578;&#1602;&#1585;&#1610;&#1585; &#1608;&#1604;&#1610; &#1575;&#1604;&#1571;&#1605;&#1585;", "renderHome()");
+  h += '<div class="wrap">';
+  if(!list.length){
+    h += '<div class="card"><p>No results yet, so there is no report yet.</p><button class="btn" onclick="renderHome()">Back</button></div></div>';
+    el(h); return;
+  }
+  var latest = list[list.length-1];
+  h += '<div class="card ar"><h3>تقرير ولي الأمر - اليوم '+AR_DAYS[latest.day]+'</h3><div class="rep" id="arRep">'+esc(buildArabicReport(latest))+'</div></div>';
+  h += '<div class="row"><button class="btn sec" onclick="copyReport()">Copy the report</button><button class="btn sec" onclick="renderLog()">Results log</button></div>';
+  if(list.length>1){
+    h += '<div class="card"><h2>Earlier reports</h2>';
+    for(var i=list.length-2;i>=0;i--){
+      var s = list[i];
+      h += '<div class="actions"><button class="btn ghost" onclick="showReportAt('+s.ts+')">Day '+s.day+' - '+shortDate(s.ts)+' - '+s.pct+'%</button></div>';
+    }
+    h += '</div>';
+  }
+  h += '<div class="actions"><button class="btn" onclick="renderHome()">Back to the plan</button></div></div>';
+  el(h);
+}
+function showReportAt(ts){
+  var list = sessionsSorted();
+  for(var i=0;i<list.length;i++){
+    if(list[i].ts===ts){ renderSummary(list[i]); return; }
+  }
+}
+
+var EN_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function shortDate(ts){
+  var d = new Date(ts);
+  return d.getDate()+" "+EN_MONTHS[d.getMonth()]+" "+d.getFullYear();
+}
+
+/* ---------- boot ---------- */
+loadStore();
+renderHome();
+</script>
+</body>
+</html>

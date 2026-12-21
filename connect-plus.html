@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect Plus 4 - Term 1 Quest</title>
+<style>
+:root{
+  --bg:#0f1b2d; --bg2:#16283f; --card:#ffffff; --ink:#12243b; --muted:#5b6b80;
+  --brand:#f5a623; --brand2:#e8890b; --ok:#1f9d55; --okbg:#e6f7ec; --bad:#d63b3b; --badbg:#fdeaea;
+  --hint:#7b5cff; --hintbg:#efeaff; --line:#dbe3ee; --stage:#1b6ec2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#0f1b2d,#1d3b5c 60%,#0f1b2d);color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100%}
+body.big{font-size:118%}
+#app{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:14px}
+h1{font-size:1.55rem;margin:0 0 6px}
+h2{font-size:1.15rem;margin:0 0 10px}
+p{margin:0 0 10px;line-height:1.55}
+.small{font-size:.86rem;color:var(--muted)}
+.badge{display:inline-block;background:var(--stage);color:#fff;border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700;letter-spacing:.3px}
+.badge.gold{background:var(--brand2)}
+.badge.green{background:var(--ok)}
+.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.btn{appearance:none;border:0;border-radius:14px;padding:14px 18px;font-size:1.02rem;font-weight:700;cursor:pointer;
+  background:linear-gradient(180deg,var(--brand),var(--brand2));color:#231400;box-shadow:0 6px 16px rgba(232,137,11,.35)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn.ghost{background:#eef2f8;color:#1d3550;box-shadow:none}
+.btn.wide{width:100%;display:block;margin-top:10px}
+.btn.row{display:inline-block;width:auto}
+.opt{display:block;width:100%;text-align:left;background:#f7f9fc;border:2px solid var(--line);color:var(--ink);
+  border-radius:14px;padding:13px 14px;margin:0 0 9px;font-size:1rem;cursor:pointer;line-height:1.4}
+.opt:active{transform:scale(.995)}
+.opt.sel{border-color:var(--stage);background:#eaf3fd}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.dim{opacity:.65}
+.opt .k{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:#dde6f2;
+  font-weight:800;font-size:.85rem;margin-right:9px;vertical-align:middle}
+.opt.sel .k{background:var(--stage);color:#fff}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.box{border-radius:14px;padding:13px 14px;margin-top:11px;font-size:.96rem;line-height:1.5}
+.box.hint{background:var(--hintbg);border-left:5px solid var(--hint);color:#2d2450}
+.box.ok{background:var(--okbg);border-left:5px solid var(--ok);color:#14532d}
+.box.bad{background:var(--badbg);border-left:5px solid var(--bad);color:#7f1d1d}
+.box.info{background:#eef4fb;border-left:5px solid var(--stage);color:#153a5b}
+.box b{font-weight:800}
+.progress{height:10px;background:#22374f;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,#f5a623,#ffd479);width:0;transition:width .35s}
+input[type=text]{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);font-size:1.05rem;color:var(--ink);background:#f7f9fc}
+input[type=text]:focus{outline:none;border-color:var(--stage);background:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .col{display:flex;flex-direction:column;gap:8px}
+.pair .it{border:2px solid var(--line);border-radius:12px;padding:11px;background:#f7f9fc;cursor:pointer;font-size:.95rem}
+.pair .it.sel{border-color:var(--stage);background:#eaf3fd}
+.pair .it.done{border-color:var(--ok);background:var(--okbg);cursor:default;opacity:.85}
+.orderlist{counter-reset:o}
+.orderitem{display:flex;align-items:center;gap:10px;background:#f7f9fc;border:2px solid var(--line);border-radius:12px;
+  padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:.96rem}
+.orderitem.picked{border-color:var(--stage);background:#eaf3fd}
+.orderitem .n{width:26px;height:26px;border-radius:50%;background:#dde6f2;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex:0 0 auto}
+.orderitem.picked .n{background:var(--stage);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:130px;margin:10px 0 4px}
+.bars .b{flex:1;height:130px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)}
+.bars .b i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#5aa9ff,#1b6ec2);min-height:4px}
+.scoreline{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.scoreline div{background:#eef4fb;border-radius:12px;padding:10px 12px;font-size:.9rem;color:#153a5b;flex:1 1 120px}
+.scoreline b{display:block;font-size:1.3rem;color:#0f2f52}
+.ref{font-size:.8rem;color:var(--muted);margin-top:8px}
+.hidden{display:none !important}
+.center{text-align:center}
+.sound{background:#22374f;border:0;color:#cfe2f5;border-radius:12px;padding:9px 12px;font-size:.85rem;cursor:pointer}
+.footer{color:#8fa6bf;font-size:.76rem;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const QUESTIONS = [{"id":"s1q1","stage":1,"type":"mcq","level":"foundation","prompt":"Vertebrates are animals with a ______ .","options":["backbone","shell","wing","fin"],"answer":0,"hint":"Think about the word 'vertebra' - it is a bone in your back.","explain":"Page 26 says: 'Vertebrates are animals with a backbone.' There are five types of vertebrates: mammals, reptiles, amphibians, fish and birds.","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"Which of these is a vertebrate?","options":["crab","jellyfish","turtle","snail"],"answer":2}},{"id":"s1q2","stage":1,"type":"mcq","level":"foundation","prompt":"Which part of the body do we use for the sense of taste?","options":["the ears","the tongue","the skin","the nose"],"answer":1,"hint":"It is inside your mouth.","explain":"Page 14: 'We smell with our nose, taste with our tongue, and we can feel with our skin.'","ref":"Unit 1, Lesson 3, page 14","follow":{"prompt":"Which sense do we use our skin for?","options":["sight","hearing","touch","taste"],"answer":2}},{"id":"s1q3","stage":1,"type":"mcq","level":"foundation","prompt":"Which part of the brain controls our senses, thoughts, how we speak and our memories?","options":["the cerebellum","the brain stem","the cerebrum","the heart"],"answer":2,"hint":"It is the biggest of the three main areas of the brain.","explain":"Page 16: 'The cerebrum controls our senses, thoughts, how we speak, and our memories.' The cerebellum controls movement and balance, and the brain stem joins the two parts.","ref":"Unit 1, Lesson 4, page 16","follow":{"prompt":"Which part of the brain controls movement and balance?","options":["the cerebrum","the cerebellum","the brain stem","the lungs"],"answer":1}},{"id":"s1q4","stage":1,"type":"tf","level":"foundation","prompt":"Reptiles are cold-blooded animals.","options":["True","False"],"answer":0,"hint":"Page 26 says they have to spend time in the sun to keep warm.","explain":"True. Page 26: 'Reptiles are cold-blooded. This means that they have to spend time in the sun to keep warm.'","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"All reptiles lay eggs. True or false?","options":["True","False"],"answer":0}},{"id":"s1q5","stage":1,"type":"mcq","level":"foundation","prompt":"How many governorates are there in Egypt today?","options":["17","27","37","47"],"answer":1,"hint":"It is more than twenty and fewer than thirty.","explain":"Page 44: 'There are 27 governorates in Egypt today.'","ref":"Unit 3, Lesson 3, page 44","follow":{"prompt":"Which governorate does Nadia live in?","options":["Aswan","Alexandria","Cairo","Damietta"],"answer":0}},{"id":"s1q6","stage":1,"type":"mcq","level":"foundation","prompt":"Which pharaoh united Upper Egypt and Lower Egypt?","options":["Tutankhamun","Mena","Djoser","Ramses"],"answer":1,"hint":"His name is short and starts with M.","explain":"Page 42: 'In about 3200 BCE, one pharaoh, Mena joined these two parts to unite the country of Egypt.'","ref":"Unit 3, Lesson 2, page 42","follow":{"prompt":"Where was Lower Egypt?","options":["in the south","in the north, where the Nile joins the sea","in the desert","in Asia"],"answer":1}},{"id":"s1q7","stage":1,"type":"multi","level":"foundation","prompt":"Choose the three primary colours.","options":["red","green","yellow","blue","orange"],"answer":[0,2,3],"hint":"You cannot make these colours by mixing other colours.","explain":"Page 32: 'Primary colours are red, yellow and blue. We can't make these colours by mixing other colours.' Green, orange and purple are secondary colours.","ref":"Unit 2, Lesson 4 (CLIL: Art), page 32","follow":{"prompt":"Which two colours do you mix to make orange?","options":["red and yellow","blue and yellow","red and blue","green and yellow"],"answer":0}},{"id":"s1q8","stage":1,"type":"fill","level":"foundation","prompt":"The biggest animal in the world is the ______ . (Write one or two words.)","options":[],"answer":["blue whale","bluewhale","the blue whale"],"hint":"It is a mammal that lives in the sea and can be 30 metres long.","explain":"Page 28: 'The biggest animal in the world is also a mammal, but it lives in the sea. It's the blue whale, and it can be up to 30 meters long.'","ref":"Unit 2, Lesson 2, page 28","follow":{"prompt":"Which is the biggest fish in the world?","options":["the blue whale","the whale shark","the ostrich","the dolphin"],"answer":1}},{"id":"s1q9","stage":1,"type":"mcq","level":"foundation","prompt":"Which traditional music comes from Upper Egypt?","options":["Nubian music","Bedouin music","Saidi music","pop music"],"answer":2,"hint":"It uses string instruments like the violin and wind instruments like the oboe.","explain":"Page 46: 'Folk musicians from Upper Egypt play Saidi music. This type of music uses string instruments such as violins, and wind instruments such as the oboe.'","ref":"Unit 3, Lesson 4, page 46","follow":{"prompt":"Which instruments are the most popular in Bedouin music?","options":["the shabbaba and the rebaba","the violin and the oboe","the qanun and the oud","the drums only"],"answer":0}},{"id":"s1q10","stage":1,"type":"mcq","level":"foundation","prompt":"Renewable resources are resources that ______ .","options":["can be naturally replaced when they run out","can never be used again","are always made of metal","are only found in Egypt"],"answer":0,"hint":"Think about the sun, the wind and falling water.","explain":"Page 78: 'Renewable resources can be naturally replaced when they run out. The sun, wind and falling water are examples of renewable resources.' Metals and petroleum are non-renewable.","ref":"Unit 5, Lesson 1, page 78","follow":{"prompt":"Which one is a non-renewable resource?","options":["wind","petroleum","sunlight","falling water"],"answer":1}},{"id":"s2q1","stage":2,"type":"mcq","level":"understanding","prompt":"Why do flowers have bright colours?","options":["to keep the rain away","to attract insects that carry pollen","to make people happy","to grow faster in the sun"],"answer":1,"hint":"Read again the CLIL Art text about colour in nature.","explain":"Page 32: 'The bright flowers attract insects, which carry pollen from one flower to another flower. This helps the flowers to reproduce.'","ref":"Unit 2, Lesson 4 (CLIL: Art), page 32","follow":{"prompt":"Why can bright colours help fish in a coral reef?","options":["they help the fish swim faster","they help fish hide from predators","they make the water warmer","they help fish find food"],"answer":1}},{"id":"s2q2","stage":2,"type":"mcq","level":"understanding","prompt":"Why do reptiles spend a lot of time in the sun?","options":["to make their eggs hard","because they are cold-blooded and need to keep warm","to hide from other animals","to help them grow scales"],"answer":1,"hint":"Their body temperature comes from outside their body.","explain":"Page 26: 'Reptiles are cold-blooded. This means that they have to spend time in the sun to keep warm.'","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"Where do amphibians always lay their eggs?","options":["on land","in water","in trees","in the desert"],"answer":1}},{"id":"s2q3","stage":2,"type":"tf","level":"understanding","prompt":"A spider is an insect.","options":["True","False"],"answer":1,"hint":"Count the legs of an insect.","explain":"False. Page 30: 'The spider is not an insect? It has 8 legs and is called an arachnid.' Insects, like grasshoppers, have six legs.","ref":"Unit 2, Lesson 3, page 30","follow":{"prompt":"How many legs does an insect have?","options":["four","six","eight","ten"],"answer":1}},{"id":"s2q4","stage":2,"type":"mcq","level":"understanding","prompt":"Fish take in oxygen through their ______ .","options":["lungs","skin","gills","fins"],"answer":2,"hint":"They cannot breathe air.","explain":"Page 26: 'Fish live in water and take in oxygen through their gills; they can't breathe air.' Amphibians can take in oxygen through their skin and their lungs.","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"What do amphibians use to take in oxygen?","options":["their skin and their lungs","only their gills","only their fins","their scales"],"answer":0}},{"id":"s2q5","stage":2,"type":"mcq","level":"understanding","prompt":"In Waleed's village, his father is a farmer. What does he grow?","options":["cotton and rice","tomatoes, potatoes, dates and onions","wheat and sugar cane","mangoes and bananas"],"answer":1,"hint":"Read Waleed's text again on page 66.","explain":"Page 66: 'My dad's a farmer. He grows tomatoes, potatoes, dates, and onions.' The family also has six sheep and two buffaloes.","ref":"Unit 4, Lesson 1, page 66","follow":{"prompt":"What is the plural of 'goose'?","options":["gooses","geese","goose","geeses"],"answer":1}},{"id":"s2q6","stage":2,"type":"mcq","level":"understanding","prompt":"Why is the desert a good place for a solar farm?","options":["because there is a lot of sunshine","because there is a lot of water","because it is near the sea","because it is cool at night"],"answer":0,"hint":"Think about what solar panels collect.","explain":"Page 82: 'We have so much sunshine in the desert, so it is the perfect place for a solar farm. The solar panels collect energy from the sun and we can make that into electricity for our homes.'","ref":"Unit 5, Lesson 3, page 82","follow":{"prompt":"Solar panels collect energy from the sun and change it into ______ .","options":["wind","electricity","water","petroleum"],"answer":1}},{"id":"s2q7","stage":2,"type":"mcq","level":"understanding","prompt":"If a place is 'sparsely populated', it has ______ .","options":["a lot of people","very few people","only children","no buildings at all"],"answer":1,"hint":"Sparse is the opposite of dense.","explain":"Pages 64-65: a rural village has very few inhabitants, so its population is sparse. A big city like Greater Cairo is densely populated.","ref":"Unit 4, Lesson 1, pages 64-65","follow":{"prompt":"Which place is densely populated?","options":["a small village on the Nile","Greater Cairo","an oasis with two houses","a desert"],"answer":1}},{"id":"s2q8","stage":2,"type":"mcq","level":"understanding","prompt":"In the story 'A Fun Job!', where did Amr's ship come from?","options":["France","China","Alexandria","Aswan"],"answer":1,"hint":"The containers were full of toys and clothes.","explain":"Page 100: 'The ship went to France. It came from China. There were lots of toys and clothes in the containers.'","ref":"Unit 6, Lesson 3, page 100","follow":{"prompt":"What does Heba learn about a ship captain's job at the end?","options":["it is relaxing","it is very hard work","it is boring","it is easy"],"answer":1}},{"id":"s2q9","stage":2,"type":"mcq","level":"understanding","prompt":"Why do coral reefs look brightly coloured?","options":["because the polyps are painted","because tiny algae live inside the polyps","because the water is warm","because of the fish"],"answer":1,"hint":"The text says most coral polyps have clear bodies and white exoskeletons.","explain":"Page 58: 'Most coral polyps don't have a color. They have clear bodies and their exoskeletons are white. The color comes from tiny algae that live inside the polyps.'","ref":"Non-fiction Reader: Coral Reefs, page 58","follow":{"prompt":"A coral reef is made of thousands of tiny ______ .","options":["plants","invertebrates called polyps","fish","rocks"],"answer":1}},{"id":"s2q10","stage":2,"type":"fill","level":"understanding","prompt":"When the sea gets warmer, the algae leave the coral and the reef turns white. This is called coral ______ . (Write one word.)","options":[],"answer":["bleaching"],"hint":"It starts with the letter b.","explain":"Page 60: 'When the water temperature rises, the algae inside the coral polyps leave... the reef is pale and white. This is called coral bleaching.'","ref":"Non-fiction Reader: Coral Reefs, page 60","follow":{"prompt":"Why are the coral reefs in the Red Sea special?","options":["they are the biggest in the world","they can survive changes in temperature","they have no algae","they are white"],"answer":1}},{"id":"s3q1","stage":3,"type":"mcq","level":"understanding","prompt":"Choose the word that completes the sentence: '______ some people prefer dark colours, these artisans only use natural vegetable dyes.'","options":["Although","So that","As soon as","Before"],"answer":0,"hint":"The two ideas contrast with each other.","explain":"Page 68: 'I think the bright colours are the most beautiful ones even though some people prefer dark colors. These artisans only use natural vegetable dyes, although some other workshops use synthetic dyes.' 'Although' and 'even though' show contrast.","ref":"Unit 4, Lesson 3, page 68","follow":{"prompt":"Which two subordinating conjunctions have the same meaning?","options":["although and even though","so that and before","while and as soon as","after and every time"],"answer":0}},{"id":"s3q2","stage":3,"type":"mcq","level":"understanding","prompt":"Complete with the correct present simple form: 'Talia sometimes ______ TV after school.'","options":["watch","watches","watchs","watching"],"answer":1,"hint":"The subject is 'Talia' (she), and the verb ends in -ch.","explain":"Page 81: verbs ending in -ch, -sh, -x, -s or -z add -es with he, she, it. So watch becomes watches.","ref":"Unit 5, Lesson 2, page 81","follow":{"prompt":"Complete: 'The baby ______ when she's hungry.' (cry)","options":["cry","cries","crys","crying"],"answer":1}},{"id":"s3q3","stage":3,"type":"mcq","level":"understanding","prompt":"Complete the sentence with the correct possessive: 'Those are Rasha's books. They're ______ .'","options":["hers","her","she","her's"],"answer":0,"hint":"A possessive pronoun stands alone, with no noun after it.","explain":"Page 41: 'Those are Rasha's books. They're hers.' Other examples in the book: It's yours / It's theirs / It's mine.","ref":"Unit 3, Lesson 1, page 41","follow":{"prompt":"Complete: 'This is our school. It's ______ .'","options":["ours","our","us","we"],"answer":0}},{"id":"s3q4","stage":3,"type":"match","level":"understanding","prompt":"Match each singular noun with its irregular plural.","options":["woman","goose","child","buffalo"],"pairs":[["woman","women"],["goose","geese"],["child","children"],["buffalo","buffaloes"]],"answer":null,"hint":"Two of them do not simply add -s.","explain":"Page 66: woman becomes women, goose becomes geese, child becomes children and buffalo becomes buffaloes. Note that 'sheep' stays the same in the plural.","ref":"Unit 4, Lesson 1, page 66","follow":{"prompt":"Which plural is the same as the singular?","options":["tomato","sheep","date","person"],"answer":1}},{"id":"s3q5","stage":3,"type":"mcq","level":"understanding","prompt":"Write the past simple form of the verb 'become'.","options":["becomed","became","becoming","becomes"],"answer":1,"hint":"Page 38 uses this verb when it talks about Egypt becoming powerful.","explain":"Page 43: 'become' is an irregular verb, so its past simple is 'became'. Verbs like 'start', 'join' and 'control' are regular: they add -ed.","ref":"Unit 3, Lesson 2, page 43","follow":{"prompt":"Which past simple verb is regular?","options":["rule","become","write","grow"],"answer":0}},{"id":"s3q6","stage":3,"type":"mcq","level":"analysis","prompt":"Look at these sentences from page 29. Which one is correct?","options":["An Asian elephant is bigger than an African elephant.","A blue whale is smaller than a whale shark.","A frog in Papua New Guinea is the smallest vertebrate we have discovered.","An ostrich can fly because it is the biggest bird."],"answer":2,"hint":"Check each one against the text 'Big and small' on page 28.","explain":"Page 28: 'The African elephant is bigger than the Asian elephant', the blue whale is bigger than the whale shark, ostriches can't fly, and the frog in Papua New Guinea is 'the smallest vertebrate that we have discovered'. So only the third sentence is correct.","ref":"Unit 2, Lesson 2, pages 28-29","follow":{"prompt":"Which sentence uses a superlative adjective?","options":["The ostrich is faster than a leopard.","The blue whale is the biggest animal that has ever lived.","A whale shark is smaller than a blue whale.","An ostrich is taller than a bee hummingbird."],"answer":1}},{"id":"s3q7","stage":3,"type":"mcq","level":"analysis","prompt":"A classmate writes: 'An ostrich is fast than a leopard.' What is the best correction?","options":["An ostrich is fastest than a leopard.","An ostrich is faster than a leopard.","An ostrich is more fast than a leopard.","An ostrich is as fast than a leopard."],"answer":1,"hint":"With a short adjective like 'fast', we add -er before 'than'.","explain":"Page 28: 'Ostriches are faster than leopards, but they can't fly.' Short adjectives take -er + than; the superlative is the fastest.","ref":"Unit 2, Lesson 2, page 28","follow":{"prompt":"Complete: 'A bee hummingbird is ______ than an ostrich.'","options":["small","smaller","smallest","more small"],"answer":1}},{"id":"s3q8","stage":3,"type":"mcq","level":"analysis","prompt":"Why is coral bleaching a problem for other animals?","options":["because the coral grows too fast","because when the reef loses its colour the coral dies and the animals cannot stay there","because the fish become white","because the water becomes colder"],"answer":1,"hint":"Read the paragraph after the definition of coral bleaching.","explain":"Page 60: 'When a reef loses its color, the coral dies, and the animals who live in the reef cannot stay there.' Coral reefs are homes for many other animals.","ref":"Non-fiction Reader: Coral Reefs, page 60","follow":{"prompt":"What can we do to protect coral reefs?","options":["use more fossil fuels","reduce pollution and global warming","catch more fish","take the algae out of the water"],"answer":1}},{"id":"s3q9","stage":3,"type":"multi","level":"analysis","prompt":"Which of these ideas are part of 'smart growth' for a city? (Choose three.)","options":["people can walk to work or school","there is good public transport and no traffic jams","services like shops and hospitals are close to homes","everyone drives their own car to the city centre","there are no green spaces"],"answer":[0,1,2],"hint":"Smart growth tries to protect the environment and improve people's lives.","explain":"Page 74: smart growth planners want people to walk to work or school, have good public transportation with no traffic jams, and have all the services they need close to their homes, with green spaces to enjoy.","ref":"Unit 4, Lesson 6, page 74","follow":{"prompt":"What is the main aim of smart growth?","options":["to build more roads for cars","to protect the environment and improve people's lives","to make cities smaller","to stop people from moving"],"answer":1}},{"id":"s3q10","stage":3,"type":"mcq","level":"analysis","prompt":"In the story 'Khayameya Summer', why does Grandpa think he will have to stop making things?","options":["because he is bored","because his eyes are not good and he cannot see to sew","because Zeinab does not like his work","because there is no cotton"],"answer":1,"hint":"He says this just after Zeinab arrives at his house.","explain":"Page 115: 'My eyes are not very good now. It's difficult to work. I can't see to sew. I think I will have to stop making things.'","ref":"Fiction Reader: Khayameya Summer, page 115","follow":{"prompt":"What does Zeinab do to help her grandfather?","options":["she buys his carpets","she asks her clever friends to come and learn from him","she takes him to hospital","she makes carpets alone"],"answer":1}},{"id":"s4q1","stage":4,"type":"mcq","level":"analysis","prompt":"Why are the coral reefs in the Red Sea important for scientists?","options":["they are the coldest reefs in the world","they can survive changes in temperature, so scientists hope to use them to protect other reefs","they are the only reefs with fish","they grow faster than any other reef"],"answer":1,"hint":"Read the paragraph about the Red Sea on page 60.","explain":"Page 60: 'In 2020, scientists discovered that some coral reefs in the Red Sea can survive changes in temperature... Scientists hope that they can use the Red Sea coral to protect other coral reefs around the world.'","ref":"Non-fiction Reader: Coral Reefs, page 60","follow":{"prompt":"Why does the Red Sea coral not have the same bleaching problem?","options":["the water there is colder","the water there is warmer, so the coral is used to it","there is no algae there","there are no fish there"],"answer":1}},{"id":"s4q2","stage":4,"type":"mcq","level":"analysis","prompt":"Which sentence about Waleed's home is NOT true?","options":["Seven people live in the house.","The house is a traditional home.","There are two babies in the family.","There are two men and two women in the family."],"answer":2,"hint":"Waleed says the children are all grown up.","explain":"Page 66: 'I have two sisters, but there aren't any babies because we're all grown up.' The other three sentences are true.","ref":"Unit 4, Lesson 1, page 66","follow":{"prompt":"How many sheep does Waleed's family have?","options":["two","six","seven","eight"],"answer":1}},{"id":"s4q3","stage":4,"type":"mcq","level":"analysis","prompt":"Why does Egypt become powerful after Mena united the country?","options":["because it had the biggest army","because it controlled the Nile as far as boats could sail","because it had more pyramids","because it was next to the sea"],"answer":1,"hint":"Look at the last sentence of the history text.","explain":"Page 42: 'Egypt controlled the Nile as far as boats could sail on it, so it became very powerful.'","ref":"Unit 3, Lesson 2, page 42","follow":{"prompt":"Where did people first start to live near the Nile?","options":["about 9,000 years ago, in 7000 BCE","about 100 years ago","in 3200 BCE","in 1570 BCE"],"answer":0}},{"id":"s4q4","stage":4,"type":"mcq","level":"analysis","prompt":"Which statement about mammals is true?","options":["All mammals live on land.","Bats are the only mammals that can fly.","Mammals lay eggs like reptiles.","Mammals are cold-blooded."],"answer":1,"hint":"Whales and seals are mammals too.","explain":"Page 26: mammals have hair or fur, are warm-blooded, feed their babies with milk and most give birth to live babies. Most live on land, but some such as whales and seals live in the sea. 'Bats are the only mammals that can fly.'","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"How do mammals feed their babies?","options":["with milk","with eggs","with seeds","with insects"],"answer":0}},{"id":"s4q5","stage":4,"type":"mcq","level":"analysis","prompt":"In the water lily text, the writer says: 'Most plants grow in soil. However, some plants grow in water.' What does 'However' do here?","options":["it adds more information about the same idea","it shows a change of topic or a contrast","it gives an example","it ends the paragraph"],"answer":1,"hint":"The writing tip on page 34 explains each linking word.","explain":"Page 34: 'However: use this to show a change in topic.' 'In addition' adds more information, and 'On one hand... on the other hand' shows two different points of view.","ref":"Unit 2, Lesson 5, page 34","follow":{"prompt":"Which phrase would you use to add more information to the same idea?","options":["However","In addition","On the other hand","As soon as"],"answer":1}},{"id":"s4q6","stage":4,"type":"mcq","level":"analysis","prompt":"A village has a coal mine and a wind farm. Which sentence is correct?","options":["Coal is renewable and wind is non-renewable.","Coal is non-renewable and wind is renewable.","Both coal and wind are renewable.","Both coal and wind are non-renewable."],"answer":1,"hint":"Think about which one can be replaced naturally.","explain":"Page 78: renewable resources such as the sun, wind and falling water can be naturally replaced. Non-renewable resources such as metals and petroleum cannot be replaced once they are used up. Coal is a fossil fuel, so it is non-renewable.","ref":"Unit 5, Lesson 1, page 78","follow":{"prompt":"Which of these is a fossil fuel?","options":["coal","wind","sunlight","tidal power"],"answer":0}},{"id":"s4q7","stage":4,"type":"mcq","level":"analysis","prompt":"Coral reefs only grow together in warm water that is shallow. Why must the water be shallow?","options":["because fish cannot swim in deep water","because the reefs need sunlight to live and grow","because the water is colder there","because there is more salt in shallow water"],"answer":1,"hint":"Look at the last paragraph of page 58.","explain":"Page 58: 'They only grow together and make coral reefs in warm water. The water must be shallow too, because the reefs need sunlight to live and to grow.'","ref":"Non-fiction Reader: Coral Reefs, page 58","follow":{"prompt":"How long can coral sometimes grow for?","options":["ten years","one hundred years","more than ten thousand years","one year"],"answer":2}},{"id":"s4q8","stage":4,"type":"mcq","level":"analysis","prompt":"Which sentence uses capital letters correctly?","options":["i live in aswan in egypt.","I live in Aswan in Egypt.","I live in aswan in Egypt.","i live in Aswan in egypt."],"answer":1,"hint":"Page 15 shows which kinds of words need capital letters.","explain":"Page 15: we use capital letters for the pronoun 'I', for the names of languages and countries, and for people's names. So 'I live in Aswan in Egypt.' is correct.","ref":"Unit 1, Lesson 3, page 15","follow":{"prompt":"Why does 'Louis Braille' have capital letters?","options":["because it is a name of a person","because it is a language","because it is a country","because it starts a sentence"],"answer":0}},{"id":"s4q9","stage":4,"type":"mcq","level":"analysis","prompt":"Sami's dad laughs at the end of the invertebrate text. Why?","options":["because Sami's project is bad","because Sami has found so much information that he wants his phone back","because Sami is afraid of spiders","because the internet is broken"],"answer":1,"hint":"Look at the last line of the text.","explain":"Page 30: Sami keeps finding more information, and his dad says: 'Well done! Have you finished your research? Can I have my cell phone back now, please?' He is amused because Sami has used the phone for a long time.","ref":"Unit 2, Lesson 3, page 30","follow":{"prompt":"More than what percentage of all animals are invertebrates?","options":["50%","70%","90%","99%"],"answer":2}},{"id":"s4q10","stage":4,"type":"mcq","level":"analysis","prompt":"Why do some brightly coloured sea animals show a warning?","options":["because they are friendly","because bright colours can mean the animal is poisonous","because they want to be seen by people","because they are cold"],"answer":1,"hint":"Read page 33 about colour under the sea.","explain":"Page 33: 'Bright colors can be a warning that the animal is poisonous.' In a coral reef, bright colours can also help fish hide from predators.","ref":"Unit 2, Lesson 4, page 33","follow":{"prompt":"What is a predator?","options":["the animal that is caught and eaten","the animal that hunts and eats other animals","a plant in the reef","a type of coral"],"answer":1}},{"id":"s5q1","stage":5,"type":"mcq","level":"advanced","prompt":"An animal is warm-blooded, it has feathers and wings, and it lays eggs with hard shells. It cannot fly. Which group does it belong to?","options":["mammals","reptiles","birds","fish"],"answer":2,"hint":"Use all four clues, not only one.","explain":"Page 26: birds are warm-blooded, they have feathers and wings, and they lay hard eggs. Most birds can fly, but some can't, for example the ostrich.","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"Which bird is the biggest in the world and cannot fly?","options":["the bee hummingbird","the ostrich","the eagle","the macaw"],"answer":1}},{"id":"s5q2","stage":5,"type":"order","level":"advanced","prompt":"Put the steps of making a carpet in the correct order.","options":["collect the wool from the sheep","clean, wash and dry the wool","spin the wool into yarn","dye the yarn with plants and roots","make the warp from Egyptian cotton","weave the carpet by hand on a loom"],"answer":[0,1,2,3,4,5],"hint":"The text follows the work from the sheep to the finished carpet.","explain":"Page 68: first they collect the wool, then they clean, wash and dry it, then they spin it into yarn, then they dye it, then they make the warp using spun Egyptian cotton, and finally they weave the carpet on a loom.","ref":"Unit 4, Lesson 3, page 68","follow":{"prompt":"What is the warp?","options":["the structure of the carpet","the dye","the loom","the pattern"],"answer":0}},{"id":"s5q3","stage":5,"type":"order","level":"advanced","prompt":"Put the three main parts of the history of ancient Egypt in order, from oldest to newest.","options":["the Old Kingdom (2800-2200 BCE)","the Middle Kingdom (2065-1775 BCE)","the New Kingdom (1570-1098 BCE)"],"answer":[0,1,2],"hint":"Look at the dates in the boxes on page 42.","explain":"Page 42 lists them in this order: the Old Kingdom (2800-2200 BCE), the Middle Kingdom (2065-1775 BCE) and the New Kingdom (1570-1098 BCE).","ref":"Unit 3, Lesson 2, page 42","follow":{"prompt":"What were dynasties?","options":["important families who ruled the country","groups of farmers","types of pyramids","songs"],"answer":0}},{"id":"s5q4","stage":5,"type":"fill","level":"advanced","prompt":"There are 21 weavers in a workshop. Each weaver can make 24 carpets each year. How many carpets does the workshop make in one year? (Write the number.)","options":[],"answer":["504"],"hint":"Multiply 21 by 24: 20 x 24 = 480, then add one more 24.","explain":"Page 70: 21 x 24 = 504 carpets each year.","ref":"Unit 4, Lesson 4 (CLIL: Math), page 70","follow":{"prompt":"If 15 farmers each have 35 sheep, how many sheep are there?","options":["450","525","500","555"],"answer":1}},{"id":"s5q5","stage":5,"type":"mcq","level":"advanced","prompt":"Find the mistake: 'Fish take in oxygen through their gills, and they can breathe air.'","options":["Fish do not have gills.","Fish cannot breathe air.","Fish take in oxygen through their skin.","There is no mistake."],"answer":1,"hint":"Compare with the fish paragraph on page 26.","explain":"Page 26: 'Fish live in water and take in oxygen through their gills; they can't breathe air.' So the second half of the sentence is wrong.","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"Which animal can take in oxygen through its skin and its lungs?","options":["a fish","an amphibian","a bird","a mammal"],"answer":1}},{"id":"s5q6","stage":5,"type":"mcq","level":"advanced","prompt":"Complete with the correct verb form: 'Magdy ______ his hand when he ______ his exercises.'","options":["raise / finish","raises / finishes","raises / finish","raise / finishes"],"answer":1,"hint":"The subject is 'Magdy' (he), so both verbs change.","explain":"Page 81: with he, she or it in the present simple, most verbs add -s. So: 'Magdy raises his hand when he finishes his exercises.'","ref":"Unit 5, Lesson 2, page 81","follow":{"prompt":"Complete: 'Our cat ______ a lot of water when it's hot out.' (drink)","options":["drink","drinks","drinking","drank"],"answer":1}},{"id":"s5q7","stage":5,"type":"fill","level":"advanced","prompt":"The water lily has a long stem that reaches down to the ______ of the lake. (Write one word.)","options":[],"answer":["bottom"],"hint":"The stem goes all the way down.","explain":"Page 34: 'They have a large, flat leaf on the surface of the water, and a long stem that reaches down to the bottom of the lake.'","ref":"Unit 2, Lesson 5, page 34","follow":{"prompt":"What floats on the water to help the water lily spread?","options":["its seeds","its roots","its stem","its leaves"],"answer":0}},{"id":"s5q8","stage":5,"type":"mcq","level":"advanced","prompt":"Zeinab tells her grandfather: 'You are an engineer, an artist, and good at math!' Why does she say this?","options":["because he studied engineering at university","because he designs and measures patterns, chooses colours and cuts the pieces by hand","because he is a teacher at school","because he sells carpets"],"answer":1,"hint":"Look at what she lists just before this sentence on page 118.","explain":"Page 118: 'You design and measure the patterns. You choose the colors. I think you are an engineer, an artist, and good at math!' She means his work needs planning, art and measuring, not that he studied engineering.","ref":"Fiction Reader: Khayameya Summer, page 118","follow":{"prompt":"How long did the big flower picture take Grandpa to make?","options":["nearly four weeks","nearly four months","nearly a year","one day"],"answer":1}},{"id":"s5q9","stage":5,"type":"multi","level":"advanced","prompt":"Choose the THREE sentences that are true about vertebrates.","options":["They all have a backbone.","Mammals feed their babies with milk.","All vertebrates lay eggs.","Amphibians have smooth skin, not scales.","Reptiles are warm-blooded."],"answer":[0,1,3],"hint":"Check each group separately on page 26.","explain":"Page 26: vertebrates have a backbone; mammals feed their babies with milk; amphibians have smooth skin, not scales. But mammals do not lay eggs (most give birth), and reptiles are cold-blooded.","ref":"Unit 2, Lesson 1, page 26","follow":{"prompt":"Which group has scales and uses fins to move?","options":["reptiles","fish","birds","amphibians"],"answer":1}},{"id":"s5q10","stage":5,"type":"mcq","level":"advanced","prompt":"A town wants to build a new area next to a river. Which plan shows smart growth?","options":["build only big roads for cars and no shops","put houses, schools, shops and a hospital close together, with a bus route and a green park","build houses far from everything so people must drive","build factories in the green spaces"],"answer":1,"hint":"Smart growth puts services close to homes and protects the environment.","explain":"Page 74: smart growth means people can walk to work or school, there is good public transport and no traffic jams, services are close to homes, and there are green spaces for people to enjoy.","ref":"Unit 4, Lesson 6, page 74","follow":{"prompt":"Which of these is a service in a city?","options":["a hospital","a desert","a river","a mountain"],"answer":0}}];
+const STORE_KEY = 'cp4_term1_v1';
+const STAGES = [
+  {n:1, title:'Stage 1 - Warm up', sub:'Remembering facts from the book'},
+  {n:2, title:'Stage 2 - Think about it', sub:'Understanding ideas and details'},
+  {n:3, title:'Stage 3 - Use it', sub:'Grammar and word work'},
+  {n:4, title:'Stage 4 - Dig deeper', sub:'Analysis and reading between the lines'},
+  {n:5, title:'Stage 5 - Challenge', sub:'Harder problems for a strong finish'}
+];
+
+let state = null;
+let ui = {sound:true, big:false};
+
+/* ---------------- storage ---------------- */
+function blankState(){
+  const s = {v:1, started:false, cur:0, answers:{}, startedAt:Date.now(), finished:false};
+  QUESTIONS.forEach(q=>{ s.answers[q.id] = {attempts:0, resolved:null, followDone:false, followOk:null, pick:null}; });
+  return s;
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || s.v!==1 || !s.answers) return null;
+    QUESTIONS.forEach(q=>{ if(!s.answers[q.id]) s.answers[q.id]={attempts:0,resolved:null,followDone:false,followOk:null,pick:null}; });
+    return s;
+  }catch(e){ return null; }
+}
+function clearSave(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+
+/* ---------------- sound (Web Audio, no files) ---------------- */
+let actx = null;
+function tone(freq, dur, type, when, gain){
+  if(!ui.sound) return;
+  try{
+    if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+    const t0 = actx.currentTime + (when||0);
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type||'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain||0.18, t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0+dur+0.03);
+  }catch(e){}
+}
+const sfx = {
+  tap:  ()=> tone(520,.07,'sine',0,.08),
+  right:()=>{ tone(660,.12,'sine',0,.16); tone(880,.16,'sine',.11,.14); },
+  wrong:()=>{ tone(200,.18,'sawtooth',0,.10); tone(150,.2,'sawtooth',.12,.09); },
+  hint: ()=>{ tone(500,.1,'triangle',0,.10); tone(620,.12,'triangle',.09,.09); },
+  stage:()=>{ [523,659,784,1046].forEach((f,i)=>tone(f,.18,'sine',i*.12,.14)); },
+  finish:()=>{ [523,659,784,1046,1318].forEach((f,i)=>tone(f,.22,'sine',i*.13,.15)); }
+};
+
+/* ---------------- helpers ---------------- */
+const el = (html)=>{ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild; };
+const rowEl = (html)=>{ const t=document.createElement('table'); t.innerHTML=html.trim(); return t.firstElementChild; };
+const esc = (s)=> String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function norm(s){
+  return String(s).toLowerCase().replace(/[\u2019']/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function qIndexById(id){ return QUESTIONS.findIndex(q=>q.id===id); }
+function stageQs(n){ return QUESTIONS.filter(q=>q.stage===n); }
+function stageOf(index){ return QUESTIONS[index].stage; }
+function correctAnswerText(q){
+  if(q.type==='fill') return q.answer[0];
+  if(q.type==='order') return q.options.map((o,i)=> (i+1)+'. '+o).join('  |  ');
+  if(q.type==='match') return q.pairs.map(p=>p[0]+' -> '+p[1]).join('  |  ');
+  if(q.type==='multi') return q.answer.map(i=>q.options[i]).join(' + ');
+  return q.options[q.answer];
+}
+
+/* ---------------- scoring ---------------- */
+function bucket(){ const c={first:0,hint:0,explain:0,none:0,answered:0}; 
+  QUESTIONS.forEach(q=>{ const a=state.answers[q.id]; if(a.resolved){ c.answered++; c[a.resolved]++; } });
+  return c; }
+function stageScore(n){
+  const qs = stageQs(n); let right=0;
+  qs.forEach(q=>{ const r=state.answers[q.id].resolved; if(r && r!=='none') right++; });
+  return {right, total:qs.length};
+}
+
+/* ---------------- screens ---------------- */
+function render(){
+  const root = document.getElementById('app');
+  root.innerHTML = '';
+  root.appendChild(headerBar());
+  if(!state || !state.started){ root.appendChild(homeScreen()); return; }
+  if(state.finished){ root.appendChild(resultsScreen()); return; }
+  const q = QUESTIONS[state.cur];
+  if(!q){ state.finished = true; save(); return render(); }
+  root.appendChild(questionScreen(q));
+}
+
+function headerBar(){
+  const b = el('<div class="topbar"><div><span class="badge gold">Connect Plus 4</span> <span class="badge">Term 1</span></div><div></div></div>');
+  const right = b.lastElementChild;
+  const sBtn = el('<button class="sound">'+(ui.sound?'Sound: on':'Sound: off')+'</button>');
+  sBtn.onclick = ()=>{ ui.sound=!ui.sound; saveUi(); render(); };
+  const fBtn = el('<button class="sound" style="margin-left:8px">A+</button>');
+  fBtn.onclick = ()=>{ ui.big=!ui.big; document.body.classList.toggle('big', ui.big); saveUi(); };
+  right.appendChild(sBtn); right.appendChild(fBtn);
+  return b;
+}
+function saveUi(){ try{ localStorage.setItem('cp4_ui', JSON.stringify(ui)); }catch(e){} }
+
+function homeScreen(){
+  const c = el('<div class="card"></div>');
+  c.appendChild(el('<h1>Connect Plus 4 - Term 1 Quest</h1>'));
+  c.appendChild(el('<p class="small">Primary 4 &middot; English (Connect Plus) &middot; 50 questions in 5 stages</p>'));
+  c.appendChild(el('<p>Every question comes from your <b>Connect Plus Student\'s Book, Term 1</b>. Each one shows you the unit and page it comes from, so you can read it again if you need to.</p>'));
+  c.appendChild(el('<div class="box info"><b>How it works:</b> if your first answer is wrong you get a <b>hint</b>. If the second one is wrong, you get the <b>explanation</b> and a short check question. Then you get one last try.</div>'));
+  const saved = load();
+  if(saved && saved.started && !saved.finished){
+    const n = Math.min(saved.cur+1, QUESTIONS.length);
+    const b = el('<button class="btn wide">Continue from question '+n+'</button>');
+    b.onclick = ()=>{ state = saved; render(); };
+    c.appendChild(b);
+    const r = el('<button class="btn ghost wide">Start again from the beginning</button>');
+    r.onclick = ()=>{ if(confirm('Start again? Your saved progress will be cleared.')){ clearSave(); state = blankState(); state.started=true; save(); render(); } };
+    c.appendChild(r);
+  } else if(saved && saved.finished){
+    const b = el('<button class="btn wide">See my last result</button>');
+    b.onclick = ()=>{ state = saved; render(); };
+    c.appendChild(b);
+    const r = el('<button class="btn ghost wide">Play again</button>');
+    r.onclick = ()=>{ clearSave(); state = blankState(); state.started=true; save(); render(); };
+    c.appendChild(r);
+  } else {
+    const b = el('<button class="btn wide">Let\'s start</button>');
+    b.onclick = ()=>{ state = blankState(); state.started=true; save(); sfx.tap(); render(); };
+    c.appendChild(b);
+  }
+  c.appendChild(el('<p class="ref">Source: Connect Plus Primary 4, Student\'s Book, Term 1 (Ministry of Education and Technical Education edition).</p>'));
+  return c;
+}
+
+function questionScreen(q){
+  const a = state.answers[q.id];
+  const st = stageOf(state.cur);
+  const wrap = el('<div></div>');
+
+  const head = el('<div class="card"></div>');
+  const top = el('<div class="topbar"><div><span class="badge">'+esc(STAGES[st-1].title)+'</span></div><div class="small" style="color:#5b6b80">Question '+(state.cur+1)+' of '+QUESTIONS.length+'</div></div>');
+  head.appendChild(top);
+  const prog = el('<div class="progress"><i></i></div>');
+  prog.firstElementChild.style.width = Math.round(((state.cur)/QUESTIONS.length)*100)+'%';
+  head.appendChild(prog);
+  head.appendChild(el('<p class="small" style="margin-bottom:12px">'+esc(STAGES[st-1].sub)+'</p>'));
+  head.appendChild(el('<h2>'+esc(q.prompt)+'</h2>'));
+
+  const body = el('<div></div>');
+  head.appendChild(body);
+  wrap.appendChild(head);
+
+  const foot = el('<div class="card"></div>');
+  wrap.appendChild(foot);
+
+  let picked = a.pick;
+  let orderPick = a.orderPick || [];
+  let pairsDone = a.pairsDone || [];
+
+  function refreshButtons(){}
+
+  /* ---- input widgets ---- */
+  if(q.type==='mcq' || q.type==='tf'){
+    q.options.forEach((opt,i)=>{
+      const b = el('<button class="opt"><span class="k">'+String.fromCharCode(65+i)+'</span>'+esc(opt)+'</button>');
+      if(picked===i) b.classList.add('sel');
+      if(a.resolved){ if(i===q.answer) b.classList.add('correct'); if(picked===i && i!==q.answer) b.classList.add('wrong'); b.classList.add('dim'); }
+      b.onclick = ()=>{ if(a.resolved) return; picked=i; a.pick=i; save(); sfx.tap(); render(); };
+      body.appendChild(b);
+    });
+  } else if(q.type==='multi'){
+    q.options.forEach((opt,i)=>{
+      const b = el('<button class="opt"><span class="k">'+(picked && picked.includes(i)?'x':'')+'</span>'+esc(opt)+'</button>');
+      if(picked && picked.includes(i)) b.classList.add('sel');
+      if(a.resolved){ if(q.answer.includes(i)) b.classList.add('correct'); else if(picked && picked.includes(i)) b.classList.add('wrong'); b.classList.add('dim'); }
+      b.onclick = ()=>{
+        if(a.resolved) return;
+        picked = (picked||[]).slice();
+        const k = picked.indexOf(i);
+        if(k>=0) picked.splice(k,1); else picked.push(i);
+        a.pick = picked; save(); sfx.tap(); render();
+      };
+      body.appendChild(b);
+    });
+  } else if(q.type==='fill'){
+    const inp = el('<input type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type your answer here">');
+    inp.value = picked || '';
+    if(a.resolved) inp.disabled = true;
+    inp.oninput = ()=>{ picked = inp.value; a.pick = inp.value; save();
+      const cb = document.querySelector('button.btn.wide');
+      if(cb && !a.resolved) cb.disabled = !(inp.value||'').trim().length; };
+    inp.onkeydown = (e)=>{ if(e.key==='Enter'){ e.preventDefault(); onCheck(); } };
+    body.appendChild(inp);
+  } else if(q.type==='order'){
+    const pickedArr = orderPick;
+    q.options.forEach((opt,i)=>{
+      const isP = pickedArr.includes(i);
+      const b = el('<div class="orderitem'+(isP?' picked':'')+'"><span class="n">'+(isP? (pickedArr.indexOf(i)+1) : '')+'</span><span>'+esc(opt)+'</span></div>');
+      if(a.resolved){ b.classList.add('dim'); }
+      b.onclick = ()=>{
+        if(a.resolved) return;
+        const k = pickedArr.indexOf(i);
+        if(k>=0) pickedArr.splice(k,1); else pickedArr.push(i);
+        a.orderPick = pickedArr; save(); sfx.tap(); render();
+      };
+      body.appendChild(b);
+    });
+    if(a.resolved){
+      body.appendChild(el('<div class="box info">Correct order: '+esc(correctAnswerText(q))+'</div>'));
+    }
+  } else if(q.type==='match'){
+    const left = el('<div class="col"></div>'), right = el('<div class="col"></div>');
+    const g = el('<div class="pair"></div>'); g.appendChild(left); g.appendChild(right);
+    let selLeft = null;
+    q.pairs.forEach((p,i)=>{
+      const isDone = pairsDone.some(pp=>pp[0]===i);
+      const b = el('<div class="it'+(isDone?' done':'')+'">'+esc(p[0])+'</div>');
+      if(!isDone && !a.resolved) b.onclick = ()=>{ selLeft = i; sfx.tap(); paintSel(); };
+      b.dataset.i = i; left.appendChild(b);
+    });
+    const order = q.pairs.map((p,i)=>i).sort((x,y)=> (x*7%5) - (y*7%5));
+    order.forEach(j=>{
+      const isDone = pairsDone.some(pp=>pp[1]===j);
+      const b = el('<div class="it'+(isDone?' done':'')+'">'+esc(q.pairs[j][1])+'</div>');
+      if(!isDone && !a.resolved) b.onclick = ()=>{
+        if(selLeft===null) return;
+        pairsDone.push([selLeft, j]); a.pairsDone = pairsDone; save(); sfx.tap(); render();
+      };
+      right.appendChild(b);
+    });
+    function paintSel(){ Array.from(left.children).forEach((c,idx)=>{ if(idx===selLeft) c.classList.add('sel'); }); }
+    body.appendChild(g);
+    body.appendChild(el('<div class="small" style="margin-top:8px">Tap a word on the left, then its match on the right.</div>'));
+    if(a.resolved){
+      body.appendChild(el('<div class="box info">Matches: '+esc(correctAnswerText(q))+'</div>'));
+    }
+  }
+
+  /* ---- feedback blocks ---- */
+  if(a.hintShown && !a.resolved){
+    body.appendChild(el('<div class="box hint"><b>Hint:</b> '+esc(q.hint)+'</div>'));
+  }
+  if(a.explainShown){
+    body.appendChild(el('<div class="box ok"><b>Explanation:</b> '+esc(q.explain)+'<div class="ref">'+esc(q.ref)+'</div></div>'));
+  }
+  if(a.followDone && q.follow){
+    body.appendChild(el('<div class="box '+(a.followOk?'ok':'bad')+'"><b>Check question:</b> '+esc(q.follow.prompt)+
+      '<br>Correct answer: <b>'+esc(q.follow.options[q.follow.answer])+'</b></div>'));
+  }
+
+  /* ---- buttons ---- */
+  if(!a.resolved && !a.awaitFollow){
+    const canCheck = isReady();
+    const chk = el('<button class="btn wide"'+(canCheck?'':' disabled')+'>Check my answer</button>');
+    chk.onclick = onCheck;
+    foot.appendChild(chk);
+    if(a.attempts>0){
+      foot.appendChild(el('<p class="small center" style="margin-top:10px">Attempt '+(a.attempts+1)+' of 3</p>'));
+    }
+  }
+  if(a.awaitFollow && q.follow){
+    const fb = el('<div></div>');
+    fb.appendChild(el('<h2 style="margin-top:4px">Quick check</h2>'));
+    fb.appendChild(el('<p style="margin-bottom:10px">'+esc(q.follow.prompt)+'</p>'));
+    q.follow.options.forEach((opt,i)=>{
+      const b = el('<button class="opt">'+esc(opt)+'</button>');
+      b.onclick = ()=>{ a.followOk = (i===q.follow.answer); a.followDone=true; a.awaitFollow=false; save(); if(a.followOk) sfx.right(); else sfx.wrong(); render(); };
+      fb.appendChild(b);
+    });
+    foot.appendChild(fb);
+  }
+  if(a.resolved){
+    const next = el('<button class="btn wide">'+(state.cur+1>=QUESTIONS.length ? 'See my result' : 'Next question')+'</button>');
+    next.onclick = ()=>{
+      if(state.cur+1>=QUESTIONS.length){ state.finished=true; save(); sfx.finish(); render(); return; }
+      const fromStage = stageOf(state.cur), toStage = stageOf(state.cur+1);
+      state.cur++; save();
+      if(toStage!==fromStage){ stageCelebration(fromStage, toStage); } else { render(); }
+    };
+    foot.appendChild(next);
+  }
+
+  function isReady(){
+    if(q.type==='fill') return (picked||'').trim().length>0;
+    if(q.type==='multi') return (picked||[]).length>0;
+    if(q.type==='order') return orderPick.length===q.options.length;
+    if(q.type==='match') return pairsDone.length===q.pairs.length;
+    return picked!==null && picked!==undefined;
+  }
+
+  function isCorrect(){
+    if(q.type==='fill'){ const n = norm(picked); return q.answer.some(ans=> norm(ans)===n); }
+    if(q.type==='multi'){ const p=(picked||[]).slice().sort().join(','); return p === q.answer.slice().sort().join(','); }
+    if(q.type==='order'){ return orderPick.join(',') === q.options.map((_,i)=>i).join(','); }
+    if(q.type==='match'){ return q.pairs.every((p,i)=> pairsDone.some(pp=>pp[0]===i && pp[1]===i)); }
+    return picked===q.answer;
+  }
+
+  function onCheck(){
+    if(a.resolved) return;
+    const ok = isCorrect();
+    if(ok){
+      a.resolved = a.attempts===0 ? 'first' : (a.attempts===1 ? 'hint' : 'explain');
+      a.explainShown = true;
+      save(); sfx.right(); render(); return;
+    }
+    sfx.wrong();
+    if(a.attempts===0){
+      a.attempts=1; a.hintShown=true; a.pick=null; a.orderPick=[]; a.pairsDone=[]; save(); sfx.hint(); render(); return;
+    }
+    if(a.attempts===1){
+      a.attempts=2; a.explainShown=true; a.pick=null; a.orderPick=[]; a.pairsDone=[]; save();
+      if(q.follow){ a.awaitFollow=true; } 
+      render(); return;
+    }
+    a.resolved='none'; a.explainShown=true; save(); render(); return;
+  }
+
+  return wrap;
+}
+
+function stageCelebration(fromStage, toStage){
+  const sc = stageScore(fromStage);
+  const root = document.getElementById('app');
+  root.innerHTML='';
+  root.appendChild(headerBar());
+  const c = el('<div class="card center"></div>');
+  c.appendChild(el('<h1>'+(sc.right===sc.total?'Perfect stage!':'Stage complete')+'</h1>'));
+  c.appendChild(el('<p style="font-size:1.1rem">You got <b>'+sc.right+' / '+sc.total+'</b> in '+esc(STAGES[fromStage-1].title)+'.</p>'));
+  const b = el('<button class="btn wide">Continue to '+esc(STAGES[toStage-1].title)+'</button>');
+  b.onclick = ()=>{ render(); };
+  c.appendChild(b);
+  root.appendChild(c);
+  sfx.stage();
+}
+
+function resultsScreen(){
+  const c = el('<div class="card"></div>');
+  const bk = bucket();
+  const right = bk.first+bk.hint+bk.explain;
+  c.appendChild(el('<h1>Your result</h1>'));
+  c.appendChild(el('<p style="font-size:2rem;margin:2px 0 2px"><b>'+right+' / '+QUESTIONS.length+'</b></p>'));
+  const sl = el('<div class="scoreline"></div>');
+  sl.appendChild(el('<div><b>'+bk.first+'</b>right first time</div>'));
+  sl.appendChild(el('<div><b>'+bk.hint+'</b>after a hint</div>'));
+  sl.appendChild(el('<div><b>'+bk.explain+'</b>after the explanation</div>'));
+  sl.appendChild(el('<div><b>'+bk.none+'</b>still tricky</div>'));
+  c.appendChild(sl);
+
+  const bars = el('<div class="bars"></div>');
+  for(let s=1;s<=5;s++){
+    const sc = stageScore(s);
+    const h = Math.round((sc.right/sc.total)*100);
+    bars.appendChild(el('<div class="b"><i style="height:'+Math.max(h,4)+'%"></i><span>'+sc.right+'/'+sc.total+'</span><span>S'+s+'</span></div>'));
+  }
+  c.appendChild(bars);
+
+  const weak = QUESTIONS.filter(q=>{ const r=state.answers[q.id].resolved; return r==='explain'||r==='none'; });
+  if(weak.length){
+    const t = el('<table><tr><th>Needs another look</th><th>The answer</th><th>Where</th></tr></table>');
+    weak.forEach(q=>{ t.appendChild(rowEl('<tr><td>'+esc(q.prompt.slice(0,80))+(q.prompt.length>80?'...':'')+'</td><td>'+esc(correctAnswerText(q))+'</td><td class="small">'+esc(q.ref)+'</td></tr>')); });
+    c.appendChild(el('<h2 style="margin-top:16px">Questions to review</h2>'));
+    c.appendChild(t);
+  }
+
+  /* ---- parent report ---- */
+  c.appendChild(el('<h2 style="margin-top:18px">Parent report</h2>'));
+  const pt = el('<table><tr><th>Stage</th><th>Score</th><th>Focus</th></tr></table>');
+  const focus = ['Book facts and vocabulary','Understanding texts','Grammar and word work','Analysis and inference','Advanced challenge'];
+  for(let s=1;s<=5;s++){ const sc = stageScore(s);
+    pt.appendChild(rowEl('<tr><td>'+s+'. '+esc(STAGES[s-1].title.replace(/^Stage \d - /,''))+'</td><td><b>'+sc.right+'/'+sc.total+'</b></td><td class="small">'+focus[s-1]+'</td></tr>')); }
+  c.appendChild(pt);
+
+  const firstPct = Math.round((bk.first/QUESTIONS.length)*100);
+  let advice;
+  if(firstPct>=80) advice = 'Strong result. Genius knows this term well. Keep him sharp with the questions he got after a hint or the explanation, and ask him to explain the idea in his own words.';
+  else if(firstPct>=55) advice = 'Good base. Most of the gaps came after a hint or the explanation, so the ideas are there but not yet secure. Re-read the pages listed under "Questions to review" together, then play the same stage again.';
+  else advice = 'This term needs another pass. Start with Units 1 and 2 (senses, the brain, animals) and read the pages listed in the review table with him before trying the app again. Short daily sessions of 10 questions work better than one long one.';
+  const weakRefs = [...new Set(weak.map(q=>q.ref.split(',')[0]))];
+  const pr = el('<div class="box info"><b>How to use this result:</b> '+advice+
+    (weakRefs.length? '<br><br><b>Units to revisit first:</b> '+esc(weakRefs.slice(0,6).join(' / ')) : '')+
+    '<br><br>Score split: '+bk.first+' right first time, '+bk.hint+' after a hint, '+bk.explain+' after the explanation, '+bk.none+' still not right.</div>');
+  c.appendChild(pr);
+  const r = el('<button class="btn wide">Start again</button>');
+  r.onclick = ()=>{ clearSave(); state = blankState(); state.started=true; save(); render(); };
+  c.appendChild(r);
+  const h = el('<button class="btn ghost wide">Back to the start</button>');
+  h.onclick = ()=>{ render(); };
+  c.appendChild(h);
+  return c;
+}
+
+/* ---------------- boot ---------------- */
+(function boot(){
+  try{ const u = localStorage.getItem('cp4_ui'); if(u){ const p=JSON.parse(u); ui.sound = p.sound!==false; ui.big = !!p.big; } }catch(e){}
+  document.body.classList.toggle('big', ui.big);
+  state = load();
+  render();
+})();
+</script>
+</body>
+</html>

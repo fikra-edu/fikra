@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنجليزي كونكت — رحلة عبقري</title>
+<style>
+:root{
+  --ink:#251f21; --ink2:#585254; --hair:#eae9ea; --teal:#73a89a; --red:#ed313e;
+  --sand:#f4efec; --page:#ffffff; --ok:#eef6f3; --bad:#fdeef0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page)}
+body{font-family:"KMR Melange Grotesk","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:var(--ink)}
+.page{max-width:1040px;margin:0 auto;padding:20px 16px 32px;direction:rtl;text-align:right}
+.head h1{font-size:28px;line-height:36px;margin:0 0 6px;letter-spacing:-.02em;font-weight:600}
+.head .fact{color:var(--teal);font-weight:600;font-size:14px}
+.head .intro{color:var(--ink);font-size:15px;line-height:26px;margin:10px 0 0;max-width:70ch}
+.closing{color:var(--ink2);font-size:12px;line-height:20px;margin-top:26px;border-top:1px solid var(--hair);padding-top:12px}
+.quiz-en{direction:ltr;text-align:left;font-family:"KMR Melange Grotesk","Segoe UI",Tahoma,Arial,sans-serif}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:18px 0 4px}
+.robot{display:flex;align-items:center;gap:10px;min-width:0}
+.bubble{background:var(--sand);border-radius:14px;padding:8px 12px;font-size:13px;line-height:20px;max-width:260px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--hair);background:var(--page);color:var(--ink2);border-radius:999px;min-height:38px;padding:0 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{border-color:var(--teal);color:var(--ink);font-weight:600}
+.progress{margin:14px 0 4px}
+.bar{height:10px;border-radius:999px;background:var(--hair);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal);transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:6px;gap:8px;flex-wrap:wrap}
+.card{border:1px solid var(--hair);border-radius:20px;padding:16px;margin-top:14px}
+.tag{font-size:12px;color:var(--teal);font-weight:600}
+.passage{background:var(--sand);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15px;line-height:24px}
+.prompt{font-size:17px;line-height:26px;margin:8px 0 14px}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--page);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;font-size:15px;line-height:22px;color:var(--ink);cursor:pointer;min-height:48px;font-family:inherit}
+.option[data-state="chosen"]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.option[data-state="right"]{border-color:var(--teal);background:var(--ok)}
+.option[data-state="wrong"]{border-color:var(--red);background:var(--bad)}
+.option:disabled{cursor:default}
+.letter{flex:0 0 26px;height:26px;border-radius:8px;background:var(--sand);display:grid;place-items:center;font-size:12px;color:var(--ink2);font-weight:600}
+.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;border:1px dashed var(--hair);border-radius:14px;padding:8px;margin-bottom:10px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.token{border:1px solid var(--hair);background:var(--page);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;min-height:44px;font-family:inherit;color:var(--ink)}
+.token[data-picked="true"]{border-color:var(--teal);background:var(--ok)}
+.pairs{display:grid;gap:10px}
+.pairrow{display:flex;align-items:center;gap:8px;justify-content:space-between;border:1px solid var(--hair);border-radius:14px;padding:10px 12px;font-size:14px}
+.slot{color:var(--ink2);font-size:13px;text-align:end;max-width:60%}
+.feedback{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14px;line-height:24px}
+.feedback[data-tone="hint"]{background:var(--sand)}
+.feedback[data-tone="ok"]{background:var(--ok)}
+.feedback[data-tone="why"]{background:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;min-height:48px;cursor:pointer;font-family:inherit}
+.btn[data-variant="secondary"]{background:var(--page);color:var(--ink);border-color:var(--hair)}
+.btn:disabled{opacity:.45;cursor:default}
+.ref{font-size:12px;color:var(--ink2);margin-top:10px;line-height:20px}
+.score{display:flex;align-items:baseline;gap:8px}
+.score b{font-size:40px;line-height:1;font-weight:600}
+.facts{display:grid;gap:8px;margin:12px 0}
+.factrow{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid var(--hair);padding-bottom:8px}
+.factrow span:last-child{font-weight:600;text-align:left}
+.stagebars{display:grid;gap:8px;margin:10px 0}
+.stagebar{display:grid;grid-template-columns:84px 1fr 48px;align-items:center;gap:8px;font-size:13px}
+.stagebar .bar{height:8px}
+.item{border:1px solid var(--hair);border-radius:16px;padding:14px;margin-bottom:12px}
+.label{font-size:12px;color:var(--ink2)}
+.note{font-size:12px;color:var(--ink2);margin-top:10px;line-height:20px}
+ul.list{margin:8px 0 0;padding-inline-start:18px;font-size:14px;line-height:24px}
+.celebrate{text-align:center;padding:24px 8px}
+.celebrate b{font-size:26px;display:block;margin-bottom:8px}
+.zoom{zoom:1.12}
+@media(min-width:768px){
+  .page{padding:36px 28px 40px}
+  .head h1{font-size:36px;line-height:44px}
+  .card{padding:24px}
+  .prompt{font-size:19px;line-height:28px}
+  .options{grid-template-columns:1fr 1fr}
+  .options[data-single="true"]{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <h1>إنجليزي كونكت — رحلة عبقري</h1>
+    <div class="fact">٥٠ سؤال في ٥ مراحل</div>
+    <p class="intro">تدريب على منهج الصف الرابع لغات، الترم الأول، من كتاب الأداءات والتقييمات الرسمي. الأسئلة إنجليزي والشرح عربي.</p>
+  </header>
+  <main id="screen"></main>
+  <footer class="closing">الأسئلة من كتاب الأداءات والتقييمات (الترم الأول ٢٠٢٦/٢٠٢٧)، والإجابات النموذجية متأكدة من كتاب الطالب. النتايج بتتحفظ على الجهاز ده بس.</footer>
+</div>
+
+<script>window.DATA={"questions":[{"id":"q01","stage":1,"type":"mcq","skill":"senses","level":"basic","prompt":"We hear the teacher’s voice with our ______.","options":["ears","eyes","hands","tongue"],"answer":0,"hint":"فكّر في العضو اللي بنسمع بيه. كتاب الطالب بيقول: I hear with my …","why":"بنسمع بأذننا. Our ears help us hear music and voices. (كتاب الطالب ص.١٠)","ref":"كتاب الطالب ص.١٠ — Unit 1: The Five Senses"},{"id":"q02","stage":1,"type":"mcq","skill":"senses","level":"basic","prompt":"If we smell smoke, we know there is a ______.","options":["tree","flower","bird","fire"],"answer":3,"hint":"الريحة دي خطر. إيه اللي بيطلع منه دخان؟","why":"حاسة الشم بتحذرنا من الخطر: لو شمّينا دخان يبقى فيه حريقة، وبالتالي الحواس تساعدنا نفضل آمنين. (كتاب الطالب ص.٩)","ref":"كتاب الطالب ص.٩ — senses help us stay safe"},{"id":"q03","stage":1,"type":"mcq","skill":"animals","level":"basic","prompt":"Giraffes eat green ______ from tall trees.","options":["meat","fish","leaves","insects"],"answer":2,"hint":"الزرافة بتاكل حاجة خضراء من الشجر العالي.","why":"Giraffes eat leaves from tall trees. الزرافة بتاكل ورق الشجر العالي. (كتاب الطالب ص.٤١)","ref":"كتاب الطالب ص.٤١ — A Day at the Forest Park"},{"id":"q04","stage":1,"type":"mcq","skill":"story","level":"basic","prompt":"Wanda always wore the same ______ dress every day.","options":["white","green","blue","black"],"answer":2,"hint":"القصة بتقول faded … dress، ولونها زي لون السما.","why":"القصة بتقول إن وندا كانت بتلبس نفس الفستان الأزرق الباهت كل يوم: the same faded blue dress. (كتاب الطالب ص.٩٨)","ref":"كتاب الطالب ص.٩٨ — The Hundred Dresses"},{"id":"q05","stage":1,"type":"mcq","skill":"superlatives","level":"basic","prompt":"The Nile is the ______ river in Egypt.","options":["long","longer","longest","most long"],"answer":2,"hint":"بنقارن نهر واحد بكل الأنهار، يعني أعلى درجة، فمحتاجين صيغة التفضيل.","why":"لما نتكلم عن أعلى درجة بنستخدم the + -est: the longest river. (كتاب الطالب ص.٨٧)","ref":"كتاب الطالب ص.٨٧ — Superlative adjectives"},{"id":"q06","stage":1,"type":"mcq","skill":"comparatives","level":"basic","prompt":"Elephants are ______ than monkeys.","options":["big","bigger","biggest","more big"],"answer":1,"hint":"فيه كلمة than، يعني مقارنة بين اتنين، والصفة قصيرة.","why":"المقارنة بين اتنين: صفة قصيرة + er + than → bigger than. (كتاب الطالب ص.٥٠)","ref":"كتاب الطالب ص.٥٠ — Comparative adjectives"},{"id":"q07","stage":1,"type":"mcq","skill":"egypt","level":"basic","prompt":"Siwa Oasis is famous for sweet ______ fresh from palm trees.","options":["apples","lemons","bananas","dates"],"answer":3,"hint":"فاكهة بتنمو على النخل.","why":"المنشور عن سيوة بيقول: Sweet dates fresh from palm trees. (كتاب الطالب ص.٧١)","ref":"كتاب الطالب ص.٧١ — Siwa Oasis leaflet"},{"id":"q08","stage":1,"type":"mcq","skill":"present_simple","level":"basic","prompt":"Sara ______ her teeth every morning.","options":["brush","brushing","brushes","brushed"],"answer":2,"hint":"الفاعل Sara (هو/هي) في المضارع البسيط، فالفعل بياخد إيه؟","why":"مع he / she / it بنزوّد s على الفعل: Sara brushes. (كتاب الطالب ص.٣٦)","ref":"كتاب الطالب ص.٣٦ — Present Simple affirmative"},{"id":"q09","stage":1,"type":"mcq","skill":"sequence","level":"basic","prompt":"First, I wake up. ______, I brush my teeth. Next, I have breakfast.","options":["Finally","Then","Because","But"],"answer":1,"hint":"محتاجين كلمة ترتيب تيجي بعد First وقبل Next.","why":"كلمات الترتيب: First → Then → Next → After that → Finally. (كتاب الطالب ص.٣٩)","ref":"كتاب الطالب ص.٣٩ — sequence words"},{"id":"q10","stage":1,"type":"mcq","skill":"community","level":"basic","prompt":"Please put the trash in the ______.","options":["bin","bench","basket","shelf"],"answer":0,"hint":"الحاجة اللي بنرمي فيها الزبالة في الشارع.","why":"بنرمي الزبالة في السلة: put the trash in the bin. (كتاب التقييمات ص.٢٣)","ref":"كتاب التقييمات ص.٢٣ — Review on Units 1–2"},{"id":"q11","stage":2,"type":"mcq","skill":"present_simple_q","level":"understanding","prompt":"______ your brother play football every Friday?","options":["Do","Is","Are","Does"],"answer":3,"hint":"الفاعل your brother = he، والسؤال عن عادة بتتكرر كل جمعة.","why":"مع he / she / it بنسأل بـ Does + الفعل في المصدر: Does your brother play …? (كتاب الطالب ص.٦٦)","ref":"كتاب الطالب ص.٦٦ — Present Simple questions"},{"id":"q12","stage":2,"type":"mcq","skill":"story","level":"understanding","prompt":"Maddie did not like how the girls annoyed Wanda, but she ______ quiet.","options":["stayed","stays","staying","stay"],"answer":0,"hint":"القصة بتحكي عن الماضي، فالفعل لازم يكون في الماضي.","why":"الأحداث كلها في الماضي، فبنستخدم stayed. مادي فضلت ساكتة لأنها كانت خايفة تخسر صداقة بيجي. (كتاب الطالب ص.٩٩)","ref":"كتاب الطالب ص.٩٩ — The Hundred Dresses"},{"id":"q13","stage":2,"type":"mcq","skill":"prepositions","level":"understanding","prompt":"My shoes are ______ the bed, so I cannot see them.","options":["on","under","in front of","next to"],"answer":1,"hint":"لو مش شايفهم يبقى مستخبيين تحت السرير.","why":"under = تحت. لو الحاجة مستخبية تحت السرير مش بنشوفها. (كتاب الطالب ص.٧٨)","ref":"كتاب الطالب ص.٧٨ — Prepositions of place"},{"id":"q14","stage":2,"type":"mcq","skill":"present_simple_neg","level":"understanding","prompt":"Sami ______ go to school on Friday.","options":["don’t","isn’t","aren’t","doesn’t"],"answer":3,"hint":"الفاعل Sami = he، والنفي في المضارع البسيط بيكون doesn’t + مصدر.","why":"مع he / she / it بننفي بـ doesn’t + الفعل في المصدر: doesn’t go. (كتاب الطالب ص.٦٦)","ref":"كتاب الطالب ص.٦٦ — Present Simple negative"},{"id":"q15","stage":2,"type":"order","skill":"sentence_order","level":"understanding","prompt":"Arrange the words to make a correct sentence.","options":["Farmers","grow","rice","and cotton","in the Delta"],"answer":[0,1,2,3,4],"hint":"ابدأ بالفاعل (مين اللي بيعمل الحاجة) وبعده الفعل.","why":"الترتيب الصح: Farmers grow rice and cotton in the Delta. الفاعل الأول، بعده الفعل، وبعده المفعول، وفي الآخر المكان. (كتاب الطالب ص.٣١)","ref":"كتاب الطالب ص.٣١ — traditions of the Delta"},{"id":"q16","stage":2,"type":"mcq","skill":"community","level":"understanding","prompt":"Which word does NOT belong with helping the community?","options":["volunteer","collect","sleep","feed"],"answer":2,"hint":"تلات كلمات منها أفعال خدمة المجتمع، وواحدة مالهاش علاقة.","why":"volunteer / collect / feed كلها أفعال مساعدة المجتمع، لكن sleep مش فعل خدمة. (كتاب الطالب ص.٢٣)","ref":"كتاب الطالب ص.٢٣ — Unit 2 vocabulary"},{"id":"q17","stage":2,"type":"mcq","skill":"egypt","level":"understanding","prompt":"In Siwa, the leaflet says you should bring a jacket at ______.","options":["night","noon","breakfast","school"],"answer":0,"hint":"الجاكيت بنحتاجه لما الجو يبرد، وإمتى ده في الصحرا؟","why":"المنشور بيقول: Night time — bring a jacket، وفي النهار summer clothes. (كتاب الطالب ص.٧١)","ref":"كتاب الطالب ص.٧١ — Siwa Oasis leaflet"},{"id":"q18","stage":2,"type":"mcq","skill":"reading_detail","level":"understanding","prompt":"Tourists wear warm clothes when they climb St. Catherine Mountain because ______.","options":["it is cold","it is rainy","it is hot","it is far"],"answer":0,"hint":"دور على سبب الملابس الدافية في تدوينة طارق.","why":"التدوينة بتقول: they wear warm clothes because it’s cold. (كتاب الطالب ص.٦٩)","ref":"كتاب الطالب ص.٦٩ — A Visit to St. Catherine Mountain"},{"id":"q19","stage":2,"type":"mcq","skill":"story","level":"understanding","prompt":"The fox did not go into the cave because ______.","options":["the cave was closed","the lion was not at home","he was afraid of the dark","he saw footprints going in but none coming out"],"answer":3,"hint":"الثعلب بيبص على الأرض عند باب الكهف. إيه اللي لاحظه؟","why":"الثعلب شاف آثار أقدام داخلة ومفيش ولا أثر خارج، فعرف إن الأسد بيمسك الحيوانات. (كتاب الطالب ص.٥٦)","ref":"كتاب الطالب ص.٥٦ — The Old Lion and the Fox"},{"id":"q20","stage":2,"type":"multi","skill":"jobs","level":"understanding","prompt":"Which TWO things does a firefighter wear to stay safe? Choose two answers.","options":["a helmet","a protective uniform","a school bag","a swimsuit"],"answer":[0,1],"hint":"فكّر في صفحة رجل الإطفاء: خوذة وبدلة تحميه من النار.","why":"رجل الإطفاء بيلبس خوذة helmet وبدلة واقية protective uniform عشان يحمي نفسه. (كتاب التقييمات ص.٤٨)","ref":"كتاب التقييمات ص.٤٨ — Unit 5: A Day at Work"},{"id":"q21","stage":3,"type":"mcq","skill":"story","level":"analysis","passage":"Sami agreed, but his heart was not in it. He used weak wood. He did not check the doors or the windows.","prompt":"What does the passage tell us about Sami’s work on the last house?","options":["He worked slowly but carefully.","He did the work without care.","He asked the king for help.","He built the house from stone."],"answer":1,"hint":"بص على الخشب الضعيف وعلى إنه مافحصش الأبواب والشبابيك.","why":"weak wood + he did not check = شغل من غير اهتمام. Sami did not give his best. (كتاب الطالب ص.٩٢)","ref":"كتاب الطالب ص.٩٢ — The Last House"},{"id":"q22","stage":3,"type":"mcq","skill":"superlatives","level":"analysis","prompt":"This is the ______ puppet show in the school.","options":["nice","nicer","nicest","most nice"],"answer":2,"hint":"بنقارن عرض واحد بكل العروض، يعني أعلى درجة، والصفة قصيرة.","why":"أعلى درجة بين مجموعة = the + est → the nicest puppet show. (كتاب الطالب ص.٨٧)","ref":"كتاب الطالب ص.٨٧ — Superlative adjectives"},{"id":"q23","stage":3,"type":"mcq","skill":"comparatives","level":"analysis","prompt":"English is ______ than French for Genius.","options":["easier","easyer","easiest","more easy"],"answer":0,"hint":"الصفة easy بتخلص بـ y، والقاعدة بتقول y تتحول لـ i وبعدها er.","why":"الصفة اللي بتخلص بـ y: بنحوّل الـ y لـ i ونزوّد er → easy ⟶ easier. (كتاب الطالب ص.٥٠)","ref":"كتاب الطالب ص.٥٠ — comparative forms"},{"id":"q24","stage":3,"type":"tf","skill":"story","level":"analysis","prompt":"Wanda’s dad wrote a letter to Miss Mason.","options":["True","False"],"answer":0,"hint":"مين اللي كتب الخطاب اللي ميس ماسون قرأته على الفصل؟","why":"صح: Miss Mason read a letter from Wanda’s dad saying the family moved to the big city. (كتاب الطالب ص.١٠١)","ref":"كتاب الطالب ص.١٠١ — The Hundred Dresses"},{"id":"q25","stage":3,"type":"mcq","skill":"story","level":"analysis","prompt":"How many girls did Miss Mason choose to win the drawing competition?","options":["one","two","three","four"],"answer":0,"hint":"ميس ماسون قالت: I will choose one boy and one girl as winners.","why":"هي اختارت ولد واحد وبنت واحدة، يعني بنت واحدة من البنات. (كتاب الطالب ص.١٠٠)","ref":"كتاب الطالب ص.١٠٠ — the drawing competition"},{"id":"q26","stage":3,"type":"match","skill":"animals","level":"analysis","prompt":"Match each animal with the right description.","options":[],"pairs":[{"left":"zebra","right":"has a striped coat"},{"left":"monkey","right":"has a long tail and climbs trees"},{"left":"bear","right":"has thick fur and sharp claws"},{"left":"elephant","right":"is big and gray and sprays water"}],"answer":["has a striped coat","has a long tail and climbs trees","has thick fur and sharp claws","is big and gray and sprays water"],"hint":"كل حيوان له وصف واحد بس. الحمار الوحشي مشابه للخطوط، والقرد بيطلع الشجر.","why":"zebra = striped coat، monkey = long tail، bear = thick fur and sharp claws، elephant = big, gray, trunk sprays water. (كتاب الطالب ص.٤٠)","ref":"كتاب الطالب ص.٤٠ — animals and their descriptions"},{"id":"q27","stage":3,"type":"mcq","skill":"present_simple_neg","level":"analysis","prompt":"Which sentence is correct?","options":["He don’t play football.","He doesn’t plays football.","He not play football.","He doesn’t play football."],"answer":3,"hint":"بعد doesn’t الفعل بيرجع للمصدر من غير s.","why":"الصح: doesn’t + الفعل في المصدر. لا نقول doesn’t plays ولا don’t مع he. (كتاب التقييمات ص.١٨)","ref":"كتاب التقييمات ص.١٨ — correct the mistake"},{"id":"q28","stage":3,"type":"mcq","skill":"story","level":"analysis","passage":"The owner said, “If you enjoy the smell, you must pay.” Omar laughed and shook his coins. “This is the sound of my payment!” he said.","prompt":"What does this passage tell us about Omar?","options":["He was angry with the owner.","He was clever with his answer.","He had no money at all.","He wanted to buy the restaurant."],"answer":1,"hint":"الراجل طلب فلوس، وعمر رد بصوت العملات. ده رد ذكي ولا غاضب؟","why":"عمر رد على طلب صاحب المطعم بنفس طريقته: دفع صوت العملات زي ما هو دفع له ريحة الشوربة. ده ذكاء. (كتاب التقييمات ص.٧)","ref":"كتاب التقييمات ص.٧ — Unit 1 story"},{"id":"q29","stage":3,"type":"mcq","skill":"lesson","level":"analysis","prompt":"The fox learned from the mistakes of others. What does this mean?","options":["He made the same mistakes.","He asked the lion to help him.","He forgot what he saw.","He watched what happened and stayed safe."],"answer":3,"hint":"الثعلب شاف الحيوانات بتدخل ومش بتطلع، فعمل إيه؟","why":"الثعلب اتعلم من مصير الحيوانات التانية، فماقربش من الكهف ونجا بنفسه. (كتاب الطالب ص.٥٦)","ref":"كتاب الطالب ص.٥٦ — moral of the fable"},{"id":"q30","stage":3,"type":"order","skill":"sequence","level":"analysis","prompt":"Arrange the morning routine in the correct order.","options":["I wake up at 6 o’clock.","Then I brush my teeth.","Next, I get dressed for school.","After that, I have my breakfast.","Finally, I go to school."],"answer":[0,1,2,3,4],"hint":"ابدأ من لحظة الاستيقاظ، وخلي Finally في الآخر.","why":"الترتيب: First أستيقظ → Then أفرش أسناني → Next ألبس → After that أفطر → Finally أروح المدرسة. (كتاب الطالب ص.٣٩)","ref":"كتاب الطالب ص.٣٩ — sequence words"},{"id":"q31","stage":4,"type":"mcq","skill":"cause_effect","level":"analysis","passage":"If you eat well, you will be able to run, play, and study better.","prompt":"Why does the writer say you will study better?","options":["Because you will sleep longer.","Because healthy food keeps your body and mind strong.","Because you will eat more sweets.","Because you will drink more juice."],"answer":1,"hint":"الفقرة بتقول إن الأكل الصحي بيقوّي الجسم والعقل.","why":"الأكل الصحي بيقوّي الجسم والعقل، وعشان كده بنقدر نلعب وندرس أحسن. (كتاب التقييمات ص.١٠)","ref":"كتاب التقييمات ص.١٠ — Healthy lunch text"},{"id":"q32","stage":4,"type":"multi","skill":"community","level":"analysis","prompt":"Which TWO are problems in Ahmed’s community? Choose two answers.","options":["traffic","trash","homework","weather"],"answer":[0,1],"hint":"اقرأ نص أحمد في كتاب التقييمات: المشكلة اللي خلت الشارع بطيء، والحاجة اللي بنلمّها من الشارع.","why":"النص بيتكلم عن traffic (زحمة) وإنهم بينضفوا الشارع من trash. (كتاب التقييمات ص.٢٣ و٢٩)","ref":"كتاب التقييمات ص.٢٩ — Ahmed’s community problems"},{"id":"q33","stage":4,"type":"mcq","skill":"cause_effect","level":"analysis","passage":"Zoo animals need special attention. Elephants need bigger spaces than monkeys to move around. Giraffes need taller trees to reach their food.","prompt":"Why do giraffes need taller trees?","options":["To hide from other animals.","To build their homes.","To drink more water.","To reach their food."],"answer":3,"hint":"الجملة نفسها بتقول السبب بعد كلمة to.","why":"النص بيقول: taller trees to reach their food. الأكل هو السبب. (كتاب التقييمات ص.٢٦)","ref":"كتاب التقييمات ص.٢٦ — Zoo animals"},{"id":"q34","stage":4,"type":"mcq","skill":"present_simple_neg","level":"analysis","prompt":"Correct the mistake: “She don’t like milk.”","options":["She not like milk.","She doesn’t likes milk.","She doesn’t like milk.","She don’t likes milk."],"answer":2,"hint":"she → doesn’t، والفعل بعدها بيرجع مصدر بدون s.","why":"مع she بنستخدم doesn’t + like (مصدر). (كتاب التقييمات ص.١٨)","ref":"كتاب التقييمات ص.١٨ — read and correct the mistake"},{"id":"q35","stage":4,"type":"mcq","skill":"egypt","level":"analysis","prompt":"Which sentence about Siwa Oasis is NOT true?","options":["You can swim at the Salt Lake.","Dates grow on palm trees there.","You should wear a jacket during the day.","You can see the sunset in the desert."],"answer":2,"hint":"الجاكيت مطلوب في وقت واحد بس، مش في النهار.","why":"المنشور بيقول الجاكيت للّيل، والنهار summer clothes. فالجملة الغلط هي لبس الجاكيت في النهار. (كتاب الطالب ص.٧١)","ref":"كتاب الطالب ص.٧١ — Siwa Oasis leaflet"},{"id":"q36","stage":4,"type":"order","skill":"sentence_order","level":"analysis","prompt":"Arrange the words to make a correct sentence.","options":["Men","in Upper Egypt","wear","galabeyas"],"answer":[0,1,2,3],"hint":"مين اللي بيلبس؟ وبيلبس إيه؟ والفعل فين؟","why":"الترتيب: Men in Upper Egypt wear galabeyas. الفاعل، وصف المكان، والفعل، وبعده المفعول. (كتاب التقييمات ص.١٩)","ref":"كتاب التقييمات ص.١٩ — rearrange the words"},{"id":"q37","stage":4,"type":"mcq","skill":"story","level":"analysis","prompt":"Why did Peggy and Maddie feel terrible after Miss Mason read the letter?","options":["They lost their drawing competition.","They understood Wanda’s drawings and their own unkindness.","They forgot their homework at home.","They wanted to move to the big city."],"answer":1,"hint":"لما شافوا المية رسمة فهموا إن وندا كانت بتتكلم عن رسوماتها، وإنهم كانوا بيسخروا منها.","why":"الاتنين فهموا إن المية فستان كانوا رسومات وأحلام على الورق، وإنهم جرحوها، فحسّوا بذنب. (كتاب الطالب ص.١٠١)","ref":"كتاب الطالب ص.١٠١ — The Hundred Dresses"},{"id":"q38","stage":4,"type":"mcq","skill":"cause_effect","level":"analysis","passage":"The king smiled kindly and said, “This house is for you, Sami. It’s a gift for all your years of work.”","prompt":"Why did the king give the house to Sami?","options":["To thank him for his years of work.","To sell it to him later.","To punish him for the weak wood.","To make him the new king."],"answer":0,"hint":"الملك قال: a gift for all your years of work.","why":"الملك أهداه البيت شكرًا على سنين شغله، وفي نفس الوقت درس ليه لأنه ماعملش شغله بأحسن شكل. (كتاب الطالب ص.٩٢)","ref":"كتاب الطالب ص.٩٢ — The Last House"},{"id":"q39","stage":4,"type":"mcq","skill":"cause_effect","level":"analysis","prompt":"Which pair shows a cause and its result?","options":["Traffic is slow → people are late for work.","People are late → the roads are wide.","Buses are big → the streets are clean.","Cars are fast → the traffic is bad."],"answer":0,"hint":"السبب هو الزحمة، والنتيجة هي التأخير.","why":"الزحمة بتخلي الناس تتأخر عن شغلها: Ahmed is always late for work. (كتاب التقييمات ص.٢٩)","ref":"كتاب التقييمات ص.٢٩ — traffic text"},{"id":"q40","stage":4,"type":"mcq","skill":"story","level":"analysis","prompt":"Wanda was not there to receive her medal because ______.","options":["she was sick in bed","her family moved to the big city","she did not win the competition","she forgot about the competition"],"answer":1,"hint":"خطاب والدها لميس ماسون بيقول إيه عن العيلة؟","why":"عيلتها انتقلت للمدينة الكبيرة، فماكانتش موجودة وقت تسليم الميدالية. (كتاب الطالب ص.١٠١)","ref":"كتاب الطالب ص.١٠١ — The Hundred Dresses"},{"id":"q41","stage":5,"type":"mcq","skill":"superlatives","level":"challenge","prompt":"Which sentence uses the superlative correctly?","options":["The Nile is longer river in Egypt.","The Nile is the most long river in Egypt.","The Nile is long than river in Egypt.","The Nile is the longest river in Egypt."],"answer":3,"hint":"صفة قصيرة + أعلى درجة = the + est، ومش بنستخدم most مع الصفات القصيرة.","why":"الصح: the longest river. لا نقول most long مع صفة قصيرة، ولا long than. (كتاب الطالب ص.٨٧)","ref":"كتاب الطالب ص.٨٧ — Superlative adjectives"},{"id":"q42","stage":5,"type":"multi","skill":"story","level":"challenge","prompt":"Which TWO statements about the fable “The Old Lion and the Fox” are true?","options":["The lion pretended to be sick.","The fox went into the cave.","The fox understood the trick from the footprints.","The lion caught the fox at the end."],"answer":[0,2],"hint":"افتكر مين اللي دخل الكهف ومين اللي خرج منه سالم.","why":"الأسد ادّعى المرض، والثعلب فهم الخدعة من آثار الأقدام وما دخلش الكهف فنجا. (كتاب الطالب ص.٥٦)","ref":"كتاب الطالب ص.٥٦ — The Old Lion and the Fox"},{"id":"q43","stage":5,"type":"mcq","skill":"comparatives","level":"challenge","prompt":"Elephants need bigger spaces than monkeys. Monkeys need bigger spaces than rabbits. Who needs the smallest space?","options":["the elephant","the monkey","the rabbit","all of them equally"],"answer":2,"hint":"رتّبهم: الفيل أكبر من القرد، والقرد أكبر من الأرنب. يبقى مين الأصغر؟","why":"السلسلة: elephant > monkey > rabbit، فالأرنب هو اللي محتاج أصغر مساحة. (كتاب التقييمات ص.٢٦)","ref":"كتاب التقييمات ص.٢٦ — comparing animals’ needs"},{"id":"q44","stage":5,"type":"multi","skill":"comparatives","level":"challenge","prompt":"Which TWO sentences have the same meaning? Choose two answers.","options":["The lion is stronger than the fox.","The fox is stronger than the lion.","The lion is weaker than the fox.","The fox is weaker than the lion."],"answer":[0,3],"hint":"لو الأسد أقوى، يبقى الثعلب إيه بالنسبة له؟","why":"“The lion is stronger than the fox” و“The fox is weaker than the lion” نفس المعنى من اتجاهين. (كتاب الطالب ص.٥٠)","ref":"كتاب الطالب ص.٥٠ — comparative adjectives"},{"id":"q45","stage":5,"type":"mcq","skill":"reading_detail","level":"challenge","passage":"Wanda always wore the same faded blue dress every day.","prompt":"What does the word “faded” tell us about the dress?","options":["It was new and bright.","It was made of many colours.","It was too small for Wanda.","Its colour was no longer strong because it was old."],"answer":3,"hint":"faded معناها إن اللون بهت من كتر الاستخدام والغسيل.","why":"faded = لون بهت، وده بيدل إن الفستان قديم ومستخدم كتير، وده اللي كان بيميز وندا. (كتاب الطالب ص.٩٨)","ref":"كتاب الطالب ص.٩٨ — The Hundred Dresses"},{"id":"q46","stage":5,"type":"mcq","skill":"lesson","level":"challenge","passage":"Maddie didn’t like how they were annoying Wanda, but she stayed quiet. Maddie was afraid of losing Peggy’s friendship.","prompt":"What does this passage tell us about Maddie?","options":["She enjoyed annoying Wanda.","She knew it was wrong but was afraid to speak.","She was Wanda’s best friend.","She did not understand what was happening."],"answer":1,"hint":"هي ماحبّتش اللي بيحصل، بس سكتت. ليه؟","why":"مادي كانت عارفة إن ده غلط، بس خافت تخسر صداقة بيجي فسكتت. (كتاب الطالب ص.٩٩)","ref":"كتاب الطالب ص.٩٩ — The Hundred Dresses"},{"id":"q47","stage":5,"type":"mcq","skill":"prepositions","level":"challenge","prompt":"Which sentence uses the preposition correctly?","options":["The picture is in the wall.","The picture is on the wall.","The picture is under the wall.","The picture is between the wall."],"answer":1,"hint":"الصورة معلّقة على سطح الحيطة، مش جوّاها ولا تحتها.","why":"الصورة معلقة على الحيطة: on the wall. (كتاب الطالب ص.٧٨)","ref":"كتاب الطالب ص.٧٨ — Prepositions of place"},{"id":"q48","stage":5,"type":"mcq","skill":"reading_detail","level":"challenge","prompt":"Which detail shows that Sami did not do his best in the last house?","options":["He agreed to build one more house.","He gave the keys to the king.","He did not check the doors or the windows.","He lived in a quiet village."],"answer":2,"hint":"الشغل الضعيف بيتشاف في حاجات معينة ماعملهاش.","why":"weak wood وإنه مافحصش الأبواب والشبابيك هي الأدلة إنه ماعملش شغله بأحسن شكل. (كتاب الطالب ص.٩٢)","ref":"كتاب الطالب ص.٩٢ — The Last House"},{"id":"q49","stage":5,"type":"order","skill":"story","level":"challenge","prompt":"Arrange the events of “The Last House” in the correct order.","options":["Sami was a skilled carpenter in a quiet village.","The king asked him to build one last house.","Sami used weak wood and did not check the doors.","The king gave him the keys and said the house was his.","Sami repaired the house board by board."],"answer":[0,1,2,3,4],"hint":"ابدأ بتعريف سامي، وبعدها طلب الملك، وبعدها الشغل الضعيف، وبعدها المفاجأة، وفي الآخر الإصلاح.","why":"الترتيب زي القصة: carpenter → king’s request → weak work → the gift → repair. (كتاب الطالب ص.٩٢–٩٣)","ref":"كتاب الطالب ص.٩٢ — The Last House"},{"id":"q50","stage":5,"type":"mcq","skill":"lesson","level":"challenge","prompt":"Which sentence best gives the lesson of “The Hundred Dresses”?","options":["Winning a competition needs beautiful drawings.","Moving to a big city is always better.","Friends should never disagree.","Kindness matters more than expensive clothes."],"answer":3,"hint":"آخر سطر في القصة بيقول إن بيجي ومادي اتعلموا حاجة واحدة مهمة.","why":"القصة بتخلص: They learned that kindness matters more than expensive clothes. (كتاب الطالب ص.١٠٢)","ref":"كتاب الطالب ص.١٠٢ — the moral of the story"}],"practice":{"senses":{"prompt":"We taste food with our ______.","options":["nose","tongue","ears"],"answer":1},"animals":{"prompt":"The zebra has a ______ coat.","options":["striped","spotted","thick"],"answer":0},"story":{"prompt":"Who annoyed Wanda every morning?","options":["Miss Mason","Peggy and Maddie","her father"],"answer":1},"superlatives":{"prompt":"The elephant is the ______ animal in the forest park.","options":["biggest","bigger","big"],"answer":0},"comparatives":{"prompt":"Cats are ______ than lions.","options":["safe","safer","safest"],"answer":1},"egypt":{"prompt":"Khan Al-Khalili is a busy ______.","options":["museum","bazaar","tower"],"answer":1},"present_simple":{"prompt":"My sister ______ English every day.","options":["study","studies","studying"],"answer":1},"sequence":{"prompt":"First I wash my hands. ______ I eat my lunch.","options":["Finally","Then","Because"],"answer":1},"community":{"prompt":"We ______ bottles and plastic to protect nature.","options":["recycle","sleep","shout"],"answer":0},"present_simple_q":{"prompt":"______ they play football on Friday?","options":["Do","Does","Is"],"answer":0},"prepositions":{"prompt":"The cat is ______ the box (inside it).","options":["on","in","behind"],"answer":1},"present_simple_neg":{"prompt":"They ______ study on Friday.","options":["doesn’t","don’t","isn’t"],"answer":1},"sentence_order":{"prompt":"Which sentence is in the correct order?","options":["Rice farmers grow in the Delta.","Farmers grow rice in the Delta.","Grow farmers rice in the Delta."],"answer":1},"reading_detail":{"prompt":"Where is St. Catherine Mountain?","options":["South Sinai","the Delta","Siwa"],"answer":0},"jobs":{"prompt":"A ______ takes pictures of wild animals.","options":["mentor","wildlife photographer","voice-over actor"],"answer":1},"cause_effect":{"prompt":"Traffic is slow, so people are ______.","options":["late","early","clean"],"answer":0},"spelling":{"prompt":"Which word starts with the /v/ sound?","options":["flower","vase","fish"],"answer":1},"lesson":{"prompt":"The fox taught us to learn from the ______ of others.","options":["mistakes","songs","clothes"],"answer":0}}};</script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DATA || { questions: [], practice: {} };
+  var QS = D.questions;
+  var PRACTICE = D.practice;
+  var TOTAL = QS.length;
+  var SKILL = {
+    senses: 'مفردات الحواس', animals: 'مفردات الحيوانات', story: 'فهم القصة',
+    superlatives: 'التفضيل the + est', comparatives: 'المقارنة er + than', egypt: 'أماكن مصر',
+    present_simple: 'المضارع البسيط المثبت', sequence: 'كلمات الترتيب', community: 'مفردات خدمة المجتمع',
+    present_simple_q: 'أسئلة do / does', prepositions: 'حروف الجر للمكان', present_simple_neg: 'النفي don’t / doesn’t',
+    sentence_order: 'ترتيب الجملة', reading_detail: 'استخراج معلومة من نص', jobs: 'مفردات المهن',
+    cause_effect: 'السبب والنتيجة', spelling: 'الأصوات والحروف', lesson: 'استخلاص الدرس'
+  };
+  var STAGES = [
+    { n: 1, title: 'الحواس والحيوانات' }, { n: 2, title: 'المجتمع والمدرسة' },
+    { n: 3, title: 'القصص والحياة' }, { n: 4, title: 'مصر والعمل' }, { n: 5, title: 'تحدي العباقرة' }
+  ];
+  var PRAISE = ['إجابة صح!', 'تمام كده!', 'ممتاز!', 'شغل نضيف!', 'برافو!'];
+
+  function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function byId(id) { for (var i = 0; i < QS.length; i++) if (QS[i].id === id) return QS[i]; return QS[0]; }
+
+  // ---------- storage (localStorage مع حماية) ----------
+  var store = {
+    ok: (function () { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; } catch (e) { return false; } })(),
+    get: function (k, d) { if (!this.ok) return d; try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { if (!this.ok) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { if (!this.ok) return; try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  var K_HIST = 'eng4.history.v2', K_PROG = 'eng4.progress.v2', K_SET = 'eng4.settings.v2';
+
+  var S = {
+    screen: 'home', index: 0, recs: [], lastRun: null, stageDone: 1,
+    history: store.get(K_HIST, []),
+    progress: store.get(K_PROG, null),
+    settings: store.get(K_SET, { sound: true, zoom: false })
+  };
+  var qs = null;
+  var audioCtx = null;
+
+  function beep(kind) {
+    if (!S.settings.sound) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var notes = kind === 'right' ? [660, 880] : kind === 'wrong' ? [300, 220]
+        : kind === 'stage' ? [523, 659, 784] : [523, 659, 784, 1047];
+      notes.forEach(function (f, i) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        var t = audioCtx.currentTime + i * 0.12;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t); o.stop(t + 0.18);
+      });
+    } catch (e) {}
+  }
+
+  function robot(line) {
+    return '<div class="robot"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">' +
+      '<rect x="8" y="14" width="32" height="26" rx="9" fill="#73a89a"/>' +
+      '<rect x="13" y="21" width="22" height="12" rx="6" fill="#fff"/>' +
+      '<circle cx="20" cy="27" r="2.6" fill="#251f21"/><circle cx="28" cy="27" r="2.6" fill="#251f21"/>' +
+      '<rect x="23" y="6" width="2" height="7" rx="1" fill="#251f21"/><circle cx="24" cy="5" r="2.6" fill="#ed313e"/>' +
+      '<rect x="17" y="35" width="14" height="2.4" rx="1.2" fill="#251f21" opacity=".35"/></svg>' +
+      '<div class="bubble">' + line + '</div></div>';
+  }
+  function controls() {
+    return '<div class="tools">' +
+      '<button type="button" class="chip" data-act="sound" aria-pressed="' + (S.settings.sound ? 'true' : 'false') + '">' + (S.settings.sound ? 'الصوت شغال' : 'الصوت مقفول') + '</button>' +
+      '<button type="button" class="chip" data-act="zoom" aria-pressed="' + (S.settings.zoom ? 'true' : 'false') + '">تكبير الخط</button>' +
+      '</div>';
+  }
+
+  // ---------- summary ----------
+  function summarize(run) {
+    var recs = run.recs;
+    var first = 0, hinted = 0, missed = 0;
+    recs.forEach(function (r) { if (r.outcome === 'first') first++; else if (r.outcome === 'hint') hinted++; else missed++; });
+    var score = first + hinted;
+    var perStage = [1, 2, 3, 4, 5].map(function (n) {
+      var qsl = QS.filter(function (q) { return q.stage === n; });
+      var right = qsl.filter(function (q) {
+        for (var i = 0; i < recs.length; i++) if (recs[i].qid === q.id) return recs[i].outcome !== 'miss';
+        return false;
+      }).length;
+      return { n: n, right: right, total: qsl.length };
+    });
+    var stats = {};
+    recs.forEach(function (r) {
+      var sk = byId(r.qid).skill;
+      stats[sk] = stats[sk] || { right: 0, miss: 0, hint: 0 };
+      if (r.outcome === 'miss') stats[sk].miss++;
+      else { stats[sk].right++; if (r.outcome === 'hint') stats[sk].hint++; }
+    });
+    var weak = [], strong = [];
+    Object.keys(stats).forEach(function (k) {
+      if (stats[k].miss > 0 || stats[k].hint >= 2) weak.push(k);
+      else if (stats[k].right > 0 && stats[k].hint === 0) strong.push(k);
+    });
+    var pct = Math.round(score / TOTAL * 100);
+    var level = pct >= 90 ? 'متفوق بامتياز' : pct >= 75 ? 'متقدم' : pct >= 60 ? 'جيد ويحتاج صقل' : 'مبتدئ في الطريق';
+    var independence = first >= 42 ? 'مستقل تمامًا: معظم الإجابات من أول محاولة'
+      : first >= 30 ? 'شبه مستقل: بيوصل للإجابة بعد تفكير، وأحيانًا محتاج تلميح'
+      : first >= 18 ? 'محتاج دعم: التلميحات بتساعده يوصل'
+      : 'بيتعلم: محتاج إعادة شرح وتدريب على الأساسيات';
+    var groups = [
+      { label: 'نقص في المعرفة (مفردات أو قاعدة مش متثبتة)', sk: ['senses', 'animals', 'egypt', 'jobs', 'community'], missOnly: true },
+      { label: 'خطأ في تطبيق القاعدة (زمن الفعل أو الصيغة)', sk: ['present_simple', 'present_simple_q', 'present_simple_neg', 'comparatives', 'superlatives'], missOnly: false },
+      { label: 'استنتاج غير مكتمل من النص', sk: ['story', 'reading_detail', 'cause_effect', 'lesson'], missOnly: false },
+      { label: 'تسرع أو عدم انتباه لتفصيلة صغيرة', sk: ['sequence', 'sentence_order', 'prepositions'], missOnly: false }
+    ];
+    var errorTypes = groups.map(function (g) {
+      var c = recs.filter(function (r) {
+        var q = byId(r.qid);
+        if (g.sk.indexOf(q.skill) < 0) return false;
+        return g.missOnly ? r.outcome === 'miss' : r.outcome !== 'first';
+      }).length;
+      return { label: g.label, count: c };
+    }).filter(function (e) { return e.count > 0; }).sort(function (a, b) { return b.count - a.count; });
+    var advice = weak.map(function (s) {
+      var p = PRACTICE[s];
+      return p ? 'تدريب على «' + SKILL[s] + '»: ' + p.prompt : '';
+    }).filter(Boolean);
+    if (!advice.length) advice.push('مستوى ثابت في كل المهارات. الخطوة الجاية: أسئلة تحليل أطول ونصوص قراءة أعمق.');
+    return { score: score, first: first, hinted: hinted, missed: missed, pct: pct, perStage: perStage,
+      weak: weak, strong: strong, level: level, independence: independence, errorTypes: errorTypes, advice: advice };
+  }
+
+  // ---------- screens ----------
+  var el = document.getElementById('screen');
+
+  function home() {
+    var hasProg = S.progress && S.progress.recs && S.progress.recs.length > 0 && S.progress.index < TOTAL;
+    return '<div class="top">' + robot('أنا روبو. هنساعد عبقري يعدّي ٥ مراحل في الإنجليزي.') + controls() + '</div>' +
+      '<div class="card">' +
+      '<div class="facts">' +
+      '<div class="factrow"><span>٥ مراحل × ١٠ أسئلة</span><span>' + ar(TOTAL) + ' سؤال</span></div>' +
+      '<div class="factrow"><span>المصدر</span><span>كتاب الأداءات والتقييمات — إنجليزي، الصف الرابع</span></div>' +
+      '<div class="factrow"><span>محاولات محفوظة</span><span>' + ar(S.history.length) + '</span></div>' +
+      '</div>' +
+      '<p style="font-size:14px;line-height:24px">كل سؤال له تلميح، ومحاولة تانية، وشرح لو احتاج. الأسئلة ثابتة وكلها من المنهج، والدرجة من ' + ar(TOTAL) + '.</p>' +
+      '<div class="actions">' +
+      '<button type="button" class="btn" data-act="start">' + (hasProg ? 'ابدأ من الأول' : 'يلا نبدأ') + '</button>' +
+      (hasProg ? '<button type="button" class="btn" data-variant="secondary" data-act="resume">كمّل من سؤال ' + ar(S.progress.index + 1) + '</button>' : '') +
+      (S.history.length ? '<button type="button" class="btn" data-variant="secondary" data-act="history">نتائجي القديمة</button>' : '') +
+      '</div>' +
+      (store.ok ? '' : '<div class="note">المتصفح ده مش بيسمح بالحفظ، فالنتايج مش هتتحفظ بعد ما تقفل الصفحة.</div>') +
+      '</div>';
+  }
+
+  function stageMeta() {
+    var q = QS[S.index];
+    return '<div class="meta"><span>' + STAGES[q.stage - 1].title + ' — المرحلة ' + ar(q.stage) + ' من ٥</span>' +
+      '<span>سؤال ' + ar(S.index + 1) + ' من ' + ar(TOTAL) + '</span></div>' +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + TOTAL + '" aria-valuenow="' + S.index + '" aria-label="التقدم في الاختبار">' +
+      '<i style="width:' + (S.index / TOTAL * 100) + '%"></i></div>';
+  }
+
+  function quiz() {
+    var q = QS[S.index];
+    var p = PRACTICE[q.skill] || { prompt: '', options: [], answer: 0 };
+    var multi = q.type === 'multi';
+    var html = stageMeta() + '<div class="card">' +
+      '<div class="tag">سؤال ' + ['تأسيسي', 'فهم وتطبيق', 'تحليل', 'استنتاج', 'تحدي'][Math.min(4, q.stage - 1)] + '</div>' +
+      (q.passage ? '<div class="passage quiz-en">' + esc(q.passage) + '</div>' : '') +
+      '<div class="prompt quiz-en">' + esc(q.prompt) + '</div>';
+
+    if (q.type === 'match') {
+      html += '<div class="pairs"><div class="label">دوس على الحيوان الأول، وبعدين على الوصف اللي يناسبه.</div>';
+      q.pairs.forEach(function (pair, i) {
+        html += '<div class="pairrow">' +
+          '<button type="button" class="token" data-act="left" data-i="' + i + '" aria-pressed="' + (qs.activeLeft === i) + '">' + esc(pair.left) + '</button>' +
+          '<span class="slot">' + (qs.assigned[i] !== undefined ? esc(q.pairs[qs.assigned[i]].right) : 'اختار الوصف') + '</span>' +
+          '</div>';
+      });
+      html += '<div class="pool quiz-en">';
+      q.pairs.forEach(function (pair, i) {
+        var used = Object.keys(qs.assigned).some(function (k) { return qs.assigned[k] === i; });
+        html += '<button type="button" class="token" data-act="right" data-i="' + i + '" data-picked="' + (used ? 'true' : 'false') + '"' + (used ? ' disabled' : '') + '>' + esc(pair.right) + '</button>';
+      });
+      html += '</div></div>';
+    } else if (q.type === 'order') {
+      html += '<div class="seq quiz-en">';
+      qs.sel.forEach(function (i, pos) {
+        html += '<button type="button" class="token" data-act="unpick" data-pos="' + pos + '">' + esc(q.options[i]) + '</button>';
+      });
+      html += '</div><div class="pool quiz-en">';
+      qs.pool.forEach(function (i) {
+        html += '<button type="button" class="token" data-act="pick" data-i="' + i + '">' + esc(q.options[i]) + '</button>';
+      });
+      html += '</div>';
+    } else {
+      var single = q.options.some(function (o) { return o.length > 34; });
+      html += '<div class="options" data-single="' + (single ? 'true' : 'false') + '">';
+      q.options.forEach(function (o, i) {
+        var st = '';
+        var right = q.type === 'mcq' || q.type === 'tf' ? [q.answer] : q.answer;
+        if (qs.phase === 'right' || qs.phase === 'explained') {
+          if (right.indexOf(i) >= 0) st = 'right';
+          else if (qs.sel.indexOf(i) >= 0) st = 'wrong';
+        } else if (qs.sel.indexOf(i) >= 0) st = 'chosen';
+        html += '<button type="button" class="option" data-act="opt" data-i="' + i + '" data-state="' + st + '"' +
+          (qs.phase === 'right' || qs.phase === 'explained' ? ' disabled' : '') + '>' +
+          '<span class="letter">' + 'ABCD'[i] + '</span><span class="quiz-en">' + esc(o) + '</span></button>';
+      });
+      html += '</div>';
+    }
+
+    if (qs.phase === 'hint') {
+      html += '<div class="feedback" data-tone="hint"><strong>مش صح. خد تلميح وفكّر تاني:</strong><br>' + esc(q.hint) + '</div>';
+    }
+    if (qs.phase === 'right') {
+      html += '<div class="feedback" data-tone="ok"><strong>' + PRAISE[S.index % PRAISE.length] + '</strong> ' +
+        (qs.outcome === 'hint' ? 'وصلتلها بعد التلميح.' : 'من أول محاولة.') + '<br>' + esc(q.why) + '</div>';
+    }
+    if (qs.phase === 'explained') {
+      html += '<div class="feedback" data-tone="why"><strong>الإجابة الصح اتوضحت:</strong><br>' + esc(q.why) +
+        '<div style="margin-top:10px"><strong>جرّب سؤال صغير على نفس المهارة:</strong>' +
+        '<div class="quiz-en" style="margin:8px 0">' + esc(p.prompt) + '</div><div class="pool quiz-en">';
+      p.options.forEach(function (o, i) {
+        html += '<button type="button" class="token" data-act="practice" data-i="' + i + '" data-picked="' + (qs.practicePick === i) + '">' + esc(o) + '</button>';
+      });
+      html += '</div>';
+      if (qs.practicePick !== null) {
+        html += '<div style="margin-top:8px;font-size:13px">' +
+          (qs.practicePick === p.answer ? 'تمام، كده الفكرة وصلت.' : 'قربت. الإجابة الصح: ' + esc(p.options[p.answer])) + '</div>';
+      }
+      html += '</div></div>';
+    }
+
+    var ready = q.type === 'order' ? qs.sel.length === q.options.length
+      : q.type === 'match' ? Object.keys(qs.assigned).length === q.pairs.length
+      : qs.sel.length > 0;
+
+    html += '<div class="actions">';
+    if (qs.phase === 'answer' || qs.phase === 'hint') {
+      html += '<button type="button" class="btn" data-act="check"' + (ready ? '' : ' disabled') + '>' +
+        (qs.phase === 'hint' ? 'تحقق من المحاولة التانية' : 'تحقق من الإجابة') + '</button>';
+      if (q.type === 'order' && qs.sel.length) html += '<button type="button" class="btn" data-variant="secondary" data-act="reset">امسح الترتيب</button>';
+    } else {
+      html += '<button type="button" class="btn" data-act="next">السؤال اللي بعده</button>';
+    }
+    html += '</div><div class="ref">المهارة: ' + SKILL[q.skill] + ' — المرجع: ' + esc(q.ref) + '</div></div>';
+    return html;
+  }
+
+  function stageScreen() {
+    var s = STAGES[S.stageDone - 1];
+    var done = S.index >= TOTAL;
+    return '<div class="card celebrate"><b>خلصت المرحلة ' + ar(S.stageDone) + ': ' + s.title + '</b>' +
+      '<p>مرحلة تمام. الأسئلة اللي جاية أعلى شوية، خد نفسك وكمّل.</p>' +
+      '<button type="button" class="btn" data-act="' + (done ? 'showresult' : 'nextstage') + '">' +
+      (done ? 'شوف النتيجة' : 'ابدأ المرحلة ' + ar(S.stageDone + 1)) + '</button></div>';
+  }
+
+  function result() {
+    var sum = summarize(S.lastRun);
+    var prev = S.history.length > 1 ? S.history[S.history.length - 2] : null;
+    var prevScore = prev ? prev.recs.filter(function (r) { return r.outcome !== 'miss'; }).length : null;
+    var html = '<div class="card"><div class="score"><b>' + ar(sum.score) + '</b><span>من ' + ar(TOTAL) + '</span></div>' +
+      '<div class="meta"><span>النسبة ' + ar(sum.pct) + '٪</span><span>' + sum.level + '</span></div>' +
+      '<div class="facts">' +
+      '<div class="factrow"><span>صح من أول محاولة</span><span>' + ar(sum.first) + '</span></div>' +
+      '<div class="factrow"><span>صح بعد التلميح</span><span>' + ar(sum.hinted) + '</span></div>' +
+      '<div class="factrow"><span>أسئلة محتاجة إعادة شرح</span><span>' + ar(sum.missed) + '</span></div>' +
+      '<div class="factrow"><span>مستوى الاستقلالية</span><span>' + sum.independence + '</span></div>';
+    if (prevScore !== null) {
+      var diff = sum.score - prevScore;
+      html += '<div class="factrow"><span>مقارنة بالمحاولة اللي فاتت</span><span>' + ar((diff >= 0 ? '+' : '') + diff) + '</span></div>';
+    }
+    html += '</div><div class="label">الأداء في المراحل</div><div class="stagebars">';
+    sum.perStage.forEach(function (s) {
+      html += '<div class="stagebar"><span>المرحلة ' + ar(s.n) + '</span><div class="bar"><i style="width:' + (s.right / s.total * 100) + '%"></i></div><span>' + ar(s.right) + '/' + ar(s.total) + '</span></div>';
+    });
+    html += '</div>';
+    if (sum.strong.length) html += '<p style="font-size:14px;line-height:24px"><strong>مهارات أظهر فيها تفوق:</strong> ' + sum.strong.map(function (s) { return SKILL[s]; }).join('، ') + '</p>';
+    if (sum.weak.length) html += '<p style="font-size:14px;line-height:24px"><strong>مهارات تحتاج تدريب:</strong> ' + sum.weak.map(function (s) { return SKILL[s]; }).join('، ') + '</p>';
+    if (sum.errorTypes.length) {
+      html += '<div class="label">أنواع الأخطاء الأكثر تكرارًا</div><ul class="list">';
+      sum.errorTypes.forEach(function (e) { html += '<li>' + e.label + ' — ' + ar(e.count) + '</li>'; });
+      html += '</ul>';
+    }
+    html += '<div class="actions">' +
+      '<button type="button" class="btn" data-act="review">مراجعة الأخطاء (' + ar(sum.missed + sum.hinted) + ')</button>' +
+      '<button type="button" class="btn" data-variant="secondary" data-act="parent">تقرير ولي الأمر</button>' +
+      '<button type="button" class="btn" data-variant="secondary" data-act="history">نتائجي القديمة</button>' +
+      '<button type="button" class="btn" data-variant="secondary" data-act="start">إعادة الاختبار</button>' +
+      '</div><div class="note">النتيجة الأساسية من ' + ar(TOTAL) + ' بتُحسب للإجابة الصح داخل محاولتين. الإجابة بعد الشرح مش بتتحسب إتقان مستقل.</div></div>';
+    return html;
+  }
+
+  function review() {
+    var items = S.lastRun.recs.filter(function (r) { return r.outcome !== 'first'; });
+    if (!items.length) return '<div class="card"><p>مفيش أخطاء تستاهل مراجعة. كل الإجابات كانت من أول محاولة.</p><button type="button" class="btn" data-act="back">رجوع للنتيجة</button></div>';
+    var html = '<div class="card"><div class="label">مراجعة الأخطاء — ' + ar(items.length) + ' سؤال</div>';
+    items.forEach(function (r, k) {
+      var q = byId(r.qid);
+      var p = PRACTICE[q.skill] || { prompt: '', options: [], answer: 0 };
+      var rightText = q.type === 'match' ? q.pairs.map(function (x) { return x.left + ' → ' + x.right; }).join(' | ')
+        : q.type === 'order' ? q.answer.map(function (i) { return q.options[i]; }).join(' ')
+        : (q.type === 'multi' ? q.answer : [q.answer]).map(function (i) { return q.options[i]; }).join(' و ');
+      var childText = r.chosen && r.chosen.length
+        ? (q.type === 'order' ? r.chosen.map(function (i) { return q.options[i]; }).join(' ') : r.chosen.map(function (i) { return q.options[i]; }).join(' و '))
+        : 'مكتبش إجابة صح';
+      var pick = qs.retry[q.id];
+      html += '<div class="item"><div class="label">سؤال ' + ar(k + 1) + ' — ' + SKILL[q.skill] + '</div>' +
+        (q.passage ? '<div class="passage quiz-en">' + esc(q.passage) + '</div>' : '') +
+        '<div class="prompt quiz-en">' + esc(q.prompt) + '</div>' +
+        '<div class="factrow"><span>إجابتك</span><span class="quiz-en">' + esc(childText) + '</span></div>' +
+        '<div class="factrow"><span>الإجابة الصحيحة</span><span class="quiz-en">' + esc(rightText) + '</span></div>' +
+        '<div class="factrow"><span>عدد المحاولات</span><span>' + ar(r.attempts) + '</span></div>' +
+        '<p style="font-size:14px;line-height:24px"><strong>سبب الخطأ المحتمل:</strong> ' + esc(q.hint) + '</p>' +
+        '<p style="font-size:14px;line-height:24px"><strong>الشرح:</strong> ' + esc(q.why) + '</p>' +
+        '<div class="ref">المرجع: ' + esc(q.ref) + '</div>' +
+        '<div class="label" style="margin-top:10px">تدريب على نفس المهارة</div>' +
+        '<div class="quiz-en" style="margin:6px 0">' + esc(p.prompt) + '</div><div class="pool quiz-en">';
+      p.options.forEach(function (o, i) {
+        html += '<button type="button" class="token" data-act="retry" data-qid="' + q.id + '" data-i="' + i + '" data-picked="' + (pick === i) + '">' + esc(o) + '</button>';
+      });
+      html += '</div>';
+      if (pick !== undefined && pick !== null) {
+        html += '<div style="font-size:13px;margin-top:6px">' + (pick === p.answer ? 'تمام، كده المهارة ثبتت.' : 'الإجابة الصح: ' + esc(p.options[p.answer])) + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '<button type="button" class="btn" data-act="back">رجوع للنتيجة</button></div>';
+    return html;
+  }
+
+  function parent() {
+    var sum = summarize(S.lastRun);
+    var d = new Date(S.lastRun.at);
+    var date = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    var html = '<div class="card"><div class="label">تقرير ولي الأمر — ' + date + '</div>' +
+      '<p style="font-size:14px;line-height:24px"><strong>المستوى العام:</strong> ' + ar(sum.score) + ' من ' + ar(TOTAL) + ' (' + ar(sum.pct) + '٪) — ' + sum.level + '.</p>' +
+      '<p style="font-size:14px;line-height:24px"><strong>الاستقلالية في الحل:</strong> ' + sum.independence + '. صح من أول محاولة: ' + ar(sum.first) + '. صح بعد تلميح: ' + ar(sum.hinted) + '. احتاج شرح: ' + ar(sum.missed) + '.</p>';
+    if (sum.strong.length) html += '<p style="font-size:14px;line-height:24px"><strong>نقاط التفوق:</strong> ' + sum.strong.map(function (s) { return SKILL[s]; }).join('، ') + ' — إجابات صحيحة من غير مساعدة.</p>';
+    if (sum.weak.length) html += '<p style="font-size:14px;line-height:24px"><strong>مواطن الضعف:</strong> ' + sum.weak.map(function (s) { return SKILL[s]; }).join('، ') + '.</p>';
+    html += '<p style="font-size:14px;line-height:24px"><strong>المشكلة في إيه؟</strong> ' +
+      (sum.errorTypes.length ? sum.errorTypes.map(function (e) { return e.label + ' (' + ar(e.count) + ')'; }).join('، ') : 'مفيش نمط خطأ واضح.') + '</p>' +
+      '<div class="label">خطة تدريب قصيرة</div><ul class="list">';
+    sum.advice.forEach(function (a) {
+      var i = a.indexOf(': ');
+      html += i > 0 ? '<li>' + esc(a.slice(0, i)) + ': <span class="quiz-en">' + esc(a.slice(i + 2)) + '</span></li>' : '<li>' + esc(a) + '</li>';
+    });
+    html += '<li>مراجعة الأخطاء داخل التطبيق قبل أي محاولة جديدة.</li></ul>' +
+      '<div class="note">الأسئلة كلها من كتاب الأداءات والتقييمات الرسمي للوزارة، والإجابات النموذجية متأكدة من كتاب الطالب الرسمي.</div>' +
+      '<button type="button" class="btn" data-act="back">رجوع للنتيجة</button></div>';
+    return html;
+  }
+
+  function history() {
+    var rows = S.history.map(function (r) {
+      return { at: new Date(r.at), score: r.recs.filter(function (x) { return x.outcome !== 'miss'; }).length,
+        first: r.recs.filter(function (x) { return x.outcome === 'first'; }).length };
+    });
+    var html = '<div class="card"><div class="label">سجل النتائج</div>';
+    if (!rows.length) html += '<p>مفيش محاولات محفوظة لسه.</p>';
+    rows.forEach(function (r) {
+      html += '<div class="factrow"><span>' + r.at.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) + '</span>' +
+        '<span>' + ar(r.score) + '/' + ar(TOTAL) + ' — من أول محاولة ' + ar(r.first) + '</span></div>';
+    });
+    if (rows.length > 1) {
+      var diff = rows[rows.length - 1].score - rows[0].score;
+      html += '<div class="note">الفرق بين أول وآخر محاولة: ' + ar((diff >= 0 ? '+' : '') + diff) + ' درجة.</div>';
+    }
+    html += '<div class="actions"><button type="button" class="btn" data-variant="secondary" data-act="back">رجوع</button>' +
+      (qs.confirmClear
+        ? '<button type="button" class="btn" data-act="clearall">أكيد امسح كل السجل</button>'
+        : '<button type="button" class="btn" data-variant="secondary" data-act="clear">حذف السجل</button>') +
+      '</div></div>';
+    return html;
+  }
+
+  function render() {
+    var html = '';
+    if (S.screen === 'home') html = home();
+    else if (S.screen === 'quiz') html = quiz();
+    else if (S.screen === 'stage') html = stageScreen();
+    else if (S.screen === 'result') html = result();
+    else if (S.screen === 'review') html = review();
+    else if (S.screen === 'parent') html = parent();
+    else if (S.screen === 'history') html = history();
+    el.innerHTML = html;
+    el.className = S.settings.zoom ? 'zoom' : '';
+    window.scrollTo(0, 0);
+  }
+
+  function resetQuestion() {
+    var q = QS[S.index];
+    qs = {
+      sel: [], phase: 'answer', attempts: 0, outcome: 'miss',
+      pool: q.type === 'order' ? q.options.map(function (_, i) { return i; }) : [],
+      assigned: {}, activeLeft: null, practicePick: null, retry: qs ? qs.retry : {}, confirmClear: false
+    };
+  }
+
+  function saveProgress() {
+    store.set(K_PROG, { recs: S.recs, index: S.index });
+    S.progress = { recs: S.recs, index: S.index };
+  }
+
+  function start(fromIndex, recs) {
+    S.recs = recs || [];
+    S.index = fromIndex || 0;
+    resetQuestion();
+    S.screen = 'quiz';
+    beep('right');
+    render();
+  }
+
+  function finishRun() {
+    var run = { at: new Date().toISOString(), recs: S.recs.slice() };
+    S.lastRun = run;
+    S.history = S.history.concat([run]);
+    store.set(K_HIST, S.history);
+    store.del(K_PROG);
+    S.progress = null;
+    S.screen = 'result';
+    beep('win');
+    render();
+  }
+
+  function isCorrect(q) {
+    if (q.type === 'order') return qs.sel.length === q.options.length && qs.sel.every(function (v, i) { return v === q.answer[i]; });
+    if (q.type === 'match') return Object.keys(qs.assigned).length === q.pairs.length && q.pairs.every(function (_, i) { return qs.assigned[i] === i; });
+    if (q.type === 'multi') {
+      if (qs.sel.length !== q.answer.length) return false;
+      var a = qs.sel.slice().sort(), b = q.answer.slice().sort();
+      return a.every(function (v, i) { return v === b[i]; });
+    }
+    return qs.sel.length === 1 && qs.sel[0] === q.answer;
+  }
+
+  function onFinishQuestion() {
+    var q = QS[S.index];
+    S.recs = S.recs.concat([{ qid: q.id, attempts: qs.attempts, outcome: qs.outcome, chosen: qs.sel.slice() }]);
+    var nextIndex = S.index + 1;
+    beep(qs.outcome === 'first' ? 'right' : qs.outcome === 'hint' ? 'right' : 'wrong');
+    if (nextIndex % 10 === 0) {
+      S.stageDone = nextIndex / 10;
+      S.index = nextIndex;
+      saveProgress();
+      S.screen = 'stage';
+      render();
+      return;
+    }
+    S.index = nextIndex;
+    resetQuestion();
+    saveProgress();
+    render();
+  }
+
+  el.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    var q = QS[S.index];
+
+    if (act === 'sound') { S.settings.sound = !S.settings.sound; store.set(K_SET, S.settings); if (S.settings.sound) beep('right'); render(); return; }
+    if (act === 'zoom') { S.settings.zoom = !S.settings.zoom; store.set(K_SET, S.settings); render(); return; }
+    if (act === 'start') { start(0, []); return; }
+    if (act === 'resume') { start(S.progress.index, S.progress.recs); return; }
+    if (act === 'history') { qs.confirmClear = false; S.screen = 'history'; render(); return; }
+    if (act === 'back') { S.screen = S.lastRun ? 'result' : 'home'; render(); return; }
+    if (act === 'clear') { qs.confirmClear = true; render(); return; }
+    if (act === 'clearall') { S.history = []; store.del(K_HIST); qs.confirmClear = false; render(); return; }
+    if (act === 'review') { S.screen = 'review'; render(); return; }
+    if (act === 'parent') { S.screen = 'parent'; render(); return; }
+    if (act === 'nextstage') { resetQuestion(); S.screen = 'quiz'; beep('stage'); render(); return; }
+    if (act === 'showresult') { finishRun(); return; }
+
+    if (act === 'retry') { qs.retry[t.getAttribute('data-qid')] = +t.getAttribute('data-i'); render(); return; }
+
+    if (S.screen !== 'quiz') return;
+
+    if (act === 'opt') {
+      if (qs.phase === 'right' || qs.phase === 'explained') return;
+      var i = +t.getAttribute('data-i');
+      if (q.type === 'multi') {
+        qs.sel = qs.sel.indexOf(i) >= 0 ? qs.sel.filter(function (x) { return x !== i; }) : qs.sel.concat([i]);
+      } else qs.sel = [i];
+      render(); return;
+    }
+    if (act === 'pick') { var pi = +t.getAttribute('data-i'); qs.sel = qs.sel.concat([pi]); qs.pool = qs.pool.filter(function (x) { return x !== pi; }); render(); return; }
+    if (act === 'unpick') {
+      var pos = +t.getAttribute('data-pos'); var v = qs.sel[pos];
+      qs.sel = qs.sel.filter(function (_, k) { return k !== pos; }); qs.pool = qs.pool.concat([v]); render(); return;
+    }
+    if (act === 'reset') { qs.sel = []; qs.pool = q.options.map(function (_, k) { return k; }); render(); return; }
+    if (act === 'left') { qs.activeLeft = +t.getAttribute('data-i'); render(); return; }
+    if (act === 'right') {
+      if (qs.activeLeft === null) return;
+      qs.assigned[qs.activeLeft] = +t.getAttribute('data-i');
+      qs.activeLeft = null; render(); return;
+    }
+    if (act === 'practice') { qs.practicePick = +t.getAttribute('data-i'); render(); return; }
+
+    if (act === 'check') {
+      var ready = q.type === 'order' ? qs.sel.length === q.options.length
+        : q.type === 'match' ? Object.keys(qs.assigned).length === q.pairs.length
+        : qs.sel.length > 0;
+      if (!ready) return;
+      qs.attempts += 1;
+      if (isCorrect(q)) {
+        qs.outcome = qs.attempts === 1 ? 'first' : 'hint';
+        qs.phase = 'right';
+      } else if (qs.attempts === 1) {
+        qs.phase = 'hint';
+        qs.sel = [];
+        qs.assigned = {};
+        qs.pool = q.type === 'order' ? q.options.map(function (_, k) { return k; }) : [];
+      } else {
+        qs.outcome = 'miss';
+        qs.phase = 'explained';
+      }
+      render(); return;
+    }
+    if (act === 'next') { onFinishQuestion(); return; }
+  });
+
+  // ---------- بدء ----------
+  resetQuestion();
+  if (S.progress && S.progress.recs && S.progress.index < TOTAL && S.progress.recs.length) {
+    S.recs = S.progress.recs;
+    S.index = S.progress.index;
+    resetQuestion();
+  }
+  render();
+})();
+
+</script>
+</body>
+</html>

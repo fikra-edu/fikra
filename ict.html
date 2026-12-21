@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICT Quest - Grade 4, Term 1</title>
+<style>
+:root{
+  --bg1:#eef4ff; --bg2:#f7f0ff; --card:#ffffff; --ink:#1c2440; --muted:#5b6788;
+  --blue:#2f6fed; --blue-d:#1e4fbd; --green:#12a15b; --green-l:#e6f8ee;
+  --red:#e0455c; --red-l:#fdecef; --amber:#f2a318; --amber-l:#fff6e2;
+  --violet:#7b5cf0; --line:#dfe6f5; --shadow:0 8px 24px rgba(28,36,64,.10);
+  --radius:18px; --fs:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#eefaf4);
+  color:var(--ink); font-size:var(--fs); line-height:1.5; min-height:100vh;
+  padding:12px 12px 40px; max-width:820px; margin:0 auto;
+}
+body.fs2{--fs:18px} body.fs3{--fs:20.5px}
+h1,h2,h3{margin:0 0 6px; line-height:1.25}
+h1{font-size:1.45em} h2{font-size:1.2em} h3{font-size:1.02em}
+p{margin:0 0 10px}
+.card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin-bottom:12px}
+.row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.between{display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+.btn{
+  font:inherit; font-weight:700; border:0; border-radius:14px; padding:14px 18px;
+  background:var(--blue); color:#fff; cursor:pointer; min-height:52px; flex:1 1 auto;
+  box-shadow:0 4px 0 rgba(30,79,189,.35); transition:transform .06s ease, box-shadow .06s ease;
+}
+.btn:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(30,79,189,.35)}
+.btn[disabled]{opacity:.45; box-shadow:none; cursor:not-allowed}
+.btn.ghost{background:#fff; color:var(--blue-d); border:2px solid var(--line); box-shadow:none}
+.btn.small{padding:9px 12px; min-height:40px; font-size:.86em; flex:0 0 auto}
+.btn.green{background:var(--green); box-shadow:0 4px 0 rgba(9,110,62,.35)}
+.btn.red{background:var(--red); box-shadow:0 4px 0 rgba(160,30,50,.3)}
+.btn.violet{background:var(--violet); box-shadow:0 4px 0 rgba(88,60,200,.35)}
+.pill{display:inline-flex; gap:6px; align-items:center; background:#eef2fd; color:var(--blue-d);
+  border-radius:999px; padding:5px 12px; font-size:.82em; font-weight:700; white-space:nowrap}
+.pill.g{background:var(--green-l); color:#0b6b3d}
+.pill.a{background:var(--amber-l); color:#8a5a00}
+.pill.r{background:var(--red-l); color:#a3243a}
+.hidden{display:none !important}
+.muted{color:var(--muted); font-size:.9em}
+.tiny{font-size:.8em}
+.center{text-align:center}
+.topbar{display:flex; gap:6px; align-items:center; flex-wrap:nowrap; margin-bottom:10px}
+.stagepill{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; justify-content:center}
+.iconbtn{background:#fff; border:2px solid var(--line); border-radius:12px; min-width:40px; min-height:40px; padding:0 6px;
+  font-size:1em; font-weight:800; color:var(--blue-d); cursor:pointer; display:grid; place-items:center}
+.progress{height:12px; background:#e7ecf8; border-radius:99px; overflow:hidden; margin:8px 0 4px}
+.progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#4d8bff,#7b5cf0); transition:width .3s ease}
+.qtext{font-size:1.12em; font-weight:700; margin:10px 0 4px}
+.opts{display:grid; gap:10px; margin-top:12px}
+.opt{
+  display:flex; gap:12px; align-items:center; width:100%; text-align:left; font:inherit;
+  background:#f7f9ff; border:2px solid var(--line); border-radius:14px; padding:14px; cursor:pointer;
+  min-height:56px; color:var(--ink);
+}
+.opt .badge{flex:0 0 auto; width:30px; height:30px; border-radius:9px; background:#fff; border:2px solid var(--line);
+  display:grid; place-items:center; font-weight:800; color:var(--blue-d); font-size:.85em}
+.opt .txt{flex:1 1 auto}
+.opt.sel{border-color:var(--blue); background:#eaf1ff}
+.opt.sel .badge{background:var(--blue); color:#fff; border-color:var(--blue)}
+.opt.right{border-color:var(--green); background:var(--green-l)}
+.opt.right .badge{background:var(--green); color:#fff; border-color:var(--green)}
+.opt.wrong{border-color:var(--red); background:var(--red-l)}
+.opt.wrong .badge{background:var(--red); color:#fff; border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.chip{font:inherit; font-weight:700; background:#fff; border:2px solid var(--line); border-radius:999px;
+  padding:11px 16px; cursor:pointer; min-height:46px; color:var(--ink)}
+.chip.sel{background:var(--blue); color:#fff; border-color:var(--blue)}
+.seq{display:grid; gap:8px; margin-top:12px}
+.seqitem{display:flex; gap:10px; align-items:center; width:100%; text-align:left; font:inherit;
+  background:#f7f9ff; border:2px solid var(--line); border-radius:14px; padding:12px; cursor:pointer; min-height:52px}
+.seqitem .num{width:28px;height:28px;border-radius:8px;background:#fff;border:2px solid var(--line);
+  display:grid;place-items:center;font-weight:800;color:var(--blue-d);font-size:.82em}
+.seqitem.done{border-color:var(--violet); background:#f3efff}
+.seqitem.done .num{background:var(--violet); color:#fff; border-color:var(--violet)}
+.matchgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+.mitem{font:inherit; text-align:left; background:#f7f9ff; border:2px solid var(--line); border-radius:12px;
+  padding:10px; cursor:pointer; min-height:52px; font-size:.92em}
+.mitem.sel{border-color:var(--blue); background:#eaf1ff}
+.mitem.paired{border-color:var(--green); background:var(--green-l)}
+.fb{border-radius:16px; padding:14px; margin-top:14px; border:2px dashed var(--line); background:#fbfcff}
+.fb.hint{border-color:#f3c463; background:var(--amber-l)}
+.fb.ok{border-color:#7fd4a6; background:var(--green-l)}
+.fb.no{border-color:#f0a1ad; background:var(--red-l)}
+.fb.explain{border-color:#9fb6ef; background:#eef3ff}
+.fb h3{margin-bottom:4px}
+.robot{width:74px; height:74px; flex:0 0 auto}
+.robot .mood-happy,.robot .mood-sad,.robot .mood-think{display:none}
+.robot.happy .mood-happy{display:block} .robot.sad .mood-sad{display:block} .robot.think .mood-think{display:block}
+.stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+.stat{background:#f4f7ff; border-radius:12px; padding:8px 12px; font-weight:700; font-size:.86em}
+.bar{height:10px;background:#e7ecf8;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.bar.g > i{background:var(--green)} .bar.a > i{background:var(--amber)} .bar.r > i{background:var(--red)}
+.kv{display:grid; grid-template-columns:minmax(104px,auto) 1fr; gap:6px 12px; margin:8px 0}
+.kv>span{white-space:nowrap}
+.kv b{font-weight:800}
+details{background:#f7f9ff; border:2px solid var(--line); border-radius:14px; padding:12px; margin-top:10px}
+summary{cursor:pointer; font-weight:800}
+.ref{font-size:.8em; color:var(--muted); margin-top:6px}
+.list{margin:6px 0 0 18px; padding:0}
+.list li{margin-bottom:4px}
+table{width:100%; border-collapse:collapse; font-size:.86em; margin-top:8px}
+th,td{padding:7px 6px; border-bottom:1px solid var(--line); text-align:left}
+th{color:var(--muted); font-weight:700}
+.confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50}
+.confetti i{position:absolute; width:9px; height:14px; border-radius:2px; animation:fall 1.6s linear forwards}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(90vh) rotate(420deg);opacity:0}}
+.big{font-size:2.1em; font-weight:900; letter-spacing:-.5px}
+.grad{background:linear-gradient(90deg,#2f6fed,#7b5cf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:430px){ .matchgrid{grid-template-columns:1fr} .robot{width:60px;height:60px} }
+@media(prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body>
+<div class="confetti" id="confetti"></div>
+<div id="screen-home"></div>
+<div id="screen-quiz" class="hidden"></div>
+<div id="screen-results" class="hidden"></div>
+<div id="screen-review" class="hidden"></div>
+<div id="screen-parent" class="hidden"></div>
+<div id="screen-history" class="hidden"></div>
+<script>
+const QUESTIONS = [{"id":1,"stage":1,"level":"F","type":"mcq","skill":"S1","prompt":"Which tool measures the magnetic field to find metals buried under the ground?","options":["A ground-penetrating radar","A GPS receiver","A magnetometer","A drone camera"],"pos":2,"causes":[null,"Confuses the radar, which finds buried objects with radio waves, with a tool that measures magnetism","Confuses a satellite location device with a measuring instrument","A drone takes photos from the air; it does not measure magnetism"],"hint":"The name of the tool is built from the word 'magnet'.","explain":"The book defines the magnetometer as a device that measures the magnetic field, and it can be used to find metals in the ground.","ref":"Student Book, Unit 1, Lesson 1 (Scientific exploration tools), p. 7","practice":{"prompt":"Which tool sends radio waves into the ground to find buried objects?","options":["Ground-penetrating radar","GPS","A drone"],"answer":0,"why":"The ground-penetrating radar is the tool used to find objects buried under the ground."},"answer":2,"optionCauses":["Confuses the radar, which finds buried objects with radio waves, with a tool that measures magnetism","Confuses a satellite location device with a measuring instrument",null,"A drone takes photos from the air; it does not measure magnetism"]},{"id":2,"stage":1,"level":"F","type":"mcq","skill":"S1","prompt":"A GPS device works out where you are by connecting to ...","options":["satellites in space","radar stations on the ground","the operating system","cameras fixed on drones"],"pos":0,"causes":[null,"The radar looks under the ground; it does not locate places","Software cannot find your position in the street","Cameras take photos; they do not give a position"],"hint":"GPS stands for Global Positioning System, and 'positioning' comes from something above the Earth.","explain":"The GPS is used to reach the places you want to go to by connecting to satellites.","ref":"Student Book, Unit 1, Lesson 1, p. 7","practice":{"prompt":"What do the letters GPS stand for?","options":["Global Positioning System","General Program System","Ground Picture System"],"answer":0,"why":"GPS is the Global Positioning System."},"answer":0,"optionCauses":[null,"The radar looks under the ground; it does not locate places","Software cannot find your position in the street","Cameras take photos; they do not give a position"]},{"id":3,"stage":1,"level":"F","type":"tf","skill":"S5","prompt":"Read the sentence and decide: is it true or false?","statement":"Earphones are an assistive tool for people with weak sight.","is_true":false,"corrections":["Earphones help people who have difficulty hearing.","Earphones help people who cannot move their legs.","Earphones help people who cannot speak."],"causes":["Mixed up two senses: earphones work with hearing, not sight","Assistive tools for movement are sports tools such as prosthetic limbs","A speech tool is needed for people who cannot speak"],"hint":"Which sense does an earphone work with?","explain":"The lesson places earphones with tools that help people who have difficulty hearing; screen magnifier software is the tool for people with weak sight.","ref":"Student Book, Unit 1, Lesson 4 (Assistive technology), p. 19; Ministry weekly assessment, Week 4","practice":{"prompt":"Which tool helps a person with weak sight read a computer screen?","options":["Screen magnifier software","Earphones","A speech synthesizer"],"answer":0,"why":"Screen magnifier software enlarges what appears on the screen."}},{"id":4,"stage":1,"level":"F","type":"mcq","skill":"S2","prompt":"Which of these is an input device?","options":["The printer","The microphone","The speaker","The screen"],"pos":1,"causes":[null,"A printer is an output device: it prints results","A speaker is an output device: it sends sound out","A screen is an output device: it shows results"],"hint":"An input device brings something INTO the computer.","explain":"The lesson lists the camera, keyboard, touch screen and microphone as input devices; the printer, speakers and screen are output devices.","ref":"Student Book, Unit 1, Lesson 2 (Computers and their components), p. 11","practice":{"prompt":"Which of these is an output device?","options":["A printer","A keyboard","A camera"],"answer":0,"why":"A printer sends results out of the computer, so it is an output device."},"answer":1,"optionCauses":["A printer is an output device: it prints results",null,"A speaker is an output device: it sends sound out","A screen is an output device: it shows results"]},{"id":5,"stage":1,"level":"F","type":"mcq","skill":"S5","prompt":"Which device lets a person who cannot speak use a computer?","options":["A Braille reading device","A paper scanner","A screen magnifier","A speech synthesizer"],"pos":3,"causes":[null,"A Braille device is for blind users, not for speech","A scanner copies paper into the computer","A screen magnifier enlarges the screen for weak sight"],"hint":"The book names a device that 'speaks' for the user.","explain":"The speech synthesizer helps people with special needs who cannot speak to use the computer.","ref":"Student Book, Unit 1, Lesson 2, p. 11","practice":{"prompt":"Which device lets a blind person read text from the computer?","options":["A Braille device","A printer","A microphone"],"answer":0,"why":"The Braille device allows blind people to use the computer."},"answer":3,"optionCauses":["A Braille device is for blind users, not for speech","A scanner copies paper into the computer","A screen magnifier enlarges the screen for weak sight",null]},{"id":6,"stage":1,"level":"F","type":"fill","skill":"S3","prompt":"Complete the sentence: a computer receives data, processes it, and then shows the results, which are called ______.","wordbank":["information","hardware","software","keyboard"],"hint":"The processed result has a different name from the raw data you enter.","explain":"The computer receives data, processes it, and then displays the results, called information, through the output units.","ref":"Student Book, Unit 1, Lesson 2, p. 11","practice":{"prompt":"What do we call the raw facts you enter into a computer before it processes them?","options":["Data","Information","Hardware"],"answer":0,"why":"Data is what goes in; information is what comes out after processing."}},{"id":7,"stage":1,"level":"U","type":"mcq","skill":"S1","prompt":"Two teams search the same site. Team A uses a magnetometer. Team B uses a Rover C4. What can Team B do that Team A cannot?","options":["Detect coins buried deeper than one metre under the surface of the ground","Create 3-D images of the scanned area and show the depth of the targets","Work without any power supply for several hours in the open field","Take photographs of the site from the air and send them to a computer"],"pos":1,"causes":[null,"The book gives no depth limit; that is added information","No device in the lesson works without power","Taking photos from the air is the job of a drone"],"hint":"Look again at what the lesson says the Rover C4 adds beyond finding objects.","explain":"The Rover C4 finds buried objects and metals, and it can also create 3-D images of the scanned area, so users can see the probable position of targets and their depth.","ref":"Student Book, Unit 1, Lesson 1, p. 7","practice":{"prompt":"Besides the position of a buried object, what else does the Rover C4 show?","options":["Its depth","Its colour","Its price"],"answer":0,"why":"The 3-D images help users identify the positions of targets and their depth."},"answer":1,"optionCauses":["The book gives no depth limit; that is added information",null,"No device in the lesson works without power","Taking photos from the air is the job of a drone"]},{"id":8,"stage":1,"level":"U","type":"order","skill":"S3","prompt":"Put the steps in the right order for what happens when you type a sentence into Word.","items":["You type the letters with the keyboard","The CPU processes the data","The operating system receives the information from the CPU","The screen shows the information"],"hint":"Nothing can be processed before it is entered, and nothing can be shown before it is processed.","explain":"Data is entered through an input unit, the CPU processes it, the operating system receives the information from the CPU, and the screen displays it.","ref":"Student Book, Unit 1, Lessons 2 and 3, pp. 11, 15, 16","practice":{"prompt":"Which part carries out the processing of the data?","options":["The CPU","The keyboard","The screen"],"answer":0,"why":"The CPU is the central processing unit."}},{"id":9,"stage":1,"level":"U","type":"mcq","skill":"S2","prompt":"Which match is correct?","options":["Printer - brings text from paper into the computer","Microphone - sends sound out of the computer","Braille device - helps deaf people hear the computer","Scanner - brings text and pictures from paper into the computer"],"pos":3,"causes":[null,"A printer does the opposite: it puts the computer's work on paper","A microphone is an input device: sound goes in","A Braille device is for blind users, not for hearing"],"hint":"Check each device: does the described job really belong to it?","explain":"The scanner is the input device that copies text and pictures from paper into the computer; the printer, speakers and Braille device are output devices.","ref":"Ministry weekly assessment, Week 2; Student Book, Unit 1, Lesson 2, p. 11","practice":{"prompt":"Which device would you use to put a photo printed on paper into the computer?","options":["A scanner","A printer","A speaker"],"answer":0,"why":"A scanner is the input device for paper documents and pictures."},"answer":3,"optionCauses":["A printer does the opposite: it puts the computer's work on paper","A microphone is an input device: sound goes in","A Braille device is for blind users, not for hearing",null]},{"id":10,"stage":1,"level":"U","type":"match","skill":"S2","prompt":"Match each device with the job it does.","pairs":[["Braille device","lets blind people use the computer"],["Speech synthesizer","gives a voice to people who cannot speak"],["Screen","shows data, pictures and videos"],["Microphone","takes sound into the computer"]],"hint":"One device is for reading by touch, one for speaking, one for seeing and one for sound going in.","explain":"The lesson groups these devices by their job: the Braille device serves blind users, the speech synthesizer serves non-speaking users, the screen displays results, and the microphone is an input unit.","ref":"Student Book, Unit 1, Lesson 2, p. 11","practice":{"prompt":"Which of these belongs to the output devices?","options":["The screen","The microphone","The touch screen"],"answer":0,"why":"The screen displays results, so it is an output device."}},{"id":11,"stage":2,"level":"F","type":"mcq","skill":"S4","prompt":"Which one of these is an operating system?","options":["Word","Windows","PowerPoint","Google Chrome"],"pos":1,"causes":[null,"Word is a word-processing program that runs on the operating system","PowerPoint is a presentation program that runs on the operating system","Chrome is a browser, not an operating system"],"hint":"The lesson says a program asks this software to open it.","explain":"Windows is the operating system named in the lesson; Word, Excel and PowerPoint are programs that ask the operating system to open and run them.","ref":"Student Book, Unit 1, Lesson 3 (Operating systems), p. 15","practice":{"prompt":"Which of these is a word-processing program?","options":["Word","Windows","Google Chrome"],"answer":0,"why":"Word is used to write and format text."},"answer":1,"optionCauses":["Word is a word-processing program that runs on the operating system",null,"PowerPoint is a presentation program that runs on the operating system","Chrome is a browser, not an operating system"]},{"id":12,"stage":2,"level":"F","type":"mcq","skill":"S4","prompt":"Which program do you use to write and format text and insert pictures?","options":["Excel","Windows","Word","PowerPoint"],"pos":2,"causes":[null,"Excel is for spreadsheets and charts","Windows is the operating system","PowerPoint is for presentations, not for writing a text report"],"hint":"The lesson shows a report being written in a word-processing program.","explain":"Word is the word-processing program: it is used to write texts, format them and insert pictures.","ref":"Student Book, Unit 1, Lesson 3, p. 15; Ministry weekly assessment, Week 3","practice":{"prompt":"Which program is used to browse the internet?","options":["Google Chrome","Word","Excel"],"answer":0,"why":"A browser such as Google Chrome is used to browse the internet."},"answer":2,"optionCauses":["Excel is for spreadsheets and charts","Windows is the operating system",null,"PowerPoint is for presentations, not for writing a text report"]},{"id":13,"stage":2,"level":"F","type":"mcq","skill":"S7","prompt":"You collected the favourite-device answers of 10 classmates. Which program is the best to show the results as a bar chart?","options":["Word","Paint","PowerPoint","Excel"],"pos":3,"causes":[null,"Word is for writing texts, not for charts","The lesson says Paint is not the tool for analysing data","PowerPoint shows slides; it is not the data-chart tool named in the lesson"],"hint":"The lesson names the spreadsheet program that represents data graphically.","explain":"Excel is the spreadsheet program used to represent data with charts, for example a bar chart that compares two numbers.","ref":"Student Book, Unit 1, Lesson 6 (Data collection and analysis), p. 27; Ministry weekly assessment, Week 6","practice":{"prompt":"What kind of chart does the lesson use to compare the population of two cities?","options":["A bar chart","A pie chart","A line chart"],"answer":0,"why":"The lesson gives a bar chart as the easy way to show the difference."},"answer":3,"optionCauses":["Word is for writing texts, not for charts","The lesson says Paint is not the tool for analysing data","PowerPoint shows slides; it is not the data-chart tool named in the lesson",null]},{"id":14,"stage":2,"level":"F","type":"mcq","skill":"S2","prompt":"Which of these is software and not hardware?","options":["The PowerPoint program","The keyboard device","The computer screen","The office printer"],"pos":0,"causes":[null,"The keyboard is a part you can touch, so it is hardware","The screen is hardware","The printer is hardware"],"hint":"Hardware is the part you can touch.","explain":"The computer is divided into software, such as programs, and hardware, the parts you can touch, which are input and output devices.","ref":"Student Book, Unit 1, Lesson 2, p. 11","practice":{"prompt":"Which of these is hardware?","options":["The mouse","Windows","Word"],"answer":0,"why":"The mouse is a part you can touch."},"answer":0,"optionCauses":[null,"The keyboard is a part you can touch, so it is hardware","The screen is hardware","The printer is hardware"]},{"id":15,"stage":2,"level":"U","type":"mcq","skill":"S4","prompt":"Why does a program such as PowerPoint need the operating system?","options":["The operating system writes the slides for the program","The operating system prints the slides on the printer","The program asks the operating system to open and run it","The program uses the operating system as a screen"],"pos":2,"causes":[null,"The operating system does not create content","Printing is the printer's job","The screen is hardware, not the operating system"],"hint":"Think about who does what: the program wants to run, and something must allow that.","explain":"A program asks the operating system, which is another kind of software such as Windows, to open and run it.","ref":"Student Book, Unit 1, Lesson 3, p. 15","practice":{"prompt":"Which software must be installed for a computer to run at all?","options":["The operating system","A drawing program","A game"],"answer":0,"why":"The operating system is the essential software for running the computer."},"answer":2,"optionCauses":["The operating system does not create content","Printing is the printer's job",null,"The screen is hardware, not the operating system"]},{"id":16,"stage":2,"level":"U","type":"tf","skill":"S3","prompt":"Read the sentence and decide: is it true or false?","statement":"The CPU is the part that displays information on the screen.","is_true":false,"corrections":["The CPU processes the data, and the screen displays the information.","The CPU stores the data, and the printer displays the information.","The CPU enters the data, and the keyboard displays the information."],"causes":["Mixed up the processing job with the display job","Confused storage with processing and the printer with the screen","Confused input with processing"],"hint":"Ask which part works and which part shows the result.","explain":"The CPU processes the data. The operating system receives the information from the CPU and shows it on the screen, which is an output unit.","ref":"Student Book, Unit 1, Lesson 3, p. 16","practice":{"prompt":"Which part shows the information to the user?","options":["The screen","The CPU","The keyboard"],"answer":0,"why":"The screen is an output unit that displays information."}},{"id":17,"stage":2,"level":"U","type":"mcq","skill":"S5","prompt":"Screen magnifier software was made for ...","options":["people with weak hearing","people with weak sight","people who cannot speak","people who cannot move their legs"],"pos":1,"causes":[null,"Hearing is helped by earphones","Speaking is helped by a speech synthesizer","Movement is helped by sports tools such as prosthetic limbs"],"hint":"Think about what the word 'magnifier' does to the screen.","explain":"Screen magnifier programs enlarge everything on the screen, which helps people with weak sight interact with the computer.","ref":"Student Book, Unit 1, Lesson 4, p. 19","practice":{"prompt":"Which tool helps a person who cannot hear the sound from a video?","options":["Earphones","Screen magnifier software","A scanner"],"answer":0,"why":"Earphones help people who have difficulty hearing."},"answer":1,"optionCauses":["Hearing is helped by earphones",null,"Speaking is helped by a speech synthesizer","Movement is helped by sports tools such as prosthetic limbs"]},{"id":18,"stage":2,"level":"U","type":"mcq","skill":"S5","prompt":"Programs that turn text into speech and speech into text belong to ...","options":["alternative communication software","screen magnification programs","antivirus protection software","spreadsheet calculation programs"],"pos":0,"causes":[null,"Magnifier software enlarges the screen; it does not convert speech","Antivirus software protects files from viruses","Spreadsheet software handles numbers and charts"],"hint":"The name of the group is about communicating in another way.","explain":"Alternative communication software helps people with speech and language difficulties communicate; examples are programs that turn text into speech or speech into text.","ref":"Student Book, Unit 1, Lesson 4, p. 19","practice":{"prompt":"Which group of users is helped by alternative communication software?","options":["People with speech and language difficulties","People with weak sight","People who cannot move their legs"],"answer":0,"why":"It supports communication for people with speech and language difficulties."},"answer":0,"optionCauses":[null,"Magnifier software enlarges the screen; it does not convert speech","Antivirus software protects files from viruses","Spreadsheet software handles numbers and charts"]},{"id":19,"stage":2,"level":"U","type":"mcq","skill":"S6","prompt":"You saved a Word report but cannot find it. Where does the lesson say Word files are kept?","options":["In the Downloads folder","In the Pictures folder","In the Documents folder","In the printer queue"],"pos":2,"causes":[null,"Downloads is where files you download from the internet arrive","Pictures is for images, not Word files","A printer queue holds print jobs, not saved files"],"hint":"There is one folder for each kind of file: images, downloads, and documents.","explain":"The lesson says to look in Downloads for downloaded files, in Documents for a Word file and in Pictures for an image, and to use the search box next to Start.","ref":"Student Book, Unit 1, Lesson 5 (Common problems and solutions), p. 23","practice":{"prompt":"Where would you look first for a photo you saved?","options":["The Pictures folder","The Documents folder","The Downloads folder"],"answer":0,"why":"The lesson puts images in the Pictures folder."},"answer":2,"optionCauses":["Downloads is where files you download from the internet arrive","Pictures is for images, not Word files",null,"A printer queue holds print jobs, not saved files"]},{"id":20,"stage":2,"level":"U","type":"mcq","skill":"S6","prompt":"The screen has frozen and no longer shows information. What is the first thing the lesson tells you to try?","options":["Replace the screen with a new one straight away","Press Ctrl, Alt and Del together for a short time","Reinstall the operating system from the start","Unplug the keyboard cable and plug it back in"],"pos":1,"causes":[null,"Buying new parts is the last step, not the first","Reinstalling is not the first solution in the lesson","The keyboard has nothing to do with a frozen screen"],"hint":"The lesson gives three keys to press at the same time.","explain":"For a frozen screen the lesson says to press Ctrl+Alt+Del together, then to restart the computer if that does not work, and to ask your teacher or a family member if the problem continues.","ref":"Student Book, Unit 1, Lesson 5, p. 23; Ministry weekly assessment, Week 5","practice":{"prompt":"The mouse pointer will not move. What do you check first?","options":["That the mouse cable is connected correctly","That the printer is on","That the screen is clean"],"answer":0,"why":"Checking the mouse connection is the first solution in the lesson."},"answer":1,"optionCauses":["Buying new parts is the last step, not the first",null,"Reinstalling is not the first solution in the lesson","The keyboard has nothing to do with a frozen screen"]},{"id":21,"stage":3,"level":"U","type":"mcq","skill":"S8","prompt":"You want results that contain the exact phrase water conservation in Egypt. What do you put around the phrase?","options":["A plus sign before each word","A minus sign before each word","A hashtag before the phrase","Double quotation marks"],"pos":3,"causes":[null,"A plus sign keeps a word that the engine would ignore; it does not fix a phrase","A minus sign removes words from the results","A hashtag is not a search symbol in the lesson"],"hint":"The lesson says the search engine then gives results with exactly the same wording.","explain":"Putting the phrase between double quotation marks searches for that exact phrase, so the results use the same wording.","ref":"Student Book, Unit 2, Lesson 3 (Searching the internet), p. 40","practice":{"prompt":"What does the plus sign do in a search?","options":["It keeps a word the search engine would ignore","It removes a word from the results","It searches for an exact phrase"],"answer":0,"why":"The plus sign is used before a word that the search engine would normally ignore."},"answer":3,"optionCauses":["A plus sign keeps a word that the engine would ignore; it does not fix a phrase","A minus sign removes words from the results","A hashtag is not a search symbol in the lesson",null]},{"id":22,"stage":3,"level":"U","type":"mcq","skill":"S8","prompt":"Which symbol do you put before a word to keep it out of your search results?","options":["A plus sign","A minus sign","A slash","A hashtag"],"pos":1,"causes":[null,"A plus sign keeps a word in the search","A slash is not used for this in the lesson","A hashtag is not used for this in the lesson"],"hint":"You want to subtract that word from the results.","explain":"Writing a minus sign before a word excludes the results connected with that word.","ref":"Student Book, Unit 2, Lesson 3, p. 40; Ministry weekly assessment, Week 10","practice":{"prompt":"Which sign would you use to keep the word football in your results when the engine ignores it?","options":["+","-","#"],"answer":0,"why":"The plus sign keeps a word that the search engine would ignore."},"answer":1,"optionCauses":["A plus sign keeps a word in the search",null,"A slash is not used for this in the lesson","A hashtag is not used for this in the lesson"]},{"id":23,"stage":3,"level":"U","type":"mcq","skill":"S8","prompt":"You want to search for information about a picture instead of typing words. What does the lesson suggest?","options":["Use the camera button to upload the picture to the search","Type the word picture before your search","Save the picture in the Pictures folder first","Put the picture name between quotation marks"],"pos":0,"causes":[null,"Typing the word picture does not search by the image itself","Saving the file does not start an image search","Quotation marks search for exact words, not for an image"],"hint":"The lesson names a button shaped like a camera.","explain":"You can search with an image instead of words by using the camera button to upload the picture, and your teacher can help you do it.","ref":"Student Book, Unit 2, Lesson 3, p. 40; Ministry weekly assessment, Week 10","practice":{"prompt":"Searching by image is useful when you ...","options":["have a picture but do not know its name","want to remove a word from the results","want an exact phrase"],"answer":0,"why":"An image search helps when you have the picture but not the words for it."},"answer":0,"optionCauses":[null,"Typing the word picture does not search by the image itself","Saving the file does not start an image search","Quotation marks search for exact words, not for an image"]},{"id":24,"stage":3,"level":"A","type":"mcq","skill":"S8","prompt":"Your browser shows a warning that the site you opened is not safe. What is the best action?","options":["Continue on the site but use a stronger password","Download one file to test whether the site is safe","Leave the site and tell your teacher or a family member","Send the link to a friend and ask him to try it"],"pos":2,"causes":[null,"A strong password does not make an unsafe site safe","Downloading a test file is exactly what the lesson warns against","This moves the risk to another person instead of solving it"],"hint":"The lesson pairs a warning with two actions: leave, and tell someone who can help.","explain":"When a warning appears, the lesson says to talk to your teacher or a family member so they can protect you, and to avoid dealing with that site again.","ref":"Student Book, Unit 2, Lesson 3, p. 40; Ministry weekly assessment, Week 10","practice":{"prompt":"A safe browser is one that ...","options":["alerts you when you open an unsafe site","blocks every website","opens pages faster"],"answer":0,"why":"Safe browsers send alerts when you try to enter an unsafe site."},"answer":2,"optionCauses":["A strong password does not make an unsafe site safe","Downloading a test file is exactly what the lesson warns against",null,"This moves the risk to another person instead of solving it"]},{"id":25,"stage":3,"level":"A","type":"mcq","skill":"S9","prompt":"Genius wants to tag his friend in a photo he is about to publish. What must he do first, according to the lesson?","options":["Tag him first and tell him later","Tag him only if the photo is funny","Nothing: tagging friends is always allowed","Ask his friend for permission before tagging him"],"pos":3,"causes":[null,"The lesson asks first, because anyone who can reach the account sees the tag","Whether the photo is funny has nothing to do with permission","The lesson says to ask first; a tag shows the person to everyone who sees the post"],"hint":"Think about who can see a post with a tag in it.","explain":"When you tag someone, you identify that person in a post, a picture or a video, and anyone who can reach your account can see it, so you must ask your friends before tagging them.","ref":"Student Book, Unit 2, Lesson 2 (Correct and ethical use of IT), p. 36","practice":{"prompt":"What does the tag feature do?","options":["It identifies a person in a post, picture or video","It deletes a post","It hides a post from friends"],"answer":0,"why":"A tag identifies the person you point to."},"answer":3,"optionCauses":["The lesson asks first, because anyone who can reach the account sees the tag","Whether the photo is funny has nothing to do with permission","The lesson says to ask first; a tag shows the person to everyone who sees the post",null]},{"id":26,"stage":3,"level":"A","type":"mcq","skill":"S9","prompt":"Why must you write the source of the information you use in a presentation?","options":["Because slides look better with a source line","So that other people can know where the information came from","Because PowerPoint cannot save a slide without a source","Because a source makes the information correct"],"pos":1,"causes":[null,"The reason is about honesty and knowing the origin, not appearance","The program does not require a source to save","A source tells where information came from; it does not make it true"],"hint":"The lesson connects sources with honesty about other people's work.","explain":"Whether you are looking for information to share or to put in a PowerPoint presentation, it is important that other people know where you got it.","ref":"Student Book, Unit 2, Lesson 2, p. 36","practice":{"prompt":"When you use someone else's information, you should ...","options":["say where it came from","hide the source","change a few words and say nothing"],"answer":0,"why":"Attributing information to its source is the ethical use the lesson asks for."},"answer":1,"optionCauses":["The reason is about honesty and knowing the origin, not appearance",null,"The program does not require a source to save","A source tells where information came from; it does not make it true"]},{"id":27,"stage":3,"level":"A","type":"mcq","skill":"S9","prompt":"Egypt's Anti-Cybercrime Law No. 175 of 2018 treats which of these as a crime?","options":["Taking a break from studying","Installing an antivirus program","Hacking accounts and spreading false news","Saving your work in the Documents folder"],"pos":2,"causes":[null,"Resting is a healthy habit, not a crime","Antivirus programs protect devices","Saving files is normal use of the computer"],"hint":"The law is about attacks on accounts, data and truth.","explain":"Law No. 175 of 2018 criminalises acts such as hacking accounts and sites, attacking data, and spreading rumours and false news.","ref":"Student Book, Unit 2, Lesson 2, p. 36","practice":{"prompt":"Which behaviour does the Anti-Cybercrime Law punish?","options":["Attacking other people's data","Writing a school report","Using Excel for a chart"],"answer":0,"why":"Attacking data is one of the crimes named in the lesson."},"answer":2,"optionCauses":["Resting is a healthy habit, not a crime","Antivirus programs protect devices",null,"Saving files is normal use of the computer"]},{"id":28,"stage":3,"level":"A","type":"mcq","skill":"S9","prompt":"Personal Data Protection Law No. 151 of 2020 says that organisations must not collect or use personal data ...","options":["without the person's consent","without a printed form","without an internet connection","without a password manager"],"pos":0,"causes":[null,"The law is about consent, not paper forms","The law applies online and offline","A password manager is a personal tool, not a legal condition"],"hint":"The key idea is the person's agreement.","explain":"Law No. 151 of 2020 protects individuals' privacy and obliges organisations not to collect or use personal data without consent.","ref":"Student Book, Unit 2, Lesson 2, p. 36","practice":{"prompt":"What does the Personal Data Protection Law protect?","options":["People's privacy","The speed of the internet","The price of computers"],"answer":0,"why":"It protects the privacy of individuals and their personal data."},"answer":0,"optionCauses":[null,"The law is about consent, not paper forms","The law applies online and offline","A password manager is a personal tool, not a legal condition"]},{"id":29,"stage":3,"level":"A","type":"multi","skill":"S7","prompt":"Which of these are trusted sources for collecting data? Choose more than one answer.","options":["Books, magazines and articles","Opinion polls, interviews and experiments","Entertainment videos and comedy clips","Press talk shows and TV interviews"],"answer":[0,1],"causes":[null,null,"The lesson says entertainment videos are not a trusted source for data","The lesson says press talk shows are not a trusted source for data"],"hint":"Two of the four are named in the lesson as trusted; the other two are named as not trusted.","explain":"The lesson counts books, magazines and articles, and opinion polls, interviews and experiments, as trusted sources; it says entertainment videos and press talk shows are not.","ref":"Student Book, Unit 1, Lesson 6, p. 28; Ministry weekly assessment, Week 6","practice":{"prompt":"Before you use data in a project, what must you check?","options":["That it comes from a trusted source","That it fills a whole page","That it is a video"],"answer":0,"why":"Data must come from a trusted source, whatever its type."}},{"id":30,"stage":3,"level":"A","type":"order","skill":"S7","prompt":"Put the steps of a small data project in the right order.","items":["Collect the data from a trusted source","Enter the data in a spreadsheet such as Excel","Show the data as a bar chart","Analyse the results and explain what they mean"],"hint":"You cannot draw a chart before you have the numbers, and you cannot explain results before you see them.","explain":"Data is collected from a trusted source, represented graphically in a program such as Excel, and then analysed, which means reviewing the results and explaining their meaning.","ref":"Student Book, Unit 1, Lesson 6, pp. 26-27; Ministry weekly assessment, Week 6","practice":{"prompt":"What does data analysis mean?","options":["Reviewing the results and explaining their meaning","Typing the data into Excel","Printing the chart"],"answer":0,"why":"Analysis is reviewing the results and interpreting what they mean."}},{"id":31,"stage":4,"level":"U","type":"mcq","skill":"S10","prompt":"An email arrives from an address you do not know and contains only an advertisement. What does the lesson call this?","options":["Phishing","Identity theft","Spam","Cyberbullying"],"pos":2,"causes":[null,"Phishing pretends to come from a trusted body to steal data","Identity theft means someone uses your personal information","Cyberbullying is repeated insulting messages from a person"],"hint":"The lesson describes unwanted messages from an unknown address that carry advertising.","explain":"Spam means unwanted email that arrives from an unknown email address and contains an advertisement; the lesson says to ignore it.","ref":"Student Book, Unit 2, Lesson 1 (Protection from internet risks), p. 32; Ministry weekly assessment, Week 8","practice":{"prompt":"What should you do with spam messages?","options":["Ignore them","Reply with your name","Forward them to friends"],"answer":0,"why":"The lesson says to ignore annoying spam messages."},"answer":2,"optionCauses":["Phishing pretends to come from a trusted body to steal data","Identity theft means someone uses your personal information",null,"Cyberbullying is repeated insulting messages from a person"]},{"id":32,"stage":4,"level":"U","type":"mcq","skill":"S10","prompt":"Someone keeps publishing insulting messages about you again and again. What is this called?","options":["Spam email","Hacking a device","Phishing a password","Cyberbullying"],"pos":3,"causes":[null,"Spam is advertising mail from an unknown address","Hacking is entering a computer or account without permission","Phishing uses fake messages to steal passwords or card data"],"hint":"The lesson defines it as repeated bad behaviour from one person towards another.","explain":"Cyberbullying means that someone publishes or sends you messages with insulting words, repeatedly.","ref":"Student Book, Unit 2, Lesson 4 (Who is responsible for solving internet problems), p. 44; Ministry weekly assessment, Week 12","practice":{"prompt":"Which feature lets you stop a person from contacting you?","options":["Block","Tag","Download"],"answer":0,"why":"The block feature stops the person from reaching you."},"answer":3,"optionCauses":["Spam is advertising mail from an unknown address","Hacking is entering a computer or account without permission","Phishing uses fake messages to steal passwords or card data",null]},{"id":33,"stage":4,"level":"A","type":"mcq","skill":"S10","prompt":"A classmate is bullying you online. Which list of actions matches the lesson?","options":["Block him, tell your teacher or family, and you may complain to the Internet Crime Department","Delete your own account, stop using the internet for a month, and say nothing to anyone","Reply to him with stronger messages until he stops, then block him the same evening","Publish his messages on your page so that everyone can see what he wrote to you"],"pos":0,"causes":[null,"Leaving the internet does not solve the problem","Answering bullying with more insults makes the problem bigger","Publishing the messages spreads them instead of stopping the bully"],"hint":"The lesson gives three ways to get help, and one of them is an official body.","explain":"For cyberbullying the lesson says to block the person, to go to your teacher or a family member for help, and to go to the Internet Crime Department to complain and take legal steps.","ref":"Student Book, Unit 2, Lesson 4, p. 44; Ministry weekly assessment, Week 12","practice":{"prompt":"Which official body can take legal steps when your account is stolen?","options":["The Internet Crime Department","The school library","The printer service"],"answer":0,"why":"The Internet Crime Department handles complaints and legal action."},"answer":0,"optionCauses":[null,"Leaving the internet does not solve the problem","Answering bullying with more insults makes the problem bigger","Publishing the messages spreads them instead of stopping the bully"]},{"id":34,"stage":4,"level":"A","type":"multi","skill":"S10","prompt":"Which of these are methods of electronic fraud named in the lesson? Choose more than one answer.","options":["Phishing messages","Impersonation of a known body","Identity theft","Spam advertising mail"],"answer":[0,1,2],"causes":[null,null,null,"Spam is unwanted advertising mail; the lesson lists it as a nuisance to ignore, not as one of the three fraud methods"],"hint":"The lesson lists three fraud methods and treats spam as a separate nuisance.","explain":"The lesson names three methods of electronic fraud: phishing, impersonation and identity theft. Spam is unwanted advertising email.","ref":"Student Book, Unit 2, Lesson 4, p. 44","practice":{"prompt":"How many fraud methods does the lesson describe?","options":["Three","One","Five"],"answer":0,"why":"Phishing, impersonation and identity theft: three methods."}},{"id":35,"stage":4,"level":"A","type":"mcq","skill":"S10","prompt":"A message looks as if it comes from a trusted organisation and asks for your password. Which fraud method is this?","options":["Impersonation","Identity theft","Phishing","Hacking"],"pos":2,"causes":[null,"Impersonation is used to convince you to transfer money or share sensitive information, not mainly to collect passwords through a fake message","Identity theft happens after someone already has your information","Hacking is entering a device or account without permission"],"hint":"The lesson describes fake messages that look as if they come from trusted bodies to steal passwords or card data.","explain":"Phishing means sending fake messages that look as if they come from trusted bodies, in order to trick you and steal your data, such as passwords or card details.","ref":"Student Book, Unit 2, Lesson 4, p. 44","practice":{"prompt":"What does a phishing message usually want from you?","options":["Your password or card data","A school project","A photo of your homework"],"answer":0,"why":"Phishing aims at passwords and card details."},"answer":2,"optionCauses":["Impersonation is used to convince you to transfer money or share sensitive information, not mainly to collect passwords through a fake message","Identity theft happens after someone already has your information",null,"Hacking is entering a device or account without permission"]},{"id":36,"stage":4,"level":"A","type":"mcq","skill":"S10","prompt":"A person you do not know sends you a video file on a social network. What should you do?","options":["Open the file first and then decide","Tell your parent and do not open the file","Download the file to check its size","Share the file with your classmates"],"pos":1,"causes":[null,"The lesson warns that files may contain viruses; do not open unknown files","Checking the size does not make the file safe","Sharing an unknown file spreads the risk to others"],"hint":"The lesson says: do not open it, and tell the adult who can help you.","explain":"Files from unknown people can contain viruses, so the lesson says to tell your parent and not to open the file.","ref":"Student Book, Unit 2, Lesson 1, p. 33; Ministry weekly assessment, Week 8","practice":{"prompt":"What can a virus do to your device?","options":["Damage it or track your information","Make it faster","Improve the screen"],"answer":0,"why":"The lesson says viruses can damage your device or be used to track your information."},"answer":1,"optionCauses":["The lesson warns that files may contain viruses; do not open unknown files",null,"Checking the size does not make the file safe","Sharing an unknown file spreads the risk to others"]},{"id":37,"stage":4,"level":"A","type":"mcq","skill":"S10","prompt":"Why does the lesson say you should check a site before downloading a file from it?","options":["Because downloads from big websites always finish faster than downloads from small ones","Because a downloaded file cannot be deleted from the computer after it has been opened","Because downloading any file changes the password of the account you are using","Because files from untrusted sites may contain viruses that damage your device or track your information"],"pos":3,"causes":[null,"Speed is not the reason the lesson gives","Files can be deleted; that is not the lesson's point","A download does not change your password"],"hint":"The lesson explains the harm a file can carry.","explain":"Some files contain viruses, which can damage your device or be used to track your information, so you must check that the site is trusted before downloading.","ref":"Student Book, Unit 2, Lesson 1, p. 32","practice":{"prompt":"Before downloading a file you should check that the site is ...","options":["trusted","colourful","new"],"answer":0,"why":"If you are not sure the site is trusted, do not download from it."},"answer":3,"optionCauses":["Speed is not the reason the lesson gives","Files can be deleted; that is not the lesson's point","A download does not change your password",null]},{"id":38,"stage":4,"level":"C","type":"mcq","skill":"S10","prompt":"Genius clicks a link by mistake and lands on a site that is not suitable. What is the best next step, and why?","options":["Leave the site at once and tell a teacher or a family member, because they can help him feel safe","Stay on the site but close the browser after an hour, because the risk ends with time","Take a screenshot of the site, because proof is needed before leaving","Bookmark the site and ask a friend later, because friends know better"],"pos":0,"causes":[null,"Time on an unsafe site does not remove the risk, and the lesson says to leave it","Collecting proof is not the lesson's advice, and it keeps him on the site","Asking a friend puts another child at risk instead of an adult who can help"],"hint":"The lesson gives a two-part answer: leave, then talk to an adult.","explain":"If you enter an unsafe or unsuitable site by mistake, do not worry: just leave the site and tell your teacher or a family member so they can help you feel safe.","ref":"Student Book, Unit 2, Lesson 1, p. 32","practice":{"prompt":"Who does the lesson say you should ask before you enter a new site?","options":["Your teacher or a family member","A classmate","A stranger online"],"answer":0,"why":"The lesson says to ask your teacher or a family member before entering a new site."},"answer":0,"optionCauses":[null,"Time on an unsafe site does not remove the risk, and the lesson says to leave it","Collecting proof is not the lesson's advice, and it keeps him on the site","Asking a friend puts another child at risk instead of an adult who can help"]},{"id":39,"stage":4,"level":"C","type":"mcq","skill":"S10","prompt":"Which pair of actions best protects your private information on a social network?","options":["Use the same strong password on every account, and add your school name to your public profile","Accept every friend request you receive, and post your home address so friends can visit you","Turn off the antivirus program on your device, and delete all your messages at the end of each day","Set privacy so that only friends and family see your information, and think before posting a photo"],"pos":3,"causes":[null,"Reusing one password breaks another rule, and a school name is personal data the lesson protects","Accepting everyone and posting an address is exactly what the lesson warns against","Turning off protection makes the device weaker, and deleting messages does not protect privacy"],"hint":"One action controls who can see your information; the other controls what you publish.","explain":"The lesson says to check privacy settings so that only your friends and family can see your information, and to think carefully before publishing anything, especially photos and videos.","ref":"Student Book, Unit 2, Lesson 1, p. 32","practice":{"prompt":"Who should be able to see your information, according to the lesson?","options":["Only your friends and family","Everyone on the network","All the users you do not know"],"answer":0,"why":"The lesson says to make sure only friends and family can see your information."},"answer":3,"optionCauses":["Reusing one password breaks another rule, and a school name is personal data the lesson protects","Accepting everyone and posting an address is exactly what the lesson warns against","Turning off protection makes the device weaker, and deleting messages does not protect privacy",null]},{"id":40,"stage":4,"level":"C","type":"mcq","skill":"S10","prompt":"Someone used Mona's name, photo and phone number to send bad messages to her classmates. Which description fits, and who can help her?","options":["Spam messages, and she can ignore them until the sender stops writing to her","Phishing, and she should send her password to prove that the account belongs to her","Identity theft, and she can ask the Internet Crime Department for help","Hacking, and she should buy a new phone and stop using the internet for a while"],"pos":2,"causes":[null,"Spam is advertising from unknown senders; here her own information was used","Sending a password to strangers makes the theft worse","Hacking means entering a device or account, and a new phone does not stop the misuse of her data"],"hint":"The lesson defines a crime where someone uses your personal information, account, address, email or phone number.","explain":"Identity theft means someone used your personal information, your account on social networks, your address, email or phone number for bad purposes; the lesson says to ask the Internet Crime Department for help.","ref":"Student Book, Unit 2, Lesson 4, pp. 44-45; Ministry weekly assessment, Week 12","practice":{"prompt":"Which of these is personal information the lesson names?","options":["Your name, school name and address","The colour of your bag","The name of your pet"],"answer":0,"why":"The lesson names your name, school name and address as personal data to protect."},"answer":2,"optionCauses":["Spam is advertising from unknown senders; here her own information was used","Sending a password to strangers makes the theft worse",null,"Hacking means entering a device or account, and a new phone does not stop the misuse of her data"]},{"id":41,"stage":5,"level":"A","type":"mcq","skill":"S11","prompt":"Which description matches a strong password in the lesson?","options":["At least 4 characters, using small letters of the alphabet only","At least 8 characters, mixing letters, numbers and special symbols","At least 6 characters, using your first name and your year of birth","At least 10 characters, using digits only and no other characters"],"pos":1,"causes":[null,"Four letters are too short and easy to guess","A name and a birth year are personal information the lesson forbids in a password","Digits only, however many, leave out letters and symbols"],"hint":"The lesson gives a minimum length and three kinds of characters.","explain":"A strong password usually has at least 8 characters and contains letters, numbers and special symbols, and you should not use personal information such as your name, birth date or address.","ref":"Student Book, Unit 2, Lesson 5 (Digital safety), p. 48","practice":{"prompt":"Which of these should never be part of your password?","options":["Your birth date","A special symbol","A capital letter"],"answer":0,"why":"The lesson forbids using personal information such as your birth date."},"answer":1,"optionCauses":["Four letters are too short and easy to guess",null,"A name and a birth year are personal information the lesson forbids in a password","Digits only, however many, leave out letters and symbols"]},{"id":42,"stage":5,"level":"A","type":"mcq","skill":"S11","prompt":"The password Sara2014 has eight characters, letters and numbers. Why is it still weak?","options":["It is built from a name and a birth year, which is personal information that is easy to guess","It contains no capital letter at all, which is the only rule the lesson gives for a password","It is longer than the maximum length that the lesson allows for any password","It contains digits, and search engines ignore digits when they look for a password"],"pos":0,"causes":[null,"A capital letter would help, but the lesson's rule is about personal information","There is no maximum length rule in the lesson","Search engines ignore some words in searches; that has nothing to do with passwords"],"hint":"Look at what the letters and the digits in that password actually are.","explain":"The lesson says not to use personal information such as your name or your birth date in a password, because other people can guess it.","ref":"Student Book, Unit 2, Lesson 5, p. 48","practice":{"prompt":"Why should you avoid your own name in a password?","options":["Because it is easy for other people to guess","Because it makes the password too long","Because it slows the computer"],"answer":0,"why":"Personal information is easy for others to guess."},"answer":0,"optionCauses":[null,"A capital letter would help, but the lesson's rule is about personal information","There is no maximum length rule in the lesson","Search engines ignore some words in searches; that has nothing to do with passwords"]},{"id":43,"stage":5,"level":"A","type":"mcq","skill":"S11","prompt":"All four passwords below have eight characters. Which one is the strongest?","options":["abcdefgh","12345678","Sara2014","Abg65@iu"],"pos":3,"causes":[null,"Eight small letters with no numbers or symbols are easy to guess","Eight digits only are easy to guess","A name and a year are personal information, which the lesson forbids"],"hint":"Length is the same for all four, so compare what each one mixes.","explain":"Abg65@iu is one of the strong examples printed in the lesson: it mixes capital and small letters, numbers and a special symbol, and it contains no personal information.","ref":"Student Book, Unit 2, Lesson 5, p. 48; Ministry weekly assessment, Week 13","practice":{"prompt":"Which password would the lesson accept as strong?","options":["9045#@Ta","abc123","2014sara"],"answer":0,"why":"9045#@Ta is one of the strong examples in the lesson."},"answer":3,"optionCauses":["Eight small letters with no numbers or symbols are easy to guess","Eight digits only are easy to guess","A name and a year are personal information, which the lesson forbids",null]},{"id":44,"stage":5,"level":"C","type":"mcq","skill":"S11","prompt":"Why does the lesson advise against using one password for all your accounts?","options":["Because the computer runs slower with one password","Because each program needs a different number of characters","Because one stolen password would open every account you have","Because long passwords cannot be typed twice"],"pos":2,"causes":[null,"Password choice does not affect the speed of the computer","Programs do not require different numbers of characters in the lesson","The lesson does not give a length limit of that kind"],"hint":"Think about what happens to the other accounts when one is broken into.","explain":"The lesson says not to use the same password for all your accounts, and suggests a password manager program to create and store them safely.","ref":"Student Book, Unit 2, Lesson 5, p. 48","practice":{"prompt":"What tool can create and store strong passwords safely?","options":["A password manager program","A spreadsheet","A printer"],"answer":0,"why":"The lesson names password manager programs."},"answer":2,"optionCauses":["Password choice does not affect the speed of the computer","Programs do not require different numbers of characters in the lesson",null,"The lesson does not give a length limit of that kind"]},{"id":45,"stage":5,"level":"C","type":"mcq","skill":"S11","prompt":"A virus has damaged some of your files. What can antivirus software do about it?","options":["It can repair files that the viruses damaged","It can restore the internet connection","It can create new passwords for your accounts","It can replace the damaged hard disk"],"pos":0,"causes":[null,"The connection is not the antivirus program's job","Passwords are handled by you or by a password manager","Repairing software files is not the same as replacing hardware"],"hint":"The lesson says antivirus software does two things: find harmful programs, and act on damaged files.","explain":"Antivirus programs detect viruses and harmful programs, and they may also repair the files that the viruses damaged.","ref":"Student Book, Unit 2, Lesson 5, p. 48; Ministry weekly assessment, Week 13","practice":{"prompt":"Antivirus software is installed to ...","options":["protect your files from damage","make games run faster","store your photos"],"answer":0,"why":"Antivirus software protects your files from being damaged."},"answer":0,"optionCauses":[null,"The connection is not the antivirus program's job","Passwords are handled by you or by a password manager","Repairing software files is not the same as replacing hardware"]},{"id":46,"stage":5,"level":"C","type":"mcq","skill":"S11","prompt":"Four situations are described. Which one is hacking?","options":["You copy a photo from your camera into the pictures folder on your own laptop","A stranger opens your computer through the internet without your permission","A friend sends you a message on a school forum about next week's homework","You install an antivirus program on your own device and scan it every week"],"pos":1,"causes":[null,"Copying your own photo is normal use of the computer","Sending a message is communication, not breaking in","Installing protection on your own device is allowed and useful"],"hint":"The lesson defines it as someone getting into your computer through the internet.","explain":"Hacking means that someone is able to enter your computer through the internet; the lesson warns you to close your device and accounts after use to reduce that risk.","ref":"Student Book, Unit 2, Lesson 5, p. 49","practice":{"prompt":"What should you do with your computer and accounts after you finish using them?","options":["Close them","Leave them open for the day","Share the password with friends"],"answer":0,"why":"The lesson says to close your computer and accounts after every use."},"answer":1,"optionCauses":["Copying your own photo is normal use of the computer",null,"Sending a message is communication, not breaking in","Installing protection on your own device is allowed and useful"]},{"id":47,"stage":5,"level":"C","type":"fill","skill":"S11","prompt":"Complete the rule: a strong password has at least ______ characters, with letters, numbers and special symbols.","wordbank":["8","4","12","6"],"hint":"It is the smallest number the lesson allows for a strong password.","explain":"The lesson states that a strong password usually consists of at least 8 characters and contains letters, numbers and special symbols.","ref":"Student Book, Unit 2, Lesson 5, p. 48","practice":{"prompt":"Besides letters and numbers, what else should a strong password contain?","options":["Special symbols","Your address","Your school name"],"answer":0,"why":"Letters, numbers and special symbols together."}},{"id":48,"stage":5,"level":"C","type":"mcq","skill":"S12","prompt":"Genius made a poster for his report. It uses five different font sizes, no pictures and long paragraphs. What should he change, and why?","options":["Add more text on each line and remove the pictures, so that no information is lost from the report","Remove the titles from the poster, so that the pictures can be printed in a bigger size on the page","Use as many different colours as possible on the poster, so that it looks modern and attractive to read","Use consistent font sizes for titles and subtitles and add suitable pictures, so the poster is easy to read"],"pos":3,"causes":[null,"More text makes a poster harder to read, not easier","Removing titles hides the structure of the report","Many colours do not fix unreadable text; the lesson asks for suitable colours"],"hint":"The lesson lists what a poster must contain to be readable.","explain":"When you make a poster you must use suitable colours, drawings and pictures, keep the font sizes of main and sub-titles consistent, and make the poster easy to read.","ref":"Student Book, Unit 2, Lesson 6 (Applied project), p. 52; Ministry weekly assessment, Week 14","practice":{"prompt":"A good poster should be ...","options":["easy to read","full of long paragraphs","written in one tiny font"],"answer":0,"why":"The lesson asks for a poster that is easy to read."},"answer":3,"optionCauses":["More text makes a poster harder to read, not easier","Removing titles hides the structure of the report","Many colours do not fix unreadable text; the lesson asks for suitable colours",null]},{"id":49,"stage":5,"level":"C","type":"multi","skill":"S12","prompt":"Which tools can you use to present a digital report, according to the lesson? Choose more than one answer.","options":["A slide presentation","A printed poster","A live video chat","A Paint drawing"],"answer":[0,1,2],"causes":[null,null,null,"The lesson lists Paint neither as a report tool nor as a data-analysis tool"],"hint":"The lesson names three presentation tools: one with slides, one printed, one live with a camera.","explain":"The lesson names three tools for presenting a report: a PowerPoint presentation, a poster, and video chat, which needs a device with a camera such as a laptop, tablet or phone.","ref":"Student Book, Unit 2, Lesson 6, p. 52; Ministry weekly assessment, Week 14","practice":{"prompt":"Video chat needs a device that has ...","options":["a camera","a printer","a scanner"],"answer":0,"why":"Video chat runs on devices with a camera, such as a laptop, tablet or phone."}},{"id":50,"stage":5,"level":"C","type":"mcq","skill":"S12","prompt":"Genius must explain his water-conservation report to his grandparents, who live in another city, and leave them something to read afterwards. Which two tools from the lesson fit best?","options":["A poster for the live explanation, and video chat for reading afterwards","Excel for the live explanation, and a scanner for reading afterwards","Video chat for the live explanation, and a poster for reading afterwards","A printer for the live explanation, and Word for reading afterwards"],"pos":2,"causes":[null,"A poster cannot carry a live conversation to another city","Excel is for data charts, and a scanner copies paper; neither explains live","A printer makes copies, and Word writes text; neither holds a live talk"],"hint":"One tool is live and needs a camera; the other is printed and stays with the reader.","explain":"Video chat lets you hold an instant conversation over devices with cameras, and a poster presents the report in printed form that can be read later, so the two together cover both needs.","ref":"Student Book, Unit 2, Lesson 6, p. 52","practice":{"prompt":"Which tool lets you talk to someone in another city and see them?","options":["Video chat","A poster","A spreadsheet"],"answer":0,"why":"Video chat is the instant conversation tool with a camera."},"answer":2,"optionCauses":["A poster cannot carry a live conversation to another city","Excel is for data charts, and a scanner copies paper; neither explains live",null,"A printer makes copies, and Word writes text; neither holds a live talk"]}];
+const SKILLS = {
+ S1:"Scientific exploration tools (GPS, radar, magnetometer)",
+ S2:"Computer parts: input and output devices",
+ S3:"Data, information and how a computer processes them",
+ S4:"Software and operating systems",
+ S5:"Assistive technology",
+ S6:"Fixing common computer problems",
+ S7:"Collecting and analysing data",
+ S8:"Searching the internet safely and smartly",
+ S9:"Digital ethics and digital laws",
+ S10:"Internet risks, bullying and fraud",
+ S11:"Passwords, antivirus and digital security",
+ S12:"Digital reports and presentation tools"
+};
+const STAGE_NAMES=["Discover","Build","Search and think","Stay safe","Master"];
+
+/* ---------- storage (safe) ---------- */
+const KEY_S='ict4.settings', KEY_C='ict4.current', KEY_H='ict4.history';
+let LS_OK=true;
+function lsGet(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ LS_OK=false; return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ LS_OK=false; return false; } }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){ LS_OK=false; } }
+let settings = lsGet(KEY_S,{sound:true,fs:1});
+let history = lsGet(KEY_H,[]);
+
+/* ---------- audio ---------- */
+let actx=null;
+function tone(freq,start,dur,type,vol){
+  if(!settings.sound) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    const t0=actx.currentTime+start;
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.16,t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0+dur+0.02);
+  }catch(e){}
+}
+const SFX={
+  correct(){ tone(660,0,.12,'triangle'); tone(880,.11,.16,'triangle'); },
+  wrong(){ tone(220,0,.18,'sine',.13); tone(165,.14,.22,'sine',.12); },
+  hint(){ tone(520,0,.1,'sine',.1); tone(620,.1,.12,'sine',.1); },
+  next(){ tone(440,0,.07,'sine',.08); },
+  stage(){ [523,659,784,1046].forEach((f,i)=>tone(f,i*.1,.18,'triangle',.14)); },
+  win(){ [523,659,784,1046,1318].forEach((f,i)=>tone(f,i*.12,.24,'triangle',.15)); }
+};
+function toggleSound(){ settings.sound=!settings.sound; lsSet(KEY_S,settings); if(settings.sound) SFX.next(); render(); }
+function setFS(n){ settings.fs=n; lsSet(KEY_S,settings); applyFS(); }
+function applyFS(){ document.body.className = settings.fs===2?'fs2':(settings.fs===3?'fs3':''); }
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function show(id){
+  ['home','quiz','results','review','parent','history'].forEach(n=>{
+    const el=document.getElementById('screen-'+n);
+    if(el) el.classList.toggle('hidden', n!==id);
+  });
+  window.scrollTo(0,0);
+}
+function robot(mood){ return '<svg class="robot '+(mood||'happy')+'" viewBox="0 0 100 100" aria-hidden="true">'
+ +'<rect x="18" y="26" width="64" height="52" rx="16" fill="#dfe8ff" stroke="#2f6fed" stroke-width="3"/>'
+ +'<circle cx="50" cy="14" r="6" fill="#2f6fed"/><line x1="50" y1="20" x2="50" y2="26" stroke="#2f6fed" stroke-width="3"/>'
+ +'<circle cx="37" cy="48" r="7" fill="#fff" stroke="#2f6fed" stroke-width="2"/><circle cx="63" cy="48" r="7" fill="#fff" stroke="#2f6fed" stroke-width="2"/>'
+ +'<circle cx="38" cy="49" r="3" fill="#1c2440"/><circle cx="64" cy="49" r="3" fill="#1c2440"/>'
+ +'<path class="mood-happy" d="M36 62 Q50 74 64 62" stroke="#12a15b" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+ +'<path class="mood-sad" d="M36 70 Q50 58 64 70" stroke="#e0455c" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+ +'<line class="mood-think" x1="38" y1="66" x2="62" y2="66" stroke="#7b5cf0" stroke-width="3.5" stroke-linecap="round"/>'
+ +'<rect x="26" y="78" width="48" height="8" rx="4" fill="#c9d7fb"/></svg>'; }
+function praise(i){
+  const P=["Excellent!","Well done!","That is right!","Perfect!","Great thinking!","Exactly right!","Brilliant!","Spot on!"];
+  return P[i%P.length];
+}
+function levelOf(q){ return {F:'Foundation',U:'Understanding',A:'Analysis',C:'Challenge'}[q.level]; }
+
+/* ---------- attempt state ---------- */
+let A=null;            // {res:{}, idx, startedAt, mode:'full'|'single', single:id}
+let UI={phase:'answer',sel:[],seq:[],matchSel:null,pairs:{},locked:false,stageDone:false,practiceSel:null,practiceDone:false};
+let saved = lsGet(KEY_C,null);
+
+function cur(){ return A.mode==='single' ? QUESTIONS.find(q=>q.id===A.single) : QUESTIONS[A.idx]; }
+function entry(q){ if(!A.res[q.id]) A.res[q.id]={tries:0,outcome:null,picks:[],causes:[],hint:false,explain:false,practice:null}; return A.res[q.id]; }
+function saveCurrent(){ if(A && A.mode==='full') lsSet(KEY_C,{idx:A.idx,res:A.res,startedAt:A.startedAt,mode:'full'}); }
+function newAttempt(){ A={res:{},idx:0,startedAt:Date.now(),mode:'full'}; UI={phase:'answer',sel:[],seq:[],matchSel:null,pairs:{},locked:false,stageDone:false,practiceSel:null,practiceDone:false}; saveCurrent(); show('quiz'); render(); }
+
+function render(){
+  applyFS();
+  if(!A || A.mode==='single' || document.getElementById('screen-quiz').classList.contains('hidden')===false){ }
+  const onQuiz = !document.getElementById('screen-quiz').classList.contains('hidden');
+  if(onQuiz && A) renderQuiz();
+  else if(!document.getElementById('screen-results').classList.contains('hidden')) renderResults();
+  else if(!document.getElementById('screen-review').classList.contains('hidden')) renderReview();
+  else if(!document.getElementById('screen-parent').classList.contains('hidden')) renderParent();
+  else if(!document.getElementById('screen-history').classList.contains('hidden')) renderHistory();
+  else renderHome();
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  saved = lsGet(KEY_C,null);
+  const done = saved ? Object.keys(saved.res||{}).length : 0;
+  const best = history.reduce((m,h)=>Math.max(m,h.score),0);
+  document.getElementById('screen-home').innerHTML = `
+  <div class="card">
+    <div class="row" style="align-items:flex-start">
+      ${robot('happy')}
+      <div style="flex:1 1 180px">
+        <h1>ICT Quest <span class="grad">Grade 4</span></h1>
+        <p class="muted">Term 1 - Information and Communication Technology. 50 questions in 5 stages, from the Ministry student book and the Ministry weekly assessments.</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <span class="pill">Student: Genius</span>
+      <span class="pill g">Best: ${best}/50</span>
+      <span class="pill a">Attempts: ${history.length}</span>
+    </div>
+  </div>
+  ${saved && done>0 ? `<div class="card">
+    <h2>Continue where you stopped</h2>
+    <p class="muted">You answered ${done} of 50 questions in your last attempt. Nothing was lost.</p>
+    <button class="btn green" onclick="resumeAttempt()">Continue from question ${Math.min(done+1,50)}</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="newAttempt()">Start a new attempt instead</button>
+  </div>`:''}
+  <div class="card">
+    <h2>${saved && done>0?'Or start again':'Start the quest'}</h2>
+    <p class="muted">Stage 1 Discover - Stage 2 Build - Stage 3 Search and think - Stage 4 Stay safe - Stage 5 Master. Each stage has 10 questions.</p>
+    <button class="btn" onclick="newAttempt()">Start a new attempt</button>
+  </div>
+  <div class="card">
+    <div class="between">
+      <h2 style="margin:0">Settings</h2>
+      <div class="row">
+        <button class="iconbtn" onclick="toggleSound()" title="Sound on or off">${settings.sound?'🔊':'🔇'}</button>
+        <button class="iconbtn" onclick="setFS(1)" title="Normal text">A</button>
+        <button class="iconbtn" onclick="setFS(2)" title="Bigger text">A+</button>
+        <button class="iconbtn" onclick="setFS(3)" title="Biggest text">A++</button>
+      </div>
+    </div>
+    <p class="tiny muted" style="margin-top:8px">Sound: ${settings.sound?'on':'off'}. Text size: ${settings.fs===1?'normal':(settings.fs===2?'bigger':'biggest')}.</p>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost small" onclick="show('history');render()">My results (${history.length})</button>
+      ${history.length?`<button class="btn ghost small" onclick="show('parent');render()">Parent report</button>`:''}
+    </div>
+    ${!LS_OK?'<p class="tiny" style="color:#a3243a;margin-top:8px">This browser is not saving results (storage blocked). The quiz still works, but results will be lost when you close the page.</p>':''}
+  </div>`;
+}
+
+function resumeAttempt(){
+  if(!saved) return newAttempt();
+  A={res:saved.res||{},idx:saved.idx||0,startedAt:saved.startedAt||Date.now(),mode:'full'};
+  // move to first unanswered question
+  while(A.idx<QUESTIONS.length && A.res[QUESTIONS[A.idx].id] && A.res[QUESTIONS[A.idx].id].outcome) A.idx++;
+  if(A.idx>=QUESTIONS.length) A.idx=QUESTIONS.length-1;
+  UI={phase:'answer',sel:[],seq:[],matchSel:null,pairs:{},locked:false,stageDone:false,practiceSel:null,practiceDone:false};
+  show('quiz'); renderQuiz();
+}
+
+/* ---------- quiz ---------- */
+function answeredCount(){ return Object.keys(A.res).filter(id=>A.res[id].outcome).length; }
+function coins(){ return Object.keys(A.res).filter(id=>A.res[id].outcome==='first').length*3 + Object.keys(A.res).filter(id=>A.res[id].outcome==='hint').length*2 + Object.keys(A.res).filter(id=>A.res[id].outcome==='explain').length; }
+
+function renderQuiz(){
+  const q=cur(), r=entry(q);
+  const st=q.stage;
+  const n=answeredCount();
+  const pct = A.mode==='single' ? 100 : Math.round(n/QUESTIONS.length*100);
+  const head = `<div class="topbar">
+    <button class="iconbtn" onclick="quitQuiz()" title="Home">⌂</button>
+    <span class="pill a">★ ${coins()}</span>
+    <button class="iconbtn" onclick="toggleSound()" title="Sound">${settings.sound?'🔊':'🔇'}</button>
+    <button class="iconbtn" onclick="setFS(${settings.fs===3?1:settings.fs+1})" title="Text size">A+</button>
+  </div>`;
+
+  if(UI.stageDone){
+    document.getElementById('screen-quiz').innerHTML = head + `
+      <div class="card center">
+        ${robot('happy')}
+        <h1>Stage ${st-1} complete!</h1>
+        <p>You finished stage ${st-1} of 5. ${n} of 50 questions done.</p>
+        <div class="progress"><i style="width:${pct}%"></i></div>
+        <button class="btn green" onclick="UI.stageDone=false;renderQuiz()">Start stage ${st}: ${STAGE_NAMES[st-1]}</button>
+      </div>`;
+    return;
+  }
+
+  let body='';
+  const locked = !!r.outcome;
+  if(q.type==='mcq'){
+    body = `<div class="opts">${q.options.map((o,i)=>{
+      let cls='opt';
+      if(UI.sel.includes(i)) cls+=' sel';
+      if(locked && i===q.answer) cls+=' right';
+      if(locked && UI.sel.includes(i) && i!==q.answer) cls+=' wrong';
+      if(r.outcome && r.picks.includes(i) && i!==q.answer && !UI.sel.includes(i)) cls+=' wrong';
+      return `<button class="${cls}" ${locked?'disabled':''} onclick="pickMCQ(${i})"><span class="badge">${'ABCD'[i]}</span><span class="txt">${esc(o)}</span></button>`;
+    }).join('')}</div>`;
+  }
+  else if(q.type==='multi'){
+    body = `<p class="tiny muted">Choose more than one answer, then press Check.</p><div class="opts">${q.options.map((o,i)=>{
+      let cls='opt'; if(UI.sel.includes(i)) cls+=' sel';
+      if(locked && q.answer.includes(i)) cls+=' right';
+      if(locked && UI.sel.includes(i) && !q.answer.includes(i)) cls+=' wrong';
+      return `<button class="${cls}" ${locked?'disabled':''} onclick="toggleMulti(${i})"><span class="badge">${UI.sel.includes(i)?'✓':'+'}</span><span class="txt">${esc(o)}</span></button>`;
+    }).join('')}</div>
+    ${locked?'':'<button class="btn" style="margin-top:12px" onclick="submitMulti()">Check my answer</button>'}`;
+  }
+  else if(q.type==='tf'){
+    body = `<p class="qtext">${esc(q.statement)}</p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ${UI.sel[0]==='T'?'':'ghost'}" ${locked?'disabled':''} onclick="pickTF(true)">True</button>
+        <button class="btn ${UI.sel[0]==='F'?'':'ghost'}" ${locked?'disabled':''} onclick="pickTF(false)">False</button>
+      </div>
+      ${UI.sel[0]==='F'&&!locked?`<div style="margin-top:14px"><p class="tiny muted">Now choose the correction that makes the sentence true:</p>
+        <div class="opts">${q.corrections.map((c,i)=>`<button class="opt" onclick="pickCorrection(${i})"><span class="badge">${i+1}</span><span class="txt">${esc(c)}</span></button>`).join('')}</div></div>`:''}
+      ${locked?`<div class="tiny muted" style="margin-top:10px">Correct answer: ${q.is_true?'True':'False'}${q.is_true?'':' - '+esc(q.corrections[0])}</div>`:''}`;
+  }
+  else if(q.type==='fill'){
+    body = `<p class="qtext">${esc(q.prompt)}</p><div class="chips">${q.wordbank.map((w,i)=>{
+      let cls='chip'; if(UI.sel[0]===i) cls+=' sel';
+      if(locked && w===q.wordbank[0]) cls+=' sel';
+      return `<button class="${cls}" ${locked?'disabled':''} onclick="pickFill(${i})">${esc(w)}</button>`;
+    }).join('')}</div>`;
+  }
+  else if(q.type==='order'){
+    body = `<p class="tiny muted">Tap the steps in the right order.</p>
+      <div class="seq">${q.items.map((it,i)=>{
+        const at=UI.seq.indexOf(i);
+        return `<button class="seqitem ${at>=0?'done':''}" ${locked?'disabled':''} onclick="pickSeq(${i})">
+          <span class="num">${at>=0?at+1:'-'}</span><span class="txt">${esc(it)}</span></button>`;
+      }).join('')}</div>
+      ${UI.seq.length?`<button class="btn ghost small" style="margin-top:10px" onclick="UI.seq=[];renderQuiz()">Clear order</button>`:''}`;
+  }
+  else if(q.type==='match'){
+    const rights=q.pairs.map(p=>p[1]).slice().sort();
+    body = `<p class="tiny muted">Tap a device on the left, then its job on the right.</p>
+      <div class="matchgrid">
+        <div>${q.pairs.map((p,i)=>`<button class="mitem ${Object.keys(UI.pairs).includes(String(i))?'paired':(UI.matchSel===i?'sel':'')}" ${locked?'disabled':''} onclick="pickLeft(${i})" style="width:100%;margin-bottom:8px">${esc(p[0])}</button>`).join('')}</div>
+        <div>${rights.map((rt,j)=>`<button class="mitem ${Object.values(UI.pairs).includes(rt)?'paired':''}" ${locked?'disabled':''} onclick="pickRight(${j})" style="width:100%;margin-bottom:8px">${esc(rt)}</button>`).join('')}</div>
+      </div>`;
+  }
+
+  let fb='';
+  if(UI.phase==='hint'){
+    fb = `<div class="fb hint"><h3>Not yet. Here is a hint.</h3><p>${esc(q.hint)}</p><p class="tiny muted">Try the question again. You get another try.</p></div>`;
+  } else if(UI.phase==='explain'){
+    fb = `<div class="fb explain"><h3>Let us look at the idea again</h3><p>${esc(q.explain)}</p>
+      <p class="ref">Source: ${esc(q.ref)}</p>
+      <div style="border-top:2px dashed #c9d7fb;margin:10px 0;padding-top:10px">
+        <h3>Quick check: ${esc(q.practice.prompt)}</h3>
+        <div class="opts">${q.practice.options.map((o,i)=>{
+          let cls='opt';
+          if(UI.practiceDone && i===q.practice.answer) cls+=' right';
+          if(UI.practiceDone && UI.practiceSel===i && i!==q.practice.answer) cls+=' wrong';
+          return `<button class="${cls}" ${UI.practiceDone?'disabled':''} onclick="pickPractice(${i})"><span class="badge">${'ABC'[i]}</span><span class="txt">${esc(o)}</span></button>`;
+        }).join('')}</div>
+        ${UI.practiceDone?`<p class="tiny" style="margin-top:8px"><b>${esc(q.practice.why)}</b></p>
+          <button class="btn violet" style="margin-top:8px" onclick="UI.phase='retry';renderQuiz()">Now try the question once more</button>`:''}
+      </div></div>`;
+  } else if(UI.phase==='retry'){
+    fb = `<div class="fb explain"><h3>Your third and last try</h3><p>${esc(q.explain)}</p></div>`;
+  } else if(UI.phase==='solved'){
+    const how = r.outcome==='first' ? 'on your first try' : (r.outcome==='hint' ? 'after a hint' : 'after the explanation');
+    fb = `<div class="fb ok"><h3>${praise(q.id)} Correct ${how}.</h3><p>${esc(q.explain)}</p>
+      <p class="ref">Source: ${esc(q.ref)}</p>
+      <p class="tiny">Independence: ${r.outcome==='first'?'solved alone':(r.outcome==='hint'?'solved with a hint':'solved after the explanation')}.</p></div>`;
+  } else if(UI.phase==='revealed'){
+    const ans = correctText(q);
+    fb = `<div class="fb no"><h3>The right answer is: ${esc(ans)}</h3><p>${esc(q.explain)}</p>
+      <p class="ref">Source: ${esc(q.ref)}</p>
+      <p class="tiny">This one is not counted as solved. You will meet it again in the mistake review.</p></div>`;
+  }
+
+  const isLast = A.mode==='full' && A.idx===QUESTIONS.length-1;
+  const nextLabel = A.mode==='single' ? 'Back to mistakes' : (isLast?'See my results':'Next question');
+  document.getElementById('screen-quiz').innerHTML = head + `
+    <div class="card">
+      <div class="between">
+        <span class="pill">${A.mode==='single'?'Practice':('Q'+(A.idx+1)+' / 50')}</span>
+        <span class="pill">Stage ${st} · ${STAGE_NAMES[st-1]}</span>
+        <span class="pill ${q.level==='C'?'r':(q.level==='A'?'a':'g')}">${levelOf(q)}</span>
+      </div>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <p class="tiny muted">Skill: ${esc(SKILLS[q.skill])}</p>
+      ${q.type==='tf'?'':'<p class="qtext">'+esc(q.prompt)+'</p>'}
+      ${q.type==='tf'?'<p class="qtext">Is this sentence true or false?</p>':''}
+      ${body}
+      ${fb}
+      ${UI.phase==='solved'||UI.phase==='revealed'?`<button class="btn green" style="margin-top:12px" onclick="nextQ()">${nextLabel}</button>`:''}
+    </div>`;
+}
+
+function correctText(q){
+  if(q.type==='mcq') return q.options[q.answer];
+  if(q.type==='multi') return q.answer.map(i=>q.options[i]).join(' + ');
+  if(q.type==='tf') return (q.is_true?'True':'False - '+q.corrections[0]);
+  if(q.type==='fill') return q.wordbank[0];
+  if(q.type==='order') return q.items.map((t,i)=>(i+1)+'. '+t).join(' | ');
+  if(q.type==='match') return q.pairs.map(p=>p[0]+' = '+p[1]).join(' | ');
+  return '';
+}
+
+/* ---------- interactions ---------- */
+function guard(){ return UI.locked || !!entry(cur()).outcome; }
+function pickMCQ(i){
+  const q=cur(); if(guard()||UI.phase==='solved'||UI.phase==='revealed') return;
+  UI.sel=[i];
+  attemptSubmit(i===q.answer, q.options[i], i===q.answer?null:(q.optionCauses?q.optionCauses[i]:null));
+}
+function toggleMulti(i){
+  const q=cur(); if(guard()) return;
+  if(UI.sel.includes(i)) UI.sel=UI.sel.filter(x=>x!==i); else UI.sel.push(i);
+  SFX.next(); renderQuiz();
+}
+function submitMulti(){
+  const q=cur(); if(guard()) return;
+  if(!UI.sel.length){ return; }
+  const ok = UI.sel.length===q.answer.length && q.answer.every(a=>UI.sel.includes(a));
+  let cause=null;
+  if(!ok){ const wrong=UI.sel.filter(i=>!q.answer.includes(i)); cause = wrong.length&&q.causes?q.causes[wrong[0]]:'You missed one of the correct answers or chose one that does not belong.'; }
+  attemptSubmit(ok, UI.sel.map(i=>q.options[i]).join(' + '), cause);
+}
+function pickTF(v){
+  const q=cur(); if(guard()) return;
+  if(v===true){ UI.sel=['T']; attemptSubmit(q.is_true===true,'True', q.is_true?null:(q.causes?q.causes[0]:null)); }
+  else { UI.sel=['F']; if(q.is_true===false){ SFX.next(); renderQuiz(); } else { attemptSubmit(false,'False', q.causes?q.causes[0]:null); } }
+}
+function pickCorrection(i){
+  const q=cur(); if(guard()) return;
+  attemptSubmit(i===0 && q.is_true===false, q.corrections[i], i===0?null:(q.causes&&q.causes[i]?q.causes[i]:null));
+}
+function pickFill(i){
+  const q=cur(); if(guard()) return;
+  UI.sel=[i]; attemptSubmit(i===0, q.wordbank[i], i===0?null:'Chose a word that does not fit the sentence in the book.');
+}
+function pickSeq(i){
+  const q=cur(); if(guard()) return;
+  if(UI.seq.includes(i)) UI.seq=UI.seq.filter(x=>x!==i);
+  else UI.seq.push(i);
+  SFX.next();
+  if(UI.seq.length===q.items.length){
+    const ok=q.items.every((t,k)=>UI.seq[k]===k);
+    attemptSubmit(ok, UI.seq.map(k=>(UI.seq.indexOf(k)+1)+'. '+q.items[k]).join(' | '), ok?null:'Put the steps in an order that does not match how the computer really works.');
+  } else renderQuiz();
+}
+function pickLeft(i){ const q=cur(); if(guard()) return; UI.matchSel=i; renderQuiz(); }
+function pickRight(j){
+  const q=cur(); if(guard()) return;
+  if(UI.matchSel===null){ return; }
+  const rights=q.pairs.map(p=>p[1]).slice().sort();
+  UI.pairs[String(UI.matchSel)]=rights[j]; UI.matchSel=null; SFX.next();
+  if(Object.keys(UI.pairs).length===q.pairs.length){
+    const ok=q.pairs.every((p,i)=>UI.pairs[String(i)]===p[1]);
+    attemptSubmit(ok, q.pairs.map((p,i)=>p[0]+' = '+(UI.pairs[String(i)]||'?')).join(' | '), ok?null:'Matched a device with a job that belongs to another device.');
+  } else renderQuiz();
+}
+function pickPractice(i){
+  const q=cur(); if(UI.practiceDone) return;
+  UI.practiceSel=i; UI.practiceDone=true;
+  if(i===q.practice.answer) SFX.correct(); else SFX.wrong();
+  renderQuiz();
+}
+
+function attemptSubmit(correct, pickLabel, cause){
+  const q=cur(), r=entry(q);
+  if(UI.locked||r.outcome) return;
+  UI.locked=true; setTimeout(()=>{UI.locked=false;},350);
+  if(correct){
+    r.outcome = r.tries===0 ? 'first' : (r.explain ? 'explain' : 'hint');
+    UI.phase='solved'; SFX.correct();
+  } else {
+    if(pickLabel) r.picks.push(pickLabel);
+    if(cause) r.causes.push(cause);
+    r.tries++;
+    if(r.tries===1){ r.hint=true; UI.phase='hint'; SFX.hint(); }
+    else if(r.tries===2){ r.explain=true; UI.phase='explain'; SFX.wrong(); }
+    else { r.outcome='none'; UI.phase='revealed'; SFX.wrong(); }
+  }
+  saveCurrent(); renderQuiz();
+}
+
+function nextQ(){
+  if(A.mode==='single'){ show('review'); renderReview(); return; }
+  const finished=A.idx+1;
+  A.idx++;
+  UI={phase:'answer',sel:[],seq:[],matchSel:null,pairs:{},locked:false,stageDone:false,practiceSel:null,practiceDone:false};
+  if(A.idx>=QUESTIONS.length){ finishAttempt(); return; }
+  if(finished%10===0){ UI.stageDone=true; SFX.stage(); saveCurrent(); renderQuiz(); return; }
+  saveCurrent(); renderQuiz();
+}
+function quitQuiz(){ A=null; show('home'); renderHome(); }
+
+/* ---------- summary ---------- */
+function classify(c){
+  if(!c) return 'Reading the question too quickly';
+  if(/confus|mixed up|mix up|mixed/i.test(c)) return 'Mixing up two similar ideas';
+  if(/lesson gives no|added information|book gives no|no depth limit|no maximum|not the reason the lesson gives|does not give|not in the lesson|no depth/i.test(c)) return 'Using knowledge from outside the lesson';
+  if(/nothing to do|does not|is not|not the job|opposite|missed|left out|spread|risk/i.test(c)) return 'Applying a right idea in the wrong place';
+  return 'Reading the question too quickly';
+}
+function summarise(){
+  const S={at:Date.now(),score:0,first:0,hint:0,explain:0,none:0,hintsUsed:0,perSkill:{},perStage:[],cats:{},wrongIds:[],detail:{},total:QUESTIONS.length};
+  for(let s=1;s<=5;s++) S.perStage.push({stage:s,correct:0,total:0,first:0});
+  QUESTIONS.forEach(q=>{
+    const r=A.res[q.id]||{outcome:'none',tries:3,picks:[],causes:[]};
+    const st=S.perStage[q.stage-1]; st.total++;
+    const sk=S.perSkill[q.skill]||(S.perSkill[q.skill]={correct:0,total:0,first:0});
+    sk.total++;
+    if(r.hint) S.hintsUsed++;
+    if(r.outcome==='first'){ S.score++; S.first++; st.correct++; st.first++; sk.correct++; sk.first++; }
+    else if(r.outcome==='hint'){ S.score++; S.hint++; st.correct++; sk.correct++; }
+    else if(r.outcome==='explain'){ S.score++; S.explain++; st.correct++; sk.correct++; }
+    else { S.none++; }
+    if(r.outcome!=='first') S.wrongIds.push(q.id);
+    S.detail[q.id]={outcome:r.outcome,tries:r.tries,picks:r.picks||[],causes:r.causes||[],hint:!!r.hint,explain:!!r.explain};
+    (r.causes||[]).forEach(c=>{ const k=classify(c); S.cats[k]=(S.cats[k]||0)+1; });
+  });
+  return S;
+}
+function finishAttempt(){
+  const S=summarise();
+  history.push(S); if(history.length>30) history=history.slice(-30);
+  lsSet(KEY_H,history); lsDel(KEY_C);
+  A.summary=S; SFX.win(); confetti();
+  show('results'); renderResults();
+}
+function confetti(){
+  const c=document.getElementById('confetti'); if(!c) return;
+  const cols=['#2f6fed','#7b5cf0','#12a15b','#f2a318','#e0455c'];
+  let html='';
+  for(let i=0;i<36;i++){ html+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.7).toFixed(2)}s"></i>`; }
+  c.innerHTML=html; setTimeout(()=>{c.innerHTML='';},2600);
+}
+function levelLabel(S){
+  const pct=S.score/S.total;
+  if(pct>=.9 && S.first>=S.score*.8) return 'Advanced - works independently';
+  if(pct>=.78) return 'Strong';
+  if(pct>=.58) return 'Developing';
+  return 'Needs support';
+}
+function tipsFor(skill){
+  const T={
+   S1:'Revise the exploration tools on p. 7: what each one finds, and what GPS uses.',
+   S2:'Make a two-column table of input and output devices from p. 11 and add each device to it.',
+   S3:'Say the chain aloud: data goes in, the CPU processes it, information comes out on the screen.',
+   S4:'List which programs are applications (Word, Excel, PowerPoint) and which one is the operating system (Windows).',
+   S5:'Match each assistive tool with the sense or ability it supports, using p. 19.',
+   S6:'Practise the five common problems on p. 23 and the first solution for each one.',
+   S7:'Before using data, ask: is the source trusted? Then show it as a chart and explain what it means.',
+   S8:'Practise the search symbols: quotes for an exact phrase, plus to keep a word, minus to remove a word.',
+   S9:'Revise tagging, citing sources, and the two laws: 175 of 2018 and 151 of 2020.',
+   S10:'Sort the risks: spam, cyberbullying, phishing, impersonation, identity theft. For each, know who helps.',
+   S11:'Build three strong passwords of 8+ characters with letters, numbers and symbols, and no personal data.',
+   S12:'Name the three report tools and the poster rules: suitable colours, pictures, consistent font sizes, easy to read.'
+  };
+  return T[skill]||'Revise this skill in the student book.';
+}
+function renderResults(){
+  const S=(A&&A.summary)?A.summary:history[history.length-1];
+  if(!S){ show('home'); renderHome(); return; }
+  const pct=Math.round(S.score/S.total*100);
+  const indep=[['Solved alone on the first try',S.first,'g'],['Solved after a hint',S.hint,'a'],['Solved after the explanation',S.explain,''],['Not solved yet',S.none,'r']];
+  const weakSkills=Object.keys(S.perSkill).filter(k=>S.perSkill[k].first/S.perSkill[k].total<0.5);
+  const strongSkills=Object.keys(S.perSkill).filter(k=>S.perSkill[k].total>=2 && S.perSkill[k].first/S.perSkill[k].total>=0.8);
+  const cats=Object.keys(S.cats).sort((a,b)=>S.cats[b]-S.cats[a]);
+  document.getElementById('screen-results').innerHTML=`
+  <div class="card center">
+    ${robot(pct>=70?'happy':'think')}
+    <div class="big grad">${S.score} / ${S.total}</div>
+    <p><b>${pct}%</b> - ${levelLabel(S)}</p>
+    <p class="tiny muted">${new Date(S.at).toLocaleString()}</p>
+  </div>
+  <div class="card">
+    <h2>Score and independence</h2>
+    <p class="tiny muted">The score counts every question you solved within three tries. Independence shows how you got there.</p>
+    ${indep.map(([lab,v,c])=>`<div class="between"><span>${lab}</span><b>${v}</b></div>
+      <div class="bar ${c}"><i style="width:${Math.round(v/S.total*100)}%"></i></div>`).join('')}
+    <p class="tiny muted">Hints used: ${S.hintsUsed} question(s).</p>
+  </div>
+  <div class="card">
+    <h2>Stage by stage</h2>
+    ${S.perStage.map(st=>`<div class="between"><span>Stage ${st.stage}: ${STAGE_NAMES[st.stage-1]}</span><b>${st.correct}/${st.total} (alone: ${st.first})</b></div>
+      <div class="bar ${st.correct/st.total>=.8?'g':(st.correct/st.total>=.5?'a':'r')}"><i style="width:${Math.round(st.correct/st.total*100)}%"></i></div>`).join('')}
+  </div>
+  <div class="card">
+    <h2>Skills</h2>
+    <p><b>Real strengths:</b> ${strongSkills.length?strongSkills.slice(0,4).map(k=>esc(SKILLS[k])).join('; ')+(strongSkills.length>4?' (and '+(strongSkills.length-4)+' more)':''):'None reached the strong level yet in this attempt.'}</p>
+    <p><b>Need practice:</b> ${weakSkills.length?weakSkills.map(k=>esc(SKILLS[k])).join('; '):'No weak skill stood out.'}</p>
+    <details><summary>All skills in detail</summary>
+      ${Object.keys(S.perSkill).map(k=>{const v=S.perSkill[k];return `<div class="between"><span class="tiny">${esc(SKILLS[k])}</span><b class="tiny">${v.correct}/${v.total} (alone ${v.first})</b></div>`;}).join('')}
+    </details>
+  </div>
+  <div class="card">
+    <h2>What went wrong most</h2>
+    ${cats.length?`<ul class="list">${cats.map(c=>`<li>${esc(c)} - ${S.cats[c]} time(s)</li>`).join('')}</ul>`:'<p>No repeated error pattern in this attempt.</p>'}
+    <h3 style="margin-top:12px">Training plan</h3>
+    <ul class="list">${(weakSkills.length?weakSkills:Object.keys(S.perSkill).slice(0,3)).map(k=>`<li>${esc(tipsFor(k))}</li>`).join('')}</ul>
+  </div>
+  <div class="card">
+    <button class="btn" onclick="openReview()">Review my mistakes (${S.wrongIds.length})</button>
+    <button class="btn violet" style="margin-top:8px" onclick="show('parent');renderParent()">Parent report</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="newAttempt()">Try the whole quest again</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="show('home');renderHome()">Home</button>
+  </div>`;
+}
+
+/* ---------- review ---------- */
+function openReview(){ show('review'); renderReview(); }
+function renderReview(){
+  const S=(A&&A.summary)?A.summary:history[history.length-1];
+  if(!S||!S.wrongIds.length){ document.getElementById('screen-review').innerHTML=`<div class="card center">${robot('happy')}<h2>No mistakes to review</h2><p>Every question was solved on the first try.</p><button class="btn" onclick="show('results');renderResults()">Back to my results</button></div>`; return; }
+  const rows=S.wrongIds.map(id=>{
+    const q=QUESTIONS.find(x=>x.id===id), d=(S.detail||{})[id]||{};
+    const my=(d.picks&&d.picks.length)?d.picks[0]:'not solved';
+    return `<div class="card">
+      <div class="between"><span class="pill">Q${q.id} - Stage ${q.stage}</span><span class="pill a">${esc(SKILLS[q.skill])}</span></div>
+      <p class="qtext" style="font-size:1em">${esc(q.type==='tf'?q.statement:q.prompt)}</p>
+      <div class="kv">
+        <span>Your answer</span><b style="color:#a3243a">${esc(String(my))}</b>
+        <span>Correct answer</span><b style="color:#0b6b3d">${esc(correctText(q))}</b>
+        <span>Attempts</span><b>${(d.tries||0)+1}</b>
+        <span>Hint you got</span><b class="tiny" style="font-weight:600">${esc(q.hint)}</b>
+        <span>Likely cause</span><b class="tiny" style="font-weight:600">${esc(d.causes&&d.causes.length?d.causes[0]:'Reading the question too quickly')}</b>
+        <span>How you finished</span><b class="tiny" style="font-weight:600">${d.outcome==='hint'?'solved after a hint':(d.outcome==='explain'?'solved after the explanation':'not solved')}</b>
+      </div>
+      <details open><summary>Why the right answer is right</summary><p class="tiny">${esc(q.explain)}</p><p class="ref">Source: ${esc(q.ref)}</p></details>
+      <details><summary>Training question on the same skill</summary><p class="tiny">${esc(q.practice.prompt)}</p>
+        <ul class="list tiny">${q.practice.options.map((o,i)=>`<li>${esc(o)}${i===q.practice.answer?' <b>(correct)</b>':''}</li>`).join('')}</ul>
+        <p class="tiny muted">${esc(q.practice.why)}</p></details>
+      <button class="btn violet small" style="margin-top:10px" onclick="solveAgain(${q.id})">Solve this question again</button>
+    </div>`;
+  }).join('');
+  document.getElementById('screen-review').innerHTML=`
+    <div class="card between"><h2 style="margin:0">Review of mistakes</h2><span class="pill">${S.wrongIds.length} question(s)</span></div>
+    ${rows}
+    <div class="card"><button class="btn" onclick="show('results');renderResults()">Back to my results</button></div>`;
+}
+function solveAgain(id){
+  A={res:{},idx:0,startedAt:Date.now(),mode:'single',single:id};
+  UI={phase:'answer',sel:[],seq:[],matchSel:null,pairs:{},locked:false,stageDone:false,practiceSel:null,practiceDone:false};
+  show('quiz'); renderQuiz();
+}
+
+/* ---------- parent report ---------- */
+function renderParent(){
+  const S=(A&&A.summary)?A.summary:history[history.length-1];
+  if(!S){ show('home'); renderHome(); return; }
+  const pct=Math.round(S.score/S.total*100);
+  const alone=Math.round(S.first/S.total*100), hintPct=Math.round(S.hint/S.total*100), explPct=Math.round(S.explain/S.total*100);
+  const weak=Object.keys(S.perSkill).filter(k=>S.perSkill[k].first/S.perSkill[k].total<0.5);
+  const strong=Object.keys(S.perSkill).filter(k=>S.perSkill[k].total>=2 && S.perSkill[k].first/S.perSkill[k].total>=0.8);
+  const cats=Object.keys(S.cats).sort((a,b)=>S.cats[b]-S.cats[a]);
+  let shape;
+  if(S.none>=8) shape='Most gaps are in applying the ideas: he often recognises the right fact but cannot use it in a new situation.';
+  else if(alone<40 && hintPct>25) shape='He knows a good part of the content but needs a nudge to recall it: the problem is mostly confidence and recall, not understanding.';
+  else if(S.none<=3 && alone>=60) shape='He understands the content and applies it; the remaining errors look like slips rather than gaps.';
+  else shape='The gaps are mixed: some lessons need a second reading, and some mistakes come from reading the question too quickly.';
+  document.getElementById('screen-parent').innerHTML=`
+  <div class="card">
+    <h2>Parent report - ICT, Grade 4, Term 1</h2>
+    <p class="tiny muted">${new Date(S.at).toLocaleString()} - 50 questions from the Ministry student book and the Ministry weekly assessments.</p>
+    <p><b>Overall level:</b> ${S.score}/50 (${pct}%) - ${levelLabel(S)}.</p>
+    <p><b>Real strengths:</b> ${strong.length?strong.slice(0,4).map(k=>esc(SKILLS[k])).join('; ')+(strong.length>4?' and '+(strong.length-4)+' more skills':''):'No skill reached the strong level in this attempt, so I will not claim one.'}</p>
+    <p><b>Where he needs work:</b> ${weak.length?weak.map(k=>esc(SKILLS[k])).join('; '):'Nothing stood out as weak this time.'}</p>
+    <p><b>Independence:</b> ${alone}% of the questions were solved alone on the first try, ${hintPct}% after a hint, ${explPct}% only after the explanation, and ${Math.round(S.none/S.total*100)}% were not solved.</p>
+    <p><b>What the pattern suggests:</b> ${shape}</p>
+    <p><b>Most repeated error type:</b> ${cats.length?esc(cats[0])+' ('+S.cats[cats[0]]+' time(s))':'no repeated error type.'}</p>
+    <h3 style="margin-top:12px">A short plan for this week</h3>
+    <ol class="list">${(weak.length?weak.map(k=>`<li>${esc(tipsFor(k))}</li>`).join(''):'<li>No lesson needs re-teaching from this attempt: keep the same routine and move on to the next unit.</li><li>Try the optional Genius challenge after finishing the five stages, so the work stays demanding.</li>')}<li>Repeat the quest after two days and compare the numbers: the aim is more first-try answers, not only a higher score.</li></ol>
+    <p class="tiny muted">Notes: this report comes from one attempt of 50 questions, and the interface and questions are in English because ICT is taught in English in a languages school. The Ministry publishes the ICT book and its weekly assessments in Arabic only, so the wording of the questions was translated and matched to the book content.</p>
+  </div>
+  <div class="card">
+    <button class="btn" onclick="show('results');renderResults()">Back to the results</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="show('home');renderHome()">Home</button>
+  </div>`;
+}
+
+/* ---------- history ---------- */
+let confirmDelete=false;
+function renderHistory(){
+  const rows=history.slice().reverse().map(h=>`<tr><td>${new Date(h.at).toLocaleDateString()}</td><td><b>${h.score}</b></td><td>${h.first}</td><td>${h.hint}</td><td>${h.explain}</td><td>${h.none}</td></tr>`).join('');
+  const best=history.reduce((m,h)=>Math.max(m,h.score),0);
+  const last=history[history.length-1], prev=history[history.length-2];
+  const diff = (last&&prev)? (last.score-prev.score):null;
+  document.getElementById('screen-history').innerHTML=`
+  <div class="card">
+    <h2>My results</h2>
+    ${history.length?`<div class="stats"><span class="stat">Best: ${best}/50</span><span class="stat">Attempts: ${history.length}</span>${diff!==null?`<span class="stat">Change since last: ${diff>0?'+':''}${diff}</span>`:''}</div>
+    <table><tr><th>Date</th><th>Score</th><th>Alone</th><th>Hint</th><th>Explained</th><th>Not solved</th></tr>${rows}</table>`:'<p>No saved attempt yet.</p>'}
+    <p class="tiny muted" style="margin-top:10px">Results are saved on this device only, and are never lost when you start a new attempt.</p>
+  </div>
+  <div class="card">
+    <button class="btn" onclick="show('home');renderHome()">Home</button>
+    ${history.length?`<button class="btn red" style="margin-top:8px" onclick="askDelete()">Delete all saved results</button>`:''}
+    ${confirmDelete?`<div class="fb no" style="margin-top:10px"><h3>Delete all results?</h3><p class="tiny">This removes every saved attempt on this device. Ask the parent before you continue.</p>
+      <div class="row"><button class="btn red" onclick="doDelete()">Yes, delete everything</button><button class="btn ghost" onclick="confirmDelete=false;renderHistory()">Cancel</button></div></div>`:''}
+  </div>`;
+}
+function askDelete(){ confirmDelete=true; renderHistory(); }
+function doDelete(){ history=[]; lsDel(KEY_H); lsDel(KEY_C); confirmDelete=false; renderHistory(); }
+
+/* ---------- init ---------- */
+applyFS();
+show('home'); renderHome();
+
+</script>
+</body>
+</html>
