@@ -54,6 +54,22 @@
   }
   .tagline strong{color:var(--gold-soft);font-weight:700}
 
+  .section-title{
+    margin:34px 0 0;
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--gold-soft);
+    letter-spacing:.02em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,rgba(232,199,125,.5),transparent);
+  }
   .grid{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
@@ -136,7 +152,22 @@
     </p>
   </header>
 
-  <main class="grid">
+  <main>
+
+    <h2 class="section-title">المذكرات</h2>
+    <div class="grid">
+
+      <article class="card">
+        <span class="subject">لغة عربية</span>
+        <h2>مذكرة العربي — الترم الأول</h2>
+        <p>ملخص كل درس + معاني المفردات + القواعد النحوية والإملائية + أهم الأسئلة بإجاباتها. متاحة PDF للتحميل.</p>
+        <a class="btn" href="notes/arabic.html">افتح المذكرة</a>
+      </article>
+
+    </div>
+
+    <h2 class="section-title">الاختبارات</h2>
+    <div class="grid">
 
     <article class="card">
       <span class="subject">لغة عربية</span>
@@ -200,6 +231,8 @@
       <p>اختبار على منهج كونكت بلس للصف الرابع — الترم الأول.</p>
       <a class="btn" href="connect-plus.html">ابدأ الاختبار</a>
     </article>
+
+    </div>
 
   </main>
 
