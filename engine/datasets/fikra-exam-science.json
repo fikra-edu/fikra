@@ -1,0 +1,330 @@
+{
+ "slug": "fikra-exam-science",
+ "lang": "en",
+ "subject": "Science",
+ "subject_ar": "العلوم",
+ "title": "Fikra Exam — Science — Grade 4, Term 1",
+ "title_ar": "امتحان فكرة — العلوم",
+ "subtitle": "Quiz app built on Fikra's own Science exam paper (ministry paper specification): 31 questions with the official model answers.",
+ "short": "Science · G4 T1",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Question 1: Choose the correct answer",
+   "items": [
+    {
+     "id": "science_1",
+     "n": 1,
+     "t": "mcq",
+     "q": "Living organisms differ from non-living things because they ...",
+     "opts": [
+      "feed, breathe and grow",
+      "never change their shape",
+      "do not need water",
+      "stay the same size for years"
+     ],
+     "a": 0
+    },
+    {
+     "id": "science_2",
+     "n": 2,
+     "t": "mcq",
+     "q": "The place where an organism lives and finds its needs is called its ...",
+     "opts": [
+      "nest",
+      "habitat",
+      "soil",
+      "burrow"
+     ],
+     "a": 1
+    },
+    {
+     "id": "science_3",
+     "n": 3,
+     "t": "mcq",
+     "q": "The big ears of the fennec fox help it to ...",
+     "opts": [
+      "store water",
+      "hear better in the desert",
+      "get rid of extra body heat",
+      "dig burrows faster"
+     ],
+     "a": 2
+    },
+    {
+     "id": "science_4",
+     "n": 4,
+     "t": "mcq",
+     "q": "The correct order of the butterfly life cycle is ...",
+     "opts": [
+      "Egg → Pupa → Larva → Adult",
+      "Larva → Egg → Pupa → Adult",
+      "Egg → Larva → Pupa → Adult",
+      "Pupa → Larva → Egg → Adult"
+     ],
+     "a": 2
+    },
+    {
+     "id": "science_5",
+     "n": 5,
+     "t": "mcq",
+     "q": "The process of molting in insects means ...",
+     "opts": [
+      "laying eggs on leaves",
+      "shedding the old skin for a larger one",
+      "storing food in the soil",
+      "sleeping for a long time"
+     ],
+     "a": 1
+    },
+    {
+     "id": "science_6",
+     "n": 6,
+     "t": "mcq",
+     "q": "The main function of the plant stem is to ...",
+     "opts": [
+      "absorb water from the soil",
+      "support the plant and carry water to the leaves",
+      "capture sunlight",
+      "produce seeds"
+     ],
+     "a": 1
+    },
+    {
+     "id": "science_7",
+     "n": 7,
+     "t": "mcq",
+     "q": "Light travels in ...",
+     "opts": [
+      "curved lines",
+      "straight lines",
+      "circles",
+      "zigzag lines"
+     ],
+     "a": 1
+    },
+    {
+     "id": "science_8",
+     "n": 8,
+     "t": "mcq",
+     "q": "Sound is produced when objects ...",
+     "opts": [
+      "stay completely still",
+      "reflect light",
+      "vibrate",
+      "absorb water"
+     ],
+     "a": 2
+    },
+    {
+     "id": "science_9",
+     "n": 9,
+     "t": "mcq",
+     "q": "Sandy soil drains water faster than clay soil because ...",
+     "opts": [
+      "it has large spaces between its particles",
+      "its particles are very small",
+      "it contains more silt",
+      "it holds water for a long time"
+     ],
+     "a": 0
+    },
+    {
+     "id": "science_10",
+     "n": 10,
+     "t": "mcq",
+     "q": "When the sun is at its highest point at noon, the shadow of an object is ...",
+     "opts": [
+      "very long to the west",
+      "very short, directly under the object",
+      "very long to the east",
+      "the same as at sunrise"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Question 2: Complete the following statements",
+   "items": [
+    {
+     "id": "science_11",
+     "n": 11,
+     "t": "short",
+     "q": "The change in body parts or behaviour that helps an organism survive in its habitat is called .............................. .",
+     "a": "adaptation"
+    },
+    {
+     "id": "science_12",
+     "n": 12,
+     "t": "short",
+     "q": "The jerboa rarely drinks water because it gets most of its water from .............................. .",
+     "a": "its food (plants and seeds)"
+    },
+    {
+     "id": "science_13",
+     "n": 13,
+     "t": "short",
+     "q": "The number of legs on a bee is .............................. .",
+     "a": "6 (six)"
+    },
+    {
+     "id": "science_14",
+     "n": 14,
+     "t": "short",
+     "q": "The bouncing back of light in straight lines when it touches a polished surface is called .............................. .",
+     "a": "reflection"
+    },
+    {
+     "id": "science_15",
+     "n": 15,
+     "t": "short",
+     "q": "Nile silt keeps water for a long time because its particles are .............................. and the spaces between them are small.",
+     "a": "fine (very small)"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Question 3: Write (True) or (False), and correct the false statements",
+   "items": [
+    {
+     "id": "science_16",
+     "n": 16,
+     "t": "tf",
+     "q": "A spider is an insect because it has six legs.",
+     "a": false
+    },
+    {
+     "id": "science_17",
+     "n": 17,
+     "t": "tf",
+     "q": "The seed needs sunlight in the first stages of germination below the soil.",
+     "a": false
+    },
+    {
+     "id": "science_18",
+     "n": 18,
+     "t": "tf",
+     "q": "Desert plants such as the acacia have small leaves to lose less water.",
+     "a": true
+    },
+    {
+     "id": "science_19",
+     "n": 19,
+     "t": "tf",
+     "q": "Sound vibrations travel through air only.",
+     "a": false
+    },
+    {
+     "id": "science_20",
+     "n": 20,
+     "t": "tf",
+     "q": "As the stretching distance of a rubber band increases, the car travels a longer distance.",
+     "a": true
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Question 4: Match column (A) with column (B)",
+   "items": [
+    {
+     "id": "science_21",
+     "n": 21,
+     "t": "short",
+     "q": "Fennec fox",
+     "a": "Large ears to lose heat and fur on the soles of its feet",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "science_22",
+     "n": 22,
+     "t": "short",
+     "q": "Acacia tree",
+     "a": "Deep roots and small leaves to live in the desert",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "science_23",
+     "n": 23,
+     "t": "short",
+     "q": "Butterfly larva",
+     "a": "The stage that feeds most and grows quickly",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "science_24",
+     "n": 24,
+     "t": "short",
+     "q": "Root",
+     "a": "Anchors the plant and absorbs water from the soil",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "science_25",
+     "n": 25,
+     "t": "short",
+     "q": "Leaf",
+     "a": "Broad and flat to capture the greatest amount of sunlight",
+     "hint": "What it matches in column (B)"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Question 5: Give the scientific reason",
+   "items": [
+    {
+     "id": "science_26",
+     "n": 26,
+     "t": "short",
+     "q": "Many desert animals are active at night and rest in cool burrows during the day.",
+     "a": "To escape the extreme heat of the sun and keep the moisture of their bodies."
+    },
+    {
+     "id": "science_27",
+     "n": 27,
+     "t": "short",
+     "q": "The roots of the acacia tree grow very deep underground.",
+     "a": "To reach water far below the surface in the dry desert."
+    },
+    {
+     "id": "science_28",
+     "n": 28,
+     "t": "short",
+     "q": "We sprinkle a small amount of starch in the air to see the path of light.",
+     "a": "The starch particles reflect part of the light, so the straight path of light becomes visible."
+    },
+    {
+     "id": "science_29",
+     "n": 29,
+     "t": "short",
+     "q": "The fennec fox has thick fur on the soles of its feet.",
+     "a": "To protect its feet from the very hot sand and to walk safely."
+    },
+    {
+     "id": "science_30",
+     "n": 30,
+     "t": "short",
+     "q": "Clay soil drains water very slowly.",
+     "a": "Because its particles are very small and the spaces between them are very narrow."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Question 6: Write a short paragraph",
+   "items": [
+    {
+     "id": "science_31",
+     "n": 31,
+     "t": "short",
+     "q": "Write a short paragraph (four or five sentences) about how living organisms adapt to life in the Egyptian desert. Use at least two examples from your book.",
+     "a": "A complete answer should mention: adaptation means changes in body parts or behaviour; the fennec fox has large ears and fur on its feet; the jerboa has long hind legs and gets water from its food; desert plants such as the acacia have deep roots and small leaves; desert animals are active at night. (2 marks for two correct examples, 2 marks for scientific accuracy, 1 mark for organisation.)"
+    }
+   ]
+  }
+ ]
+}

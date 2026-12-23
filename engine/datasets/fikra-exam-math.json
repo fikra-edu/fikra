@@ -1,0 +1,330 @@
+{
+ "slug": "fikra-exam-math",
+ "lang": "en",
+ "subject": "Mathematics",
+ "subject_ar": "الرياضيات",
+ "title": "Fikra Exam — Mathematics — Grade 4, Term 1",
+ "title_ar": "امتحان فكرة — الرياضيات",
+ "subtitle": "Quiz app built on Fikra's own Mathematics exam paper (ministry paper specification): 31 questions with the official model answers.",
+ "short": "Mathematics · G4 T1",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Question 1: Choose the correct answer",
+   "items": [
+    {
+     "id": "math_1",
+     "n": 1,
+     "t": "mcq",
+     "q": "What is the place value of the digit 7 in the number 13,705,862?",
+     "opts": [
+      "Hundred thousands",
+      "Ten thousands",
+      "Millions",
+      "Hundreds"
+     ],
+     "a": 0
+    },
+    {
+     "id": "math_2",
+     "n": 2,
+     "t": "mcq",
+     "q": "Which is the standard form of «4 millions, 167 thousands and 235»?",
+     "opts": [
+      "4,167,000,235",
+      "4,167,235",
+      "4,016,723",
+      "41,672,35"
+     ],
+     "a": 1
+    },
+    {
+     "id": "math_3",
+     "n": 3,
+     "t": "mcq",
+     "q": "Round 45,700 to the nearest thousand.",
+     "opts": [
+      "45,000",
+      "46,000",
+      "50,000",
+      "45,700"
+     ],
+     "a": 1
+    },
+    {
+     "id": "math_4",
+     "n": 4,
+     "t": "mcq",
+     "q": "Which comparison is correct?",
+     "opts": [
+      "1,879,222 > 1,897,225",
+      "1,897,225 > 1,879,222",
+      "1,897,225 = 1,879,222",
+      "1,675,800 > 1,897,225"
+     ],
+     "a": 1
+    },
+    {
+     "id": "math_5",
+     "n": 5,
+     "t": "mcq",
+     "q": "Find: 14,358 + 22,168",
+     "opts": [
+      "36,416",
+      "36,526",
+      "35,526",
+      "37,526"
+     ],
+     "a": 1
+    },
+    {
+     "id": "math_6",
+     "n": 6,
+     "t": "mcq",
+     "q": "Find: 8,572 − 6,385",
+     "opts": [
+      "2,187",
+      "2,287",
+      "1,187",
+      "2,213"
+     ],
+     "a": 0
+    },
+    {
+     "id": "math_7",
+     "n": 7,
+     "t": "mcq",
+     "q": "What is the greatest common factor (GCF) of 24 and 36?",
+     "opts": [
+      "6",
+      "8",
+      "12",
+      "72"
+     ],
+     "a": 2
+    },
+    {
+     "id": "math_8",
+     "n": 8,
+     "t": "mcq",
+     "q": "Find: 936 ÷ 4",
+     "opts": [
+      "224",
+      "234",
+      "243",
+      "236"
+     ],
+     "a": 1
+    },
+    {
+     "id": "math_9",
+     "n": 9,
+     "t": "mcq",
+     "q": "If 1,253 + z = 8,415, what is the value of z?",
+     "opts": [
+      "7,162",
+      "7,262",
+      "6,162",
+      "9,668"
+     ],
+     "a": 0
+    },
+    {
+     "id": "math_10",
+     "n": 10,
+     "t": "mcq",
+     "q": "Which is the best estimate for 364 ÷ 7?",
+     "opts": [
+      "300 ÷ 7 = 43",
+      "350 ÷ 7 = 50",
+      "400 ÷ 7 = 57",
+      "364 ÷ 10 = 36"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Question 2: Complete the following",
+   "items": [
+    {
+     "id": "math_11",
+     "n": 11,
+     "t": "short",
+     "q": "5,000,000 + 22,000 + 170 = ..............................",
+     "a": "5,022,170"
+    },
+    {
+     "id": "math_12",
+     "n": 12,
+     "t": "short",
+     "q": "If 850 − A = 780, then A = ..............................",
+     "a": "70"
+    },
+    {
+     "id": "math_13",
+     "n": 13,
+     "t": "short",
+     "q": "The value of the digit 6 in the number 45,623,900 is ..............................",
+     "a": "600,000"
+    },
+    {
+     "id": "math_14",
+     "n": 14,
+     "t": "short",
+     "q": "65 + 48 = 48 + 65 is an example of the .............................. property of addition.",
+     "a": "commutative"
+    },
+    {
+     "id": "math_15",
+     "n": 15,
+     "t": "short",
+     "q": "5,635 ÷ 5 = ..............................",
+     "a": "1,127"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Question 3: Write (True) or (False), and correct the false statements",
+   "items": [
+    {
+     "id": "math_16",
+     "n": 16,
+     "t": "tf",
+     "q": "In the number 23,245,962 the digit 3 is in the millions place.",
+     "a": true
+    },
+    {
+     "id": "math_17",
+     "n": 17,
+     "t": "tf",
+     "q": "Rounding 52,400 to the nearest ten thousand gives 60,000.",
+     "a": false
+    },
+    {
+     "id": "math_18",
+     "n": 18,
+     "t": "tf",
+     "q": "The greatest common factor of 15 and 25 is 5.",
+     "a": true
+    },
+    {
+     "id": "math_19",
+     "n": 19,
+     "t": "tf",
+     "q": "47 = 6 × 7 + 5 means that 47 ÷ 6 = 7 with a remainder of 5.",
+     "a": true
+    },
+    {
+     "id": "math_20",
+     "n": 20,
+     "t": "tf",
+     "q": "The value of the digit 8 in the number 5,832,470 is 80,000.",
+     "a": false
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Question 4: Match column (A) with column (B)",
+   "items": [
+    {
+     "id": "math_21",
+     "n": 21,
+     "t": "short",
+     "q": "45,812 + 68,325",
+     "a": "114,137",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "math_22",
+     "n": 22,
+     "t": "short",
+     "q": "5,921 − 3,088",
+     "a": "2,833",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "math_23",
+     "n": 23,
+     "t": "short",
+     "q": "24 × 7",
+     "a": "168",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "math_24",
+     "n": 24,
+     "t": "short",
+     "q": "1,248 ÷ 8",
+     "a": "156",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "math_25",
+     "n": 25,
+     "t": "short",
+     "q": "200 + 170",
+     "a": "370",
+     "hint": "What it matches in column (B)"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Question 5: Answer the following (show your steps)",
+   "items": [
+    {
+     "id": "math_26",
+     "n": 26,
+     "t": "short",
+     "q": "Write the number 23,245,962 in expanded form.",
+     "a": "20,000,000 + 3,000,000 + 200,000 + 40,000 + 5,000 + 900 + 60 + 2"
+    },
+    {
+     "id": "math_27",
+     "n": 27,
+     "t": "short",
+     "q": "Order these numbers in ascending order: 809,735 ; 367,908 ; 809,635 ; 736,908.",
+     "a": "367,908 < 736,908 < 809,635 < 809,735"
+    },
+    {
+     "id": "math_28",
+     "n": 28,
+     "t": "short",
+     "q": "Estimate 56,253 + 22,462 by rounding each number to the nearest thousand, then find the actual sum.",
+     "a": "Estimate: 56,000 + 22,000 = 78,000. Actual sum: 78,715."
+    },
+    {
+     "id": "math_29",
+     "n": 29,
+     "t": "short",
+     "q": "Find the value of a: a = 5,391 − 2,163",
+     "a": "a = 3,228"
+    },
+    {
+     "id": "math_30",
+     "n": 30,
+     "t": "short",
+     "q": "In a bar model the whole is 800 and one part is 360. Find the other part b.",
+     "a": "b = 800 − 360 = 440"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Question 6: Solve the problem",
+   "items": [
+    {
+     "id": "math_31",
+     "n": 31,
+     "t": "short",
+     "q": "The school library has 345 books. Parents donated 128 more books, then the library lent 97 books to the students. How many books remain in the library? Show all your steps and write the final answer in a complete sentence.",
+     "a": "Step 1: 345 + 128 = 473 books. Step 2: 473 − 97 = 376 books. Final answer: 376 books remain in the library. (2 marks for the addition step, 2 marks for the subtraction step, 1 mark for the final sentence.)"
+    }
+   ]
+  }
+ ]
+}

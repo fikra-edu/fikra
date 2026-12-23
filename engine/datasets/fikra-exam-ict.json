@@ -1,0 +1,330 @@
+{
+ "slug": "fikra-exam-ict",
+ "lang": "en",
+ "subject": "Information and Communication Technology",
+ "subject_ar": "تكنولوجيا المعلومات",
+ "title": "Fikra Exam — Information and Communication Technology — Grade 4, Term 1",
+ "title_ar": "امتحان فكرة — تكنولوجيا المعلومات",
+ "subtitle": "Quiz app built on Fikra's own Information and Communication Technology exam paper (ministry paper specification): 31 questions with the official model answers.",
+ "short": "Information and Communication Technology · G4 T1",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Question 1: Choose the correct answer",
+   "items": [
+    {
+     "id": "ict_1",
+     "n": 1,
+     "t": "mcq",
+     "q": "Which device is used to detect metal coins deep underground?",
+     "opts": [
+      "Ground-penetrating radar",
+      "GPS",
+      "Drones",
+      "Satellites"
+     ],
+     "a": 0
+    },
+    {
+     "id": "ict_2",
+     "n": 2,
+     "t": "mcq",
+     "q": "GPS depends on ... to determine the locations of things.",
+     "opts": [
+      "satellites",
+      "magnetometers",
+      "drones",
+      "printers"
+     ],
+     "a": 0
+    },
+    {
+     "id": "ict_3",
+     "n": 3,
+     "t": "mcq",
+     "q": "Which of the following is an input unit?",
+     "opts": [
+      "The screen",
+      "The speaker",
+      "The microphone",
+      "The printer"
+     ],
+     "a": 2
+    },
+    {
+     "id": "ict_4",
+     "n": 4,
+     "t": "mcq",
+     "q": "The part responsible for processing data and controlling the computer is ...",
+     "opts": [
+      "the keyboard",
+      "the CPU",
+      "the screen",
+      "the printer"
+     ],
+     "a": 1
+    },
+    {
+     "id": "ict_5",
+     "n": 5,
+     "t": "mcq",
+     "q": "Which of the following is an operating system?",
+     "opts": [
+      "Word",
+      "Paint",
+      "Windows",
+      "PowerPoint"
+     ],
+     "a": 2
+    },
+    {
+     "id": "ict_6",
+     "n": 6,
+     "t": "mcq",
+     "q": "Which tool helps blind people use the computer?",
+     "opts": [
+      "A braille terminal",
+      "A mouse",
+      "A printer",
+      "A scanner"
+     ],
+     "a": 0
+    },
+    {
+     "id": "ict_7",
+     "n": 7,
+     "t": "mcq",
+     "q": "Screen magnifier software helps people who ...",
+     "opts": [
+      "have weak hearing",
+      "have weak eyesight",
+      "cannot type",
+      "cannot speak"
+     ],
+     "a": 1
+    },
+    {
+     "id": "ict_8",
+     "n": 8,
+     "t": "mcq",
+     "q": "Which program is best for representing data graphically (charts)?",
+     "opts": [
+      "Paint",
+      "Word",
+      "Excel",
+      "PowerPoint"
+     ],
+     "a": 2
+    },
+    {
+     "id": "ict_9",
+     "n": 9,
+     "t": "mcq",
+     "q": "The feature used to mention a friend on social media is ...",
+     "opts": [
+      "Tag",
+      "Send",
+      "Like",
+      "Share"
+     ],
+     "a": 0
+    },
+    {
+     "id": "ict_10",
+     "n": 10,
+     "t": "mcq",
+     "q": "If someone harasses you online, you can ... them.",
+     "opts": [
+      "share",
+      "block",
+      "like",
+      "send"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Question 2: Complete the following",
+   "items": [
+    {
+     "id": "ict_11",
+     "n": 11,
+     "t": "short",
+     "q": "The device used to output sound from the computer is .............................. .",
+     "a": "the speakers"
+    },
+    {
+     "id": "ict_12",
+     "n": 12,
+     "t": "short",
+     "q": "The keyboard is used to enter .............................. into the computer.",
+     "a": "letters and numbers"
+    },
+    {
+     "id": "ict_13",
+     "n": 13,
+     "t": "short",
+     "q": "Updating the software is a solution for the problem of not being able to .............................. the applications.",
+     "a": "open"
+    },
+    {
+     "id": "ict_14",
+     "n": 14,
+     "t": "short",
+     "q": "The symbol used before words you do not want included in search results is .............................. .",
+     "a": "( - )"
+    },
+    {
+     "id": "ict_15",
+     "n": 15,
+     "t": "short",
+     "q": "A strong password should be long and .............................. to guess.",
+     "a": "hard (difficult)"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Question 3: Write (True) or (False), and correct the false statements",
+   "items": [
+    {
+     "id": "ict_16",
+     "n": 16,
+     "t": "tf",
+     "q": "The screen is an output unit.",
+     "a": true
+    },
+    {
+     "id": "ict_17",
+     "n": 17,
+     "t": "tf",
+     "q": "Viruses are useful programs for the computer.",
+     "a": false
+    },
+    {
+     "id": "ict_18",
+     "n": 18,
+     "t": "tf",
+     "q": "You should share your personal data with all users on the internet.",
+     "a": false
+    },
+    {
+     "id": "ict_19",
+     "n": 19,
+     "t": "tf",
+     "q": "Presentation programs do not allow adding pictures or effects to slides.",
+     "a": false
+    },
+    {
+     "id": "ict_20",
+     "n": 20,
+     "t": "tf",
+     "q": "Excessive use of ICT devices can cause eye strain and headaches.",
+     "a": true
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Question 4: Match column (A) with column (B)",
+   "items": [
+    {
+     "id": "ict_21",
+     "n": 21,
+     "t": "short",
+     "q": "GPS",
+     "a": "Determines locations using satellites",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "ict_22",
+     "n": 22,
+     "t": "short",
+     "q": "Magnetometer",
+     "a": "Measures the magnetic field to find buried objects",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "ict_23",
+     "n": 23,
+     "t": "short",
+     "q": "CPU",
+     "a": "Processes data and controls the computer",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "ict_24",
+     "n": 24,
+     "t": "short",
+     "q": "Excel",
+     "a": "Represents data as charts",
+     "hint": "What it matches in column (B)"
+    },
+    {
+     "id": "ict_25",
+     "n": 25,
+     "t": "short",
+     "q": "Braille terminal",
+     "a": "Helps blind people use the computer",
+     "hint": "What it matches in column (B)"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Question 5: Give reasons",
+   "items": [
+    {
+     "id": "ict_26",
+     "n": 26,
+     "t": "short",
+     "q": "Why do we use assistive technology for people with disabilities?",
+     "a": "To help them do their work, use the computer and explore the world independently."
+    },
+    {
+     "id": "ict_27",
+     "n": 27,
+     "t": "short",
+     "q": "Why should you verify information before publishing it?",
+     "a": "To make sure it is correct and comes from a reliable source, and to avoid spreading rumours."
+    },
+    {
+     "id": "ict_28",
+     "n": 28,
+     "t": "short",
+     "q": "Why is a strong password important?",
+     "a": "To protect your accounts and personal data from hacking."
+    },
+    {
+     "id": "ict_29",
+     "n": 29,
+     "t": "short",
+     "q": "Why do we press Ctrl + Alt + Del when the screen stops showing information?",
+     "a": "To restart the display and solve the temporary freeze of the computer."
+    },
+    {
+     "id": "ict_30",
+     "n": 30,
+     "t": "short",
+     "q": "Why are safe browsers useful?",
+     "a": "They alert the user when trying to enter an unsafe website."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Question 6: Write a short paragraph",
+   "items": [
+    {
+     "id": "ict_31",
+     "n": 31,
+     "t": "short",
+     "q": "Write a short paragraph (four or five sentences) about the safe use of the internet. Mention at least two rules you must follow and one bad effect of excessive use of ICT devices.",
+     "a": "A complete answer should mention rules such as: keep a strong password, do not share personal data, do not open files from unknown people, verify information before publishing, and block anyone who harasses you; and one bad effect such as eye strain or headaches. (2 marks for two rules, 2 marks for the bad effect, 1 mark for organisation.)"
+    }
+   ]
+  }
+ ]
+}
