@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math — Grade 4 Term 1 Assessment Quiz | فكرة</title>
+<meta name="description" content="اختبار ماث تفاعلي للصف الرابع الابتدائي لغات، الترم الأول، مبني على كتاب التقييمات الرسمي لوزارة التربية والتعليم — ٥٠ سؤال في ٥ مراحل.">
+<style>
+  :root{--navy:#12203a;--cream:#f7f1e3;--gold:#d4a548;--gold2:#e8c77d;--ok:#2e9e5b;--bad:#c8483f;--card:#1a2b48}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+  header{text-align:center;padding:18px 0 10px}
+  .logo{font-size:1.9rem;font-weight:800;color:var(--gold)}
+  .logo span{color:var(--cream)}
+  .sub{color:#cbbf9f;font-size:.95rem;margin-top:4px}
+  .card{background:var(--card);border:1px solid #263a5c;border-radius:14px;padding:18px;margin:14px 0}
+  .bar{height:10px;background:#0e1b30;border-radius:8px;overflow:hidden;margin:10px 0}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .3s}
+  .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;color:#cbbf9f}
+  .q{font-size:1.12rem;font-weight:700;margin:6px 0 14px}
+  .ref{font-size:.8rem;color:#8fa3c0;margin-top:10px}
+  .opt{display:block;width:100%;text-align:right;background:#152742;border:1px solid #2c4368;color:var(--cream);padding:12px 14px;border-radius:10px;margin:8px 0;font-size:1rem;cursor:pointer;font-family:inherit;transition:.15s}
+  .opt:hover{background:#1c3355;border-color:var(--gold)}
+  .opt.ok{border-color:var(--ok);background:#173a26}
+  .opt.bad{border-color:var(--bad);background:#3a1a18}
+  .opt:disabled{opacity:.85;cursor:default}
+  .btn{display:inline-block;background:var(--gold);color:#12203a;font-weight:800;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;cursor:pointer;font-family:inherit;margin:6px 6px 0 0;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .hint{background:#1f3050;border-inline-start:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .exp{background:#16283f;border-inline-start:4px solid #4c8fd6;padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .good{color:#7fd7a1;font-weight:700}
+  .wrong{color:#f0908a;font-weight:700}
+  .center{text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .stat{background:#152742;border:1px solid #2c4368;border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--gold2)}
+  .stage-dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+  .stage-dots i{width:10px;height:10px;border-radius:50%;background:#2c4368;display:block}
+  .stage-dots i.on{background:var(--gold)}
+  .stage-dots i.done{background:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
+  th,td{border-bottom:1px solid #2c4368;padding:8px 6px;text-align:right}
+  th{color:var(--gold2);font-weight:700}
+  .hide{display:none!important}
+  .review-item{border-bottom:1px dashed #2c4368;padding:10px 0}
+  .review-item .rq{font-weight:700}
+  .topnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:.9rem}
+  .topnav a{color:#cbbf9f;text-decoration:none;border:1px solid #2c4368;border-radius:999px;padding:4px 12px}
+  .topnav a:hover{color:var(--gold)}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+  <header>
+    <div class="logo">فكرة<span> | Math</span></div>
+    <div class="sub">اختبار تفاعلي من كتاب التقييمات الرسمي — الصف الرابع لغات، الترم الأول</div>
+    <div class="topnav"><a href="index.html">الرئيسية</a><a href="assessments/term1/math-g4-t1-ar.pdf" target="_blank" rel="noopener">كتاب التقييمات (PDF)</a></div>
+  </header>
+
+  <div id="screen-start" class="card center">
+    <h2 style="color:var(--gold2)">Math — اختبار من كتاب التقييمات الرسمي</h2>
+    <p style="margin:10px 0;color:#cbbf9f">الأسئلة من كتاب التقييمات الرسمي للرياضيات (الصف الرابع — الترم الأول) الصادر من وزارة التربية والتعليم، ومكتوبة بالإنجليزي زي منهج مدرسة اللغات. ٥٠ سؤال في ٥ مراحل، وكل سؤال له مرجع في الكتاب.</p>
+    <div class="grid">
+      <div class="stat"><b>50</b>سؤال</div>
+      <div class="stat"><b>5</b>مراحل × 10</div>
+      <div class="stat"><b id="start-best">—</b>أفضل نتيجة</div>
+    </div>
+    <p style="margin-top:14px;font-size:.9rem;color:#8fa3c0">الطالب: رياض — الصف الرابع الابتدائي لغات — الترم الأول</p>
+    <button class="btn" id="btn-start" style="margin-top:16px">ابدأ الاختبار</button>
+    <button class="btn ghost" id="btn-reset">مسح النتيجة المحفوظة</button>
+  </div>
+
+  <div id="screen-quiz" class="hide">
+    <div class="card">
+      <div class="row"><span id="stage-name"></span><span id="q-counter"></span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="stage-dots" id="dots"></div>
+      <div class="q" id="q-text"></div>
+      <div id="options"></div>
+      <div id="feedback"></div>
+      <div style="margin-top:14px"><button class="btn" id="btn-next" disabled>التالي</button></div>
+      <div class="ref" id="q-ref"></div>
+    </div>
+  </div>
+
+  <div id="screen-end" class="hide"></div>
+  <div id="screen-challenge" class="hide"></div>
+
+  <footer style="text-align:center;color:#6f83a0;font-size:.8rem;margin-top:26px">
+    المصدر: كتاب التقييمات الرسمي — الرياضيات، الصف الرابع الابتدائي، الترم الأول (وزارة التربية والتعليم) — موقع فكرة، مجاني وبدون إعلانات.
+  </footer>
+</div>
+
+<script>
+const DATA = {"id": "math-t1", "stages": [{"name": "الأعداد الكبيرة والقيمة المكانية", "questions": [{"q": "What is the place value of the digit 5 in the number 628,541,370?", "opts": ["Hundred thousands", "Ten thousands", "Millions", "Hundreds"], "a": 0, "hint": "قسّم العدد من اليمين: آحاد، عشرات، مئات، آلاف...", "exp": "الرقم 5 واقع في خانة مئات الآلاف، فقيمته 500,000.", "ref": "Math assessment book, p.5 — Lesson 1: Big numbers"}, {"q": "What is the value of the digit 6 in the number 45,623,900?", "opts": ["600,000", "60,000", "6,000", "6,000,000"], "a": 0, "hint": "حدد الخانة الأول: مئات الآلاف.", "exp": "الرقم 6 في خانة مئات الآلاف، فقيمته 600,000.", "ref": "Math assessment book, p.5 — Activity 3"}, {"q": "Which is the standard form of «4 millions, 167 thousands and 235»?", "opts": ["4,167,235", "4,167,000,235", "41,672,35", "4,016,723"], "a": 0, "hint": "كل مجموعة من الأرقام بتاخد ٣ خانات.", "exp": "الصيغة القياسية هي 4,167,235.", "ref": "Math assessment book, p.8 — Weekly assessment"}, {"q": "Which is the standard form of 5,000,000 + 22,000 + 170?", "opts": ["5,022,170", "5,220,170", "5,022,017", "522,170"], "a": 0, "hint": "اجمع الخانات الفاضية بأصفار.", "exp": "5,000,000 + 22,000 + 170 = 5,022,170.", "ref": "Math assessment book, p.8 — Weekly assessment"}, {"q": "Which is the expanded form of 23,245,962?", "opts": ["20,000,000 + 3,000,000 + 200,000 + 40,000 + 5,000 + 900 + 60 + 2", "20,000,000 + 3,000,000 + 20,000 + 4,000 + 500 + 90 + 6 + 2", "2,000,000 + 300,000 + 20,000 + 4,000 + 500 + 90 + 60 + 2", "20,000,000 + 300,000 + 200,000 + 40,000 + 5,000 + 900 + 60 + 2"], "a": 0, "hint": "كل رقم بيتحول لقيمته في خانته.", "exp": "الصيغة الممتدة بتفكك كل رقم على قيمته: 20,000,000 + 3,000,000 + 200,000 + 40,000 + 5,000 + 900 + 60 + 2.", "ref": "Math assessment book, p.7 — Lesson 4: Number forms"}, {"q": "Which is the word form of 6,293,410?", "opts": ["Six million, two hundred ninety-three thousand, four hundred ten", "Six million, two hundred ninety-three thousand, four hundred one", "Sixty-two million, nine hundred thirty-four thousand, ten", "Six million, ninety-three thousand, four hundred ten"], "a": 0, "hint": "اقرأ المجموعات: ملايين، آلاف، وحدات.", "exp": "الصيغة اللفظية: ستة ملايين ومئتان وثلاثة وتسعون ألفًا وأربعمائة وعشرة.", "ref": "Math assessment book, p.7 — Lesson 4"}, {"q": "A digit moves from the tens place to the hundred thousands place. Its value is multiplied by ...", "opts": ["10,000", "1,000", "100", "100,000"], "a": 0, "hint": "قارن بين 10 و 100,000.", "exp": "قيمة الخانة بتتضاعف ١٠ مرات كل خانة، ومن العشرات لمئات الآلاف ٤ خانات = ×10,000.", "ref": "Math assessment book, p.6 — Lesson 2: Changing place values"}, {"q": "What is the place value of the digit 7 in the number 13,705,862?", "opts": ["Hundred thousands", "Ten thousands", "Ten millions", "Millions"], "a": 0, "hint": "13,705,862 — حدد الخانة بالترتيب.", "exp": "الرقم 7 في خانة مئات الآلاف، فقيمته 700,000.", "ref": "Math assessment book, p.8 — Weekly assessment (A)"}, {"q": "Using the digits 1, 8, 9, 5, 3, 6, 7 once each, what is the smallest 7-digit number you can form?", "opts": ["1,356,789", "9,876,531", "1,357,689", "1,536,789"], "a": 0, "hint": "الأصغر بيبدأ بأصغر رقم، والباقي تصاعدي.", "exp": "أصغر عدد: 1 ثم الأرقام تصاعديًا: 1,356,789.", "ref": "Math assessment book, p.5 — Activity 2"}, {"q": "Which number has the digit 8 with a value of 800,000?", "opts": ["5,832,470", "5,283,470", "5,083,247", "58,320,470"], "a": 0, "hint": "دور على 8 في خانة مئات الآلاف.", "exp": "في 5,832,470 الرقم 8 في خانة مئات الآلاف، فقيمته 800,000.", "ref": "Math assessment book, p.5-6 — Place value"}]}, {"name": "المقارنة والترتيب والتقريب", "questions": [{"q": "Which comparison is correct?", "opts": ["1,897,225 > 1,879,222", "1,879,222 > 1,897,225", "1,897,225 = 1,879,222", "1,675,800 > 1,897,225"], "a": 0, "hint": "قارن من أكبر خانة.", "exp": "1,897,225 أكبر من 1,879,222 لأن خانة عشرات الآلاف 9 أكبر من 7.", "ref": "Math assessment book, p.12 — Weekly assessment (A)"}, {"q": "Which list is in ascending order?", "opts": ["367,908 ; 736,908 ; 809,635 ; 809,735", "809,735 ; 809,635 ; 736,908 ; 367,908", "736,908 ; 367,908 ; 809,635 ; 809,735", "367,908 ; 809,635 ; 736,908 ; 809,735"], "a": 0, "hint": "التصاعدي من الأصغر للأكبر.", "exp": "الترتيب التصاعدي: 367,908 ثم 736,908 ثم 809,635 ثم 809,735.", "ref": "Math assessment book, p.12 — Lesson 7"}, {"q": "Round 7,906 to the nearest ten.", "opts": ["7,910", "7,900", "8,000", "7,906"], "a": 0, "hint": "شوف خانة الآحاد: 6 أكبر من 5.", "exp": "خانة الآحاد 6، فبنزوّد العشرات واحد: 7,910.", "ref": "Math assessment book, p.14 — Rounding rules"}, {"q": "Round 45,700 to the nearest thousand.", "opts": ["46,000", "45,000", "45,700", "50,000"], "a": 0, "hint": "شوف خانة المئات: 7.", "exp": "المئات 7 أكبر من 5، فبنقرّب لأعلى: 46,000.", "ref": "Math assessment book, p.14 — Activity 3"}, {"q": "Round 52,400 to the nearest ten thousand.", "opts": ["50,000", "60,000", "52,000", "53,000"], "a": 0, "hint": "شوف خانة الآلاف: 2.", "exp": "الآلاف 2 أصغر من 5، فبنقرّب لأسفل: 50,000.", "ref": "Math assessment book, p.14 — Activity 3"}, {"q": "Which is greater: 9 millions and 923 thousands, or 7,923,500?", "opts": ["9 millions and 923 thousands", "7,923,500", "They are equal", "It cannot be compared"], "a": 0, "hint": "حوّل الصيغة اللفظية لعدد أول.", "exp": "9 ملايين و923 ألف = 9,923,000، وهي أكبر من 7,923,500.", "ref": "Math assessment book, p.10 — Lesson 6"}, {"q": "Which is smaller: 1,164,540 or «1 million, 146 thousands and 540»?", "opts": ["1 million, 146 thousands and 540", "1,164,540", "They are equal", "It cannot be compared"], "a": 0, "hint": "اكتب التاني بالصيغة القياسية.", "exp": "1 مليون و146 ألف و540 = 1,146,540، وهي أصغر من 1,164,540.", "ref": "Math assessment book, p.13 — Model (C)"}, {"q": "Which number makes this true: 8,900,536 > ...?", "opts": ["8,567,900", "8,900,563", "8,901,400", "8,999,700"], "a": 0, "hint": "لازم العدد يكون أصغر من 8,900,536.", "exp": "8,567,900 أصغر من 8,900,536؛ والباقي كله أكبر منها.", "ref": "Math assessment book, p.13 — Model (C)"}, {"q": "Round 3,780,400 to the nearest million.", "opts": ["4,000,000", "3,000,000", "3,800,000", "3,700,000"], "a": 0, "hint": "شوف خانة مئات الآلاف: 7.", "exp": "مئات الآلاف 7 أكبر من 5، فبنقرّب لمليون كامل: 4,000,000.", "ref": "Math assessment book, p.14 — Rounding"}, {"q": "Which number lies between 2,500,000 and 2,600,000?", "opts": ["2,540,700", "2,640,700", "2,450,700", "2,604,700"], "a": 0, "hint": "العدد لازم يبدأ بـ 2,5.", "exp": "2,540,700 بين 2,500,000 و2,600,000.", "ref": "Math assessment book, p.9-10 — Comparing big numbers"}]}, {"name": "الجمع والطرح والتقدير", "questions": [{"q": "Find: 14,358 + 22,168", "opts": ["36,526", "36,416", "35,526", "37,526"], "a": 0, "hint": "اجمع من اليمين وافتكر الحمل.", "exp": "14,358 + 22,168 = 36,526.", "ref": "Math assessment book, p.16 — Homework"}, {"q": "Find: 45,812 + 68,325", "opts": ["114,137", "104,137", "113,137", "114,037"], "a": 0, "hint": "اجمع الآلاف أولًا تقديريًا.", "exp": "45,812 + 68,325 = 114,137.", "ref": "Math assessment book, p.16 — Homework"}, {"q": "Find: 8,572 − 6,385", "opts": ["2,187", "2,287", "1,187", "2,213"], "a": 0, "hint": "محتاج تستلف من الخانة اللي بعدها.", "exp": "8,572 − 6,385 = 2,187.", "ref": "Math assessment book, p.18 — Homework"}, {"q": "Find: 5,921 − 3,088", "opts": ["2,833", "2,933", "2,843", "3,833"], "a": 0, "hint": "اطرح 3,000 الأول وبعدين 88.", "exp": "5,921 − 3,088 = 2,833.", "ref": "Math assessment book, p.18 — Homework"}, {"q": "If 850 − A = 780, what is the value of A?", "opts": ["70", "80", "170", "1,630"], "a": 0, "hint": "A = 850 − 780.", "exp": "A = 850 − 780 = 70.", "ref": "Math assessment book, p.18 — Homework"}, {"q": "Estimate 56,253 + 22,462 by rounding each number to the nearest thousand.", "opts": ["78,000", "79,000", "77,000", "80,000"], "a": 0, "hint": "قرّب كل عدد لأقرب ألف الأول.", "exp": "56,000 + 22,000 = 78,000 (والناتج الفعلي 78,715).", "ref": "Math assessment book, p.16 — Estimation"}, {"q": "Which property lets you compute 85 + 12 + 15 easily as (85 + 15) + 12?", "opts": ["The commutative and associative properties of addition", "The distributive property of multiplication", "The identity property of subtraction", "The zero property of division"], "a": 0, "hint": "غيّرنا الترتيب وجمعنا 85 و15 الأول.", "exp": "خاصية الإبدال والدمج للجمع بتسمح بتغيير الترتيب: 85+15=100، ثم +12 = 112.", "ref": "Math assessment book, p.17 — Properties of addition"}, {"q": "Which number completes the sentence: 65 + 48 = ... + 65?", "opts": ["48", "65", "56", "84"], "a": 0, "hint": "خاصية الإبدال في الجمع.", "exp": "الإبدال بيخلي 65 + 48 = 48 + 65.", "ref": "Math assessment book, p.17 — Model (C)"}, {"q": "A train has 5,325 passengers. At one station 1,243 passengers get off. How many passengers are left?", "opts": ["4,082", "4,182", "3,082", "4,082 passengers were added"], "a": 0, "hint": "نزل راكبين، يعني طرح.", "exp": "5,325 − 1,243 = 4,082 راكبًا.", "ref": "Math assessment book, p.18 — Homework"}, {"q": "Sohaila bought a mobile for 34,516 pounds and a computer for 25,834 pounds. How much did she pay in total?", "opts": ["60,350 pounds", "59,350 pounds", "60,250 pounds", "50,350 pounds"], "a": 0, "hint": "اجمع المبلغين.", "exp": "34,516 + 25,834 = 60,350 جنيهًا.", "ref": "Math assessment book, p.16 — Homework"}]}, {"name": "النماذج الشريطية والمتغيرات", "questions": [{"q": "If 1,253 + z = 8,415, what is the value of z?", "opts": ["7,162", "7,262", "6,162", "9,668"], "a": 0, "hint": "z = 8,415 − 1,253.", "exp": "z = 8,415 − 1,253 = 7,162.", "ref": "Math assessment book, p.19 — Homework"}, {"q": "Find the value of a: a = 5,391 − 2,163", "opts": ["3,228", "3,238", "3,328", "2,228"], "a": 0, "hint": "اطرح بالاستلاف.", "exp": "5,391 − 2,163 = 3,228.", "ref": "Math assessment book, p.19 — Homework"}, {"q": "In a bar model, the whole is 800 and one part is 360. What is the other part b?", "opts": ["440", "460", "540", "1,160"], "a": 0, "hint": "الجزء = الكل − الجزء المعروف.", "exp": "b = 800 − 360 = 440.", "ref": "Math assessment book, p.19 — Bar model"}, {"q": "In a bar model, two parts are 200 and 170. What is the whole C?", "opts": ["370", "330", "270", "470"], "a": 0, "hint": "الكل = مجموع الأجزاء.", "exp": "C = 200 + 170 = 370.", "ref": "Math assessment book, p.19 — Bar model"}, {"q": "Omar saved 825 pounds and spent 317 pounds. How much is left?", "opts": ["508 pounds", "512 pounds", "608 pounds", "1,142 pounds"], "a": 0, "hint": "الباقي = اللي اتحفظ − اللي اتصرف.", "exp": "825 − 317 = 508 جنيهًا.", "ref": "Math assessment book, p.19 — Homework"}, {"q": "The school library has 345 books. Parents donate 128 more, then the library lends 97 books. How many books remain?", "opts": ["376", "368", "476", "366"], "a": 0, "hint": "خطوتين: اجمع الأول، بعدين اطرح.", "exp": "345 + 128 = 473، ثم 473 − 97 = 376 كتابًا.", "ref": "Math assessment book, p.20 — Multi-step problems"}, {"q": "A poultry farm has 415 chickens. The owner buys 238 more, and after a week he sells some so that 512 chickens remain. How many did he sell?", "opts": ["141", "131", "151", "173"], "a": 0, "hint": "اجمع الأول، وقارن بالناتج النهائي.", "exp": "415 + 238 = 653، ثم 653 − 512 = 141 دجاجة.", "ref": "Math assessment book, p.20 — Multi-step problems"}, {"q": "Mohamed bought 3 boxes of coloured pencils, 12 pencils in each box, and gave 6 pencils to a friend. How many pencils are left?", "opts": ["30", "36", "24", "18"], "a": 0, "hint": "اضرب الأول، بعدين اطرح.", "exp": "3 × 12 = 36، ثم 36 − 6 = 30 قلمًا.", "ref": "Math assessment book, p.20 — Homework"}, {"q": "Find: 56,219 + 80 + 1", "opts": ["56,300", "56,290", "56,219", "56,310"], "a": 0, "hint": "80 + 1 = 81.", "exp": "56,219 + 81 = 56,300.", "ref": "Math assessment book, p.20 — Homework"}, {"q": "Which equation represents: «a number increased by 1,250 equals 4,000»?", "opts": ["n + 1,250 = 4,000", "1,250 − n = 4,000", "n − 1,250 = 4,000", "n × 1,250 = 4,000"], "a": 0, "hint": "«زيادة» معناها جمع.", "exp": "المعادلة الصحيحة: n + 1,250 = 4,000، ومنها n = 2,750.", "ref": "Math assessment book, p.19-20 — Variables"}]}, {"name": "ع.م.أ والقسمة والضرب", "questions": [{"q": "What is the greatest common factor (GCF) of 12 and 18?", "opts": ["6", "3", "2", "36"], "a": 0, "hint": "اكتب عوامل كل عدد وشوف أكبر مشترك.", "exp": "عوامل 12: 1,2,3,4,6,12 وعوامل 18: 1,2,3,6,9,18 — أكبر مشترك هو 6.", "ref": "Math assessment book, p.44 — Lesson 3: GCF"}, {"q": "What is the GCF of 24 and 36?", "opts": ["12", "6", "8", "72"], "a": 0, "hint": "جرب الأعداد الكبيرة الأول: 12.", "exp": "12 يقسم 24 و36، فهو أكبر عامل مشترك.", "ref": "Math assessment book, p.44 — GCF"}, {"q": "What is the GCF of 15 and 25?", "opts": ["5", "3", "15", "25"], "a": 0, "hint": "15 = 3×5 و 25 = 5×5.", "exp": "العامل المشترك الأكبر بين 15 و25 هو 5.", "ref": "Math assessment book, p.44 — GCF"}, {"q": "Find: 364 ÷ 7", "opts": ["52", "51", "54", "42"], "a": 0, "hint": "35 ÷ 7 = 5، يبقى 364 ÷ 7 قريب من 50.", "exp": "364 ÷ 7 = 52.", "ref": "Math assessment book, p.61 — Division algorithms"}, {"q": "Which is the best estimate for 364 ÷ 7?", "opts": ["350 ÷ 7 = 50", "400 ÷ 7 = 57", "300 ÷ 7 = 43", "364 ÷ 10 = 36"], "a": 0, "hint": "قرّب المقسوم لعدد يقبل القسمة بسهولة.", "exp": "350 ÷ 7 = 50 تقدير قريب جدًا من 52.", "ref": "Math assessment book, p.61 — Estimate then divide"}, {"q": "Find: 936 ÷ 4", "opts": ["234", "224", "243", "236"], "a": 0, "hint": "900 ÷ 4 = 225، فالناتج قريب من كده.", "exp": "936 ÷ 4 = 234.", "ref": "Math assessment book, p.61 — Division"}, {"q": "Find: 5,635 ÷ 5", "opts": ["1,127", "1,027", "1,207", "1,172"], "a": 0, "hint": "5,000 ÷ 5 = 1,000.", "exp": "5,635 ÷ 5 = 1,127.", "ref": "Math assessment book, p.60 — Division"}, {"q": "In a division: dividend = 47, divisor = 6. Which sentence is correct?", "opts": ["47 = 6 × 7 + 5", "47 = 6 × 6 + 11", "47 = 6 × 8 + 1", "47 = 6 × 5 + 17"], "a": 0, "hint": "الباقي لازم يكون أصغر من المقسوم عليه.", "exp": "47 ÷ 6 = 7 والباقي 5، لأن 6 × 7 = 42 و47 − 42 = 5 (و5 أصغر من 6).", "ref": "Math assessment book, p.63 — Division and multiplication"}, {"q": "If 24 × 7 = 168, which division fact is also correct?", "opts": ["168 ÷ 7 = 24", "168 ÷ 24 = 42", "168 ÷ 7 = 42", "168 ÷ 8 = 24"], "a": 0, "hint": "الضرب والقسمة عمليتان متعاكستان.", "exp": "من 24 × 7 = 168 نستنتج 168 ÷ 7 = 24.", "ref": "Math assessment book, p.63 — Division and multiplication"}, {"q": "1,248 books are packed equally into 8 boxes. How many books are in each box?", "opts": ["156", "146", "166", "154"], "a": 0, "hint": "1,200 ÷ 8 = 150.", "exp": "1,248 ÷ 8 = 156 كتابًا في كل صندوق.", "ref": "Math assessment book, p.60-63 — Division"}]}], "challenge": [{"q": "A 7-digit number uses the digits 4, 0, 7, 2, 9, 1, 6 once each and is the greatest possible number. What is it?", "opts": ["9,764,210", "9,764,201", "9,746,210", "9,674,210"], "a": 0, "hint": "ابدأ بأكبر رقم، وحط الصفر في آخر خانة ممكنة.", "exp": "أكبر عدد ممكن: 9,764,210.", "ref": "Math assessment book, p.5 — Activity 2"}, {"q": "Estimate 74,523 + 12,462 by rounding to the nearest thousand, then compare with the actual sum. What do you get?", "opts": ["Estimate 87,000; actual 86,985", "Estimate 86,000; actual 86,985", "Estimate 87,000; actual 87,985", "Estimate 88,000; actual 86,985"], "a": 0, "hint": "74,000 + 12,000.", "exp": "التقدير 74,000 + 12,000 = 87,000، والناتج الفعلي 86,985 — فرق بسيط جدًا.", "ref": "Math assessment book, p.17 — Estimation"}, {"q": "A shop sold 3,750 items in January and 2,845 in February. How many more items must it sell to reach 8,000?", "opts": ["1,405", "1,505", "1,395", "2,405"], "a": 0, "hint": "اجمع المبيعات الأول، بعدين اطرح من 8,000.", "exp": "3,750 + 2,845 = 6,595، ثم 8,000 − 6,595 = 1,405.", "ref": "Math assessment book, p.20 — Multi-step problems"}, {"q": "Two numbers have a GCF of 12 and both are less than 40. Which pair works?", "opts": ["24 and 36", "18 and 30", "20 and 32", "16 and 28"], "a": 0, "hint": "جرّب قسمة كل زوج على 12.", "exp": "24 و36 يقبلان القسمة على 12، والـGCF بينهما 12.", "ref": "Math assessment book, p.44 — GCF"}, {"q": "A number divided by 9 gives a quotient of 47 and a remainder of 4. What is the number?", "opts": ["427", "423", "431", "419"], "a": 0, "hint": "المقسوم = المقسوم عليه × خارج القسمة + الباقي.", "exp": "9 × 47 = 423، ثم + 4 = 427.", "ref": "Math assessment book, p.63 — Division and multiplication"}]};
+const KEY = "fikra_assess_" + DATA.id;
+let state = null;
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function beep(freq,dur,type){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;window._ac=window._ac||new C();const ac=window._ac;const o=ac.createOscillator();const g=ac.createGain();o.type=type||'sine';o.frequency.value=freq;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
+function sndOk(){beep(880,.12);setTimeout(()=>beep(1180,.14),110)}
+function sndBad(){beep(220,.22,'square')}
+function sndDone(){[660,880,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*130))}
+
+function loadBest(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function saveBest(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+
+function buildDots(){const d=$('dots');d.innerHTML='';for(let i=0;i<DATA.stages.length;i++){d.appendChild(document.createElement('i'))}}
+function paintDots(){const d=$('dots').children;for(let i=0;i<d.length;i++){d[i].className=i<state.stageIndex?'done':(i===state.stageIndex?'on':'')}}
+
+function start(){
+  state={items:[],i:0,stageIndex:0,answers:[],started:Date.now()};
+  DATA.stages.forEach((st,si)=>{
+    st.questions.forEach(q=>{
+      const sh=shuffle(q.opts.map((_,k)=>k));
+      state.items.push({q:q.q,opts:sh.map(k=>q.opts[k]),a:sh.indexOf(q.a),hint:q.hint,exp:q.exp,ref:q.ref,stage:si,stageName:st.name});
+    });
+  });
+  state.answers=new Array(state.items.length).fill(null);
+  $('screen-start').classList.add('hide');
+  $('screen-quiz').classList.remove('hide');
+  buildDots();render();
+}
+
+function current(){return state.items[state.i]}
+
+function render(){
+  const it=current();
+  state.stageIndex=it.stage;
+  $('stage-name').textContent='المرحلة '+(it.stage+1)+' — '+it.stageName;
+  $('q-counter').textContent='سؤال '+(state.i+1)+' من '+state.items.length;
+  $('prog').style.width=(state.i/state.items.length*100)+'%';
+  paintDots();
+  $('q-text').textContent=it.q;
+  const qd=(DATA.lang==='en')?'ltr':'rtl';
+  $('q-text').dir=qd;$('q-text').style.textAlign=(DATA.lang==='en')?'left':'right';
+  $('q-ref').textContent='';
+  $('feedback').innerHTML='';
+  $('btn-next').disabled=true;
+  $('btn-next').textContent=(state.i===state.items.length-1)?'أنهِ الاختبار وعرض التقرير':'التالي';
+  const box=$('options');box.innerHTML='';
+  const ans=state.answers[state.i];
+  it.opts.forEach((o,k)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;b.dataset.k=k;
+    if(DATA.lang==='en'){b.dir='ltr';b.style.textAlign='left'}
+    if(ans&&ans.picked===k){b.classList.add(ans.correct?'ok':'bad');b.disabled=true}
+    else if(ans&&ans.locked){b.disabled=true}
+    b.onclick=()=>pick(k);
+    box.appendChild(b);
+  });
+  if(ans&&ans.locked){
+    $('btn-next').disabled=false;
+    if(ans.correct){$('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>'}
+    else{$('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>'}
+    $('q-ref').textContent='المرجع: '+it.ref;
+  }
+}
+
+function pick(k){
+  const it=current();const ans=state.answers[state.i];
+  if(ans&&ans.locked)return;
+  const correct=(k===it.a);
+  const btn=$('options').querySelector('[data-k="'+k+'"]');
+  if(!ans){
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:1};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>';
+      $('q-ref').textContent='المرجع: '+it.ref;
+      $('btn-next').disabled=false;
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:false,tries:1};
+      sndBad();btn.classList.add('bad');btn.disabled=true;
+      $('feedback').innerHTML='<div class="hint"><b>مش صح.</b> جرّب تاني.<br>تلميح: '+it.hint+'</div>';
+    }
+  }else{
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:2};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة من المحاولة التانية.</span> '+it.exp+'</div>';
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:true,tries:2};
+      sndBad();btn.classList.add('bad');
+      const c=$('options').querySelector('[data-k="'+it.a+'"]');if(c)c.classList.add('ok');
+      lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>';
+    }
+    $('q-ref').textContent='المرجع: '+it.ref;
+    $('btn-next').disabled=false;
+  }
+}
+function lockAll(){[...$('options').children].forEach(b=>b.disabled=true)}
+
+function next(){
+  if(state.i<state.items.length-1){state.i++;render();window.scrollTo(0,0)}
+  else finish();
+}
+
+function finish(){
+  $('prog').style.width='100%';
+  const total=state.items.length;
+  const firstTry=state.answers.filter(a=>a&&a.correct&&a.tries===1).length;
+  const afterRetry=state.answers.filter(a=>a&&a.correct&&a.tries===2).length;
+  const wrong=state.answers.filter(a=>a&&!a.correct).length;
+  const secs=Math.round((Date.now()-state.started)/1000);
+  const pct=Math.round((firstTry+afterRetry)/total*100);
+  const stages=DATA.stages.map((st,si)=>{
+    const idx=state.items.map((it,i)=>it.stage===si?i:-1).filter(i=>i>=0);
+    const ok=idx.filter(i=>state.answers[i]&&state.answers[i].correct).length;
+    return {name:st.name,ok:ok,total:idx.length};
+  });
+  const best=loadBest();
+  if(!best||firstTry>best.firstTry)saveBest({date:new Date().toISOString(),firstTry:firstTry,afterRetry:afterRetry,wrong:wrong,total:total,secs:secs});
+  sndDone();
+  const weak=stages.filter(s=>s.ok<s.total).map(s=>s.name+' ('+s.ok+'/'+s.total+')');
+  let reviewHtml='';
+  state.items.forEach((it,i)=>{
+    const a=state.answers[i];
+    if(a&&!a.correct){
+      reviewHtml+='<div class="review-item"><div class="rq">'+(i+1)+'. '+it.q+'</div>'+
+      '<div class="wrong">إجابتك: '+it.opts[a.picked]+'</div>'+
+      '<div class="good">الصحيح: '+it.opts[it.a]+'</div>'+
+      '<div style="color:#cbbf9f;font-size:.9rem">'+it.exp+'</div>'+
+      '<div class="ref">'+it.ref+'</div></div>';
+    }
+  });
+  if(!reviewHtml)reviewHtml='<p class="good">مفيش أخطاء — ممتاز!</p>';
+  $('screen-quiz').classList.add('hide');
+  const e=$('screen-end');e.classList.remove('hide');
+  e.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">التقرير النهائي</h2>'+
+   '<div class="grid"><div class="stat"><b>'+firstTry+'</b>صح من أول مرة</div>'+
+   '<div class="stat"><b>'+afterRetry+'</b>صح بعد المحاولة التانية</div>'+
+   '<div class="stat"><b>'+wrong+'</b>خطأ</div>'+
+   '<div class="stat"><b>'+pct+'%</b>النسبة</div></div>'+
+   '<p style="margin-top:10px;color:#cbbf9f">الوقت: '+Math.floor(secs/60)+' د '+(secs%60)+' ث</p>'+
+   '<table><tr><th>المرحلة</th><th>النتيجة</th></tr>'+stages.map(s=>'<tr><td>'+s.name+'</td><td>'+s.ok+' / '+s.total+'</td></tr>').join('')+'</table>'+
+   '<p style="margin-top:12px;text-align:right"><b>تقرير ولي الأمر:</b> '+(pct>=85?'مستوى ممتاز، فهم قوي للمنهج.':pct>=70?'مستوى جيد، محتاج مراجعة نقاط محددة.':'محتاج مراجعة، خصوصًا المراحل الضعيفة.')+
+   (weak.length?' نقاط تحتاج مراجعة: '+weak.join('، ')+'.':'')+'</p></div>'+
+   '<div class="card"><h3 style="color:var(--gold2)">مراجعة الأخطاء</h3>'+reviewHtml+'</div>'+
+   '<div class="card center"><button class="btn" onclick="location.reload()">إعادة الاختبار</button>'+
+   '<button class="btn ghost" onclick="startChallenge()">تحدي العباقرة (منفصل عن الدرجة)</button>'+
+   '<a class="btn ghost" href="index.html">الرئيسية</a></div>';
+  window.scrollTo(0,0);
+}
+
+function startChallenge(){
+  const ch=DATA.challenge||[];
+  $('screen-end').classList.add('hide');
+  const c=$('screen-challenge');c.classList.remove('hide');
+  if(!ch.length){c.innerHTML='<div class="card">مفيش تحدي إضافي للمادة دي.</div>';return}
+  let ci=0,score=0;
+  function renderCh(){
+    if(ci>=ch.length){
+      c.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">تحدي العباقرة</h2><p style="font-size:1.4rem;margin:10px 0">'+score+' / '+ch.length+'</p><p style="color:#cbbf9f">تحدٍّ إضافي، مش داخل في درجة الاختبار.</p><a class="btn" href="index.html">الرئيسية</a><button class="btn ghost" onclick="location.reload()">إعادة</button></div>';
+      return;
+    }
+    const q=ch[ci];
+    c.innerHTML='<div class="card"><div class="row"><span>تحدي العباقرة</span><span>'+(ci+1)+' / '+ch.length+'</span></div>'+
+      '<div class="q">'+q.q+'</div><div id="chopts"></div><div id="chfb"></div><div class="ref">'+q.ref+'</div></div>';
+    const box=$('chopts');
+    q.opts.forEach((o,k)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{
+        [...box.children].forEach(x=>x.disabled=true);
+        if(k===q.a){score++;b.classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="good">صح.</span> '+q.exp+'</div>';beep(900,.12)}
+        else{b.classList.add('bad');box.children[q.a].classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="wrong">الصحيح: '+q.opts[q.a]+'</span><br>'+q.exp+'</div>';beep(220,.2,'square')}
+        const nb=document.createElement('button');nb.className='btn';nb.textContent='التالي';nb.onclick=()=>{ci++;renderCh()};$('chfb').appendChild(nb);
+      };
+      box.appendChild(b);
+    });
+  }
+  renderCh();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const best=loadBest();
+  if(best)$('start-best').textContent=best.firstTry+'/'+best.total;
+  $('btn-start').onclick=start;
+  $('btn-next').onclick=next;
+  $('btn-reset').onclick=()=>{localStorage.removeItem(KEY);$('start-best').textContent='—'};
+});
+</script>
+</body>
+</html>
