@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICT — Grade 4 Term 1 Assessment Quiz | فكرة</title>
+<meta name="description" content="اختبار ICT تفاعلي للصف الرابع الابتدائي لغات، الترم الأول، مبني على تقييمات وزارة التربية والتعليم الرسمية — ٥٠ سؤال في ٥ مراحل.">
+<style>
+  :root{--navy:#12203a;--cream:#f7f1e3;--gold:#d4a548;--gold2:#e8c77d;--ok:#2e9e5b;--bad:#c8483f;--card:#1a2b48}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+  header{text-align:center;padding:18px 0 10px}
+  .logo{font-size:1.9rem;font-weight:800;color:var(--gold)}
+  .logo span{color:var(--cream)}
+  .sub{color:#cbbf9f;font-size:.95rem;margin-top:4px}
+  .card{background:var(--card);border:1px solid #263a5c;border-radius:14px;padding:18px;margin:14px 0}
+  .bar{height:10px;background:#0e1b30;border-radius:8px;overflow:hidden;margin:10px 0}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .3s}
+  .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;color:#cbbf9f}
+  .q{font-size:1.12rem;font-weight:700;margin:6px 0 14px}
+  .ref{font-size:.8rem;color:#8fa3c0;margin-top:10px}
+  .opt{display:block;width:100%;text-align:right;background:#152742;border:1px solid #2c4368;color:var(--cream);padding:12px 14px;border-radius:10px;margin:8px 0;font-size:1rem;cursor:pointer;font-family:inherit;transition:.15s}
+  .opt:hover{background:#1c3355;border-color:var(--gold)}
+  .opt.ok{border-color:var(--ok);background:#173a26}
+  .opt.bad{border-color:var(--bad);background:#3a1a18}
+  .opt:disabled{opacity:.85;cursor:default}
+  .btn{display:inline-block;background:var(--gold);color:#12203a;font-weight:800;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;cursor:pointer;font-family:inherit;margin:6px 6px 0 0;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .hint{background:#1f3050;border-inline-start:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .exp{background:#16283f;border-inline-start:4px solid #4c8fd6;padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .good{color:#7fd7a1;font-weight:700}
+  .wrong{color:#f0908a;font-weight:700}
+  .center{text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .stat{background:#152742;border:1px solid #2c4368;border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--gold2)}
+  .stage-dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+  .stage-dots i{width:10px;height:10px;border-radius:50%;background:#2c4368;display:block}
+  .stage-dots i.on{background:var(--gold)}
+  .stage-dots i.done{background:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
+  th,td{border-bottom:1px solid #2c4368;padding:8px 6px;text-align:right}
+  th{color:var(--gold2);font-weight:700}
+  .hide{display:none!important}
+  .review-item{border-bottom:1px dashed #2c4368;padding:10px 0}
+  .review-item .rq{font-weight:700}
+  .topnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:.9rem}
+  .topnav a{color:#cbbf9f;text-decoration:none;border:1px solid #2c4368;border-radius:999px;padding:4px 12px}
+  .topnav a:hover{color:var(--gold)}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+  <header>
+    <div class="logo">فكرة<span> | ICT</span></div>
+    <div class="sub">اختبار تفاعلي من تقييمات الوزارة الرسمية — الصف الرابع لغات، الترم الأول</div>
+    <div class="topnav"><a href="index.html">الرئيسية</a><a href="assessments/term1/ict-g4-t1-weekly-ar.pdf" target="_blank" rel="noopener">كتاب التقييمات (PDF)</a></div>
+  </header>
+
+  <div id="screen-start" class="card center">
+    <h2 style="color:var(--gold2)">ICT — اختبار من كتاب التقييمات الرسمي</h2>
+    <p style="margin:10px 0;color:#cbbf9f">الأسئلة من تقييمات وزارة التربية والتعليم الرسمية لمادة تكنولوجيا المعلومات والاتصالات (الصف الرابع — الترم الأول، ١٤ أسبوع)، ومكتوبة بالإنجليزي زي منهج مدرسة اللغات. ٥٠ سؤال في ٥ مراحل.</p>
+    <div class="grid">
+      <div class="stat"><b>50</b>سؤال</div>
+      <div class="stat"><b>5</b>مراحل × 10</div>
+      <div class="stat"><b id="start-best">—</b>أفضل نتيجة</div>
+    </div>
+    <p style="margin-top:14px;font-size:.9rem;color:#8fa3c0">الطالب: رياض — الصف الرابع الابتدائي لغات — الترم الأول</p>
+    <button class="btn" id="btn-start" style="margin-top:16px">ابدأ الاختبار</button>
+    <button class="btn ghost" id="btn-reset">مسح النتيجة المحفوظة</button>
+  </div>
+
+  <div id="screen-quiz" class="hide">
+    <div class="card">
+      <div class="row"><span id="stage-name"></span><span id="q-counter"></span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="stage-dots" id="dots"></div>
+      <div class="q" id="q-text"></div>
+      <div id="options"></div>
+      <div id="feedback"></div>
+      <div style="margin-top:14px"><button class="btn" id="btn-next" disabled>التالي</button></div>
+      <div class="ref" id="q-ref"></div>
+    </div>
+  </div>
+
+  <div id="screen-end" class="hide"></div>
+  <div id="screen-challenge" class="hide"></div>
+
+  <footer style="text-align:center;color:#6f83a0;font-size:.8rem;margin-top:26px">
+    المصدر: تقييمات وواجبات وزارة التربية والتعليم — تكنولوجيا المعلومات والاتصالات، الصف الرابع، الترم الأول — موقع فكرة، مجاني وبدون إعلانات.
+  </footer>
+</div>
+
+<script>
+const DATA = {"id": "ict-t1", "stages": [{"name": "أدوات وتقنيات حديثة", "questions": [{"q": "Which device is used to detect metal coins deep underground?", "opts": ["Ground-penetrating radar", "GPS", "Drones", "Satellites"], "a": 0, "hint": "الجهاز ده بيخترق الأرض.", "exp": "الرادار المخترق للأرض بيُستخدم للكشف عن المعادن والعملات في باطن الأرض.", "ref": "ICT assessments, Week 1 (p.2) — Test 1"}, {"q": "GPS depends on ... to determine the locations of things.", "opts": ["satellites", "ground-penetrating radar", "magnetometers", "drones"], "a": 0, "hint": "النظام ده بيشتغل من الفضاء.", "exp": "نظام تحديد المواقع العالمي GPS بيعتمد على الأقمار الصناعية.", "ref": "ICT assessments, Week 1 (p.2) — Test 1"}, {"q": "Archaeologists relied on ... to search for metals under the ground.", "opts": ["a magnetometer", "photographs", "planes", "the keyboard"], "a": 0, "hint": "الجهاز ده بيقيس المجال المغناطيسي.", "exp": "جهاز قياس المجال المغناطيسي (magnetometer) بيساعد في البحث عن المعادن المدفونة.", "ref": "ICT assessments, Week 1 (p.3) — Homework"}, {"q": "Photographs can be captured using ...", "opts": ["drones and satellites", "the keyboard only", "speakers", "the printer"], "a": 0, "hint": "التصوير من فوق.", "exp": "الطائرات بدون طيار والأقمار الصناعية بتلتقط صورًا للمناطق من أعلى.", "ref": "ICT assessments, Week 1 (p.2) — Test 2"}, {"q": "Which technology helps find the location of a tourist place you want to visit?", "opts": ["GPS applications", "A printer", "A screen magnifier", "Paint program"], "a": 0, "hint": "تطبيقات الخرايط على الموبايل.", "exp": "تطبيقات GPS بتحدد الأماكن والمواقع بدقة.", "ref": "ICT assessments, Week 1 (p.3) — Class assessment"}, {"q": "Drones are useful because they ...", "opts": ["reach places that are hard for people to reach", "replace the computer's CPU", "store data in the operating system", "print documents quickly"], "a": 0, "hint": "الطايرة بتوصل لأماكن صعبة.", "exp": "الطائرات بدون طيار بتوصل لأماكن صعبة وتصوّرها.", "ref": "ICT assessments, Week 1 (p.2)"}, {"q": "Which of these is NOT an input device?", "opts": ["The screen", "The keyboard", "The microphone", "The mouse"], "a": 0, "hint": "الجهاز اللي بيعرض النتيجة مش بيدخل بيانات.", "exp": "الشاشة وحدة إخراج، لأنها بتعرض البيانات مش بتدخلها.", "ref": "ICT assessments, Week 2 (p.5) — Test 2"}, {"q": "A magnetometer works by measuring ...", "opts": ["the magnetic field", "the sound level", "the light intensity", "the water depth"], "a": 0, "hint": "الاسم نفسه بيقول.", "exp": "مقياس المغناطيسية بيقيس المجال المغناطيسي للكشف عن الأجسام المدفونة.", "ref": "ICT assessments, Week 2 (p.22) — Homework"}, {"q": "Satellites help in ...", "opts": ["communication, navigation and taking images of Earth", "printing documents", "typing text", "cleaning the screen"], "a": 0, "hint": "الأقمار الصناعية بتبعت إشارات من الفضاء.", "exp": "الأقمار الصناعية بتُستخدم في الاتصالات والملاحة والتصوير.", "ref": "ICT assessments, Week 1-2"}, {"q": "Which tool would best help a farmer find underground water?", "opts": ["Ground-penetrating radar", "A presentation program", "A screen magnifier", "An antivirus only"], "a": 0, "hint": "نفس الجهاز اللي بيكشف المعادن.", "exp": "الرادار المخترق للأرض بيكشف عن الماء والمواد في باطن الأرض.", "ref": "ICT assessments, Week 1-2"}]}, {"name": "مكونات الكمبيوتر ونظام التشغيل", "questions": [{"q": "Which device is used to output sound from the computer?", "opts": ["Speakers", "Microphone", "Keyboard", "Printer"], "a": 0, "hint": "الجهاز اللي بتسمع منه.", "exp": "مكبرات الصوت (speakers) بتخرج الصوت من الكمبيوتر.", "ref": "ICT assessments, Week 2 (p.5) — Test 1"}, {"q": "Which device is used to display data, images and videos?", "opts": ["The screen", "The microphone", "The keyboard", "The printer"], "a": 0, "hint": "الجهاز اللي بتشوف عليه.", "exp": "الشاشة (screen) بتعرض البيانات والصور والفيديو.", "ref": "ICT assessments, Week 2 (p.5) — Test 1"}, {"q": "Which of the following is an input unit?", "opts": ["The microphone", "The speaker", "The screen", "The printer"], "a": 0, "hint": "الميكروفون بيدخل صوت للكمبيوتر.", "exp": "الميكروفون وحدة إدخال لأنه بيدخل الصوت للكمبيوتر.", "ref": "ICT assessments, Week 2 (p.5) — Test 2"}, {"q": "The keyboard is used to enter ... into the computer.", "opts": ["letters and numbers", "images", "sounds", "videos"], "a": 0, "hint": "لوحة المفاتيح فيها حروف وأرقام.", "exp": "لوحة المفاتيح بتُستخدم لإدخال الحروف والأرقام.", "ref": "ICT assessments, Week 2 (p.6) — Homework"}, {"q": "The part responsible for processing data and controlling the computer is ...", "opts": ["the CPU", "the keyboard", "the screen", "the printer"], "a": 0, "hint": "اسمه وحدة المعالجة المركزية.", "exp": "وحدة المعالجة المركزية (CPU) هي المسؤولة عن معالجة البيانات والتحكم.", "ref": "ICT assessments, Week 3 (p.9-10)"}, {"q": "The operating system receives data and then displays it on the screen after ...", "opts": ["the CPU processes it", "the printer prints it", "the keyboard types it", "the speaker plays it"], "a": 0, "hint": "الترتيب: إدخال ← معالجة ← إخراج.", "exp": "نظام التشغيل بيستقبل البيانات، والمعالج بيعالجها، وبعدها بتتعرض على الشاشة.", "ref": "ICT assessments, Week 3 (p.9) — Test 3"}, {"q": "Which of the following is an operating system?", "opts": ["Windows", "Word", "Paint", "PowerPoint"], "a": 0, "hint": "البرنامج اللي بيشغّل الجهاز نفسه.", "exp": "Windows نظام تشغيل، أما Word وPaint وPowerPoint فبرامج تطبيقية.", "ref": "ICT assessments, Week 3 (p.8) — Test 1"}, {"q": "The program used to browse the internet is called ...", "opts": ["a web browser", "an antivirus", "a spreadsheet", "a text editor"], "a": 0, "hint": "البرنامج اللي بتفتح بيه المواقع.", "exp": "متصفح الإنترنت (web browser) هو البرنامج المستخدم لتصفح المواقع.", "ref": "ICT assessments, Week 3 (p.10)"}, {"q": "Which unit sends data to the CPU for processing?", "opts": ["Input units such as the keyboard", "Output units such as the printer", "The screen only", "The speakers"], "a": 0, "hint": "البيانات بتدخل الأول من فين؟", "exp": "وحدات الإدخال بتبعت البيانات للمعالج لمعالجتها.", "ref": "ICT assessments, Week 3 (p.8-9)"}, {"q": "Which statement is correct about computer units?", "opts": ["The screen is an output unit and the mouse is an input unit", "The screen is an input unit and the mouse is an output unit", "Both the screen and the mouse are output units", "Both the screen and the mouse are input units"], "a": 0, "hint": "الشاشة بتعرض، والفأرة بتأشر وتختار.", "exp": "الشاشة وحدة إخراج، والفأرة وحدة إدخال.", "ref": "ICT assessments, Week 2-3"}]}, {"name": "التكنولوجيا المساعدة", "questions": [{"q": "Assistive technology helps people with disabilities to ...", "opts": ["do their work and explore the world", "print faster documents", "replace the CPU", "install the operating system"], "a": 0, "hint": "الاسم معناه تكنولوجيا مساعدة.", "exp": "التكنولوجيا المساعدة بتمكّن ذوي الهمم من أداء أعمالهم واستكشاف العالم.", "ref": "ICT assessments, Week 4 (p.12)"}, {"q": "Which tool helps blind people use the computer?", "opts": ["A braille terminal", "A mouse", "A printer", "A speaker only"], "a": 0, "hint": "نظام برايل للقراءة باللمس.", "exp": "نظام برايل الطرفي بيساعد المكفوفين على استخدام الكمبيوتر.", "ref": "ICT assessments, Week 2 (p.6) — Homework"}, {"q": "Screen magnifier software helps people who ...", "opts": ["have weak eyesight", "have weak hearing", "cannot move their hands", "cannot speak"], "a": 0, "hint": "تكبير الشاشة بيفيد مين؟", "exp": "برمجيات تكبير الشاشة بتساعد ضعاف البصر على التفاعل مع الشاشة.", "ref": "ICT assessments, Week 4 (p.13) — Homework"}, {"q": "Headphones help people who ...", "opts": ["have weak hearing", "have weak eyesight", "cannot type", "cannot read braille"], "a": 0, "hint": "الأذن مش العين.", "exp": "سماعات الأذن بتساعد ضعاف السمع.", "ref": "ICT assessments, Week 4 (p.13) — Homework"}, {"q": "Which statement about earphones for people with weak eyesight is correct?", "opts": ["They are not the right assistive tool for weak eyesight", "They are the main tool for weak eyesight", "They magnify the screen", "They convert text to braille"], "a": 0, "hint": "العين محتاجة تكبير، مش صوت.", "exp": "ضعاف البصر بيحتاجوا تكبير الشاشة، مش سماعات.", "ref": "ICT assessments, Week 4 (p.12) — Test 1"}, {"q": "A device that helps people who cannot speak to use the computer is ...", "opts": ["a special assistive device that produces speech output", "the printer", "the scanner", "the mouse pad"], "a": 0, "hint": "الجهاز ده بيخلي الكمبيوتر يتكلم بدلهم.", "exp": "الأجهزة المساعدة الناطقة بتساعد غير الناطقين على استخدام الكمبيوتر.", "ref": "ICT assessments, Week 2 (p.5) — Test 2"}, {"q": "Assistive technology can also help people with disabilities to ...", "opts": ["explore different places around the world", "avoid using computers", "stop using the internet", "delete their files"], "a": 0, "hint": "التكنولوجيا بتوسّع العالم قدامهم.", "exp": "التكنولوجيا المساعدة بتفتح لهم فرص استكشاف أماكن متعددة حول العالم.", "ref": "ICT assessments, Week 5 (p.15) — Test 2"}, {"q": "Which of the following is an example of assistive technology?", "opts": ["Text-to-speech software", "A spreadsheet formula", "A printer driver", "A screensaver"], "a": 0, "hint": "برنامج بيقرأ النص بصوت عالي.", "exp": "برامج تحويل النص لكلام من أمثلة التكنولوجيا المساعدة.", "ref": "ICT assessments, Week 4-5"}, {"q": "Why is assistive technology important?", "opts": ["It gives people with disabilities independence in daily tasks", "It makes computers cheaper", "It increases internet speed", "It replaces the operating system"], "a": 0, "hint": "فكر في الاستقلالية.", "exp": "التكنولوجيا المساعدة بتدّي ذوي الهمم استقلالية في مهامهم اليومية.", "ref": "ICT assessments, Week 4 (p.12)"}, {"q": "Which pair is correctly matched?", "opts": ["Weak hearing → headphones", "Weak eyesight → braille printer only", "Cannot speak → screen magnifier", "Weak eyesight → speakers"], "a": 0, "hint": "الأذن مع السماعة، والعين مع التكبير.", "exp": "ضعاف السمع بيستخدموا سماعات، وضعاف البصر تكبير الشاشة أو برايل.", "ref": "ICT assessments, Week 4 (p.13)"}]}, {"name": "حل المشكلات والأمان الرقمي", "questions": [{"q": "If the screen stops showing information, you can press ...", "opts": ["Ctrl + Alt + Del", "Alt + Shift", "Alt + F8", "F10 + Del"], "a": 0, "hint": "الاختصار المشهور في ويندوز.", "exp": "Ctrl + Alt + Del بيساعد في حل مشكلة توقف الشاشة.", "ref": "ICT assessments, Week 5 (p.16) — Homework"}, {"q": "Updating software is a suggested solution for ...", "opts": ["not being able to open applications", "a broken keyboard", "a slow printer", "a dim screen"], "a": 0, "hint": "البرامج القديمة بتعمل مشاكل.", "exp": "تحديث البرمجيات من الحلول المقترحة لمشكلة عدم فتح التطبيقات.", "ref": "ICT assessments, Week 5 (p.15) — Test 1"}, {"q": "If you receive a video file from someone you do not know, you should ...", "opts": ["tell your parent and not open the file", "download and watch it", "share it with friends", "delete your account"], "a": 0, "hint": "الملفات المجهولة خطر.", "exp": "لازم تخبر ولي أمرك وما تفتحش الملف المجهول.", "ref": "ICT assessments, Week 8 (p.25) — Homework"}, {"q": "Which data should you NOT share publicly on the internet?", "opts": ["Your personal data", "Public educational articles", "Weather news", "School timetable changes"], "a": 0, "hint": "البيانات الشخصية ملكك.", "exp": "ممنوع إتاحة بياناتك الشخصية للجميع.", "ref": "ICT assessments, Week 8 (p.24) — Test 1"}, {"q": "The symbol used before words you do not want included in search results is ...", "opts": ["-", "+", "#", "/"], "a": 0, "hint": "علامة الطرح.", "exp": "علامة (-) قبل الكلمة بتستبعدها من نتائج البحث.", "ref": "ICT assessments, Week 10 (p.31) — Homework"}, {"q": "A strong password should be ...", "opts": ["long and hard to guess", "your name and birth date", "abc123", "12345678"], "a": 0, "hint": "كلمة مرور سهلة = حساب في خطر.", "exp": "كلمة المرور القوية طويلة وصعبة التخمين.", "ref": "ICT assessments, Week 13 (p.39-40)"}, {"q": "Viruses are ...", "opts": ["harmful programs that damage the computer", "useful programs for the computer", "types of printers", "parts of the CPU"], "a": 0, "hint": "الفيروس بيضر.", "exp": "الفيروسات برمجيات ضارة بتضر جهاز الكمبيوتر.", "ref": "ICT assessments, Week 13 (p.39) — Test 1"}, {"q": "Hacking means ...", "opts": ["someone accessing your computer through the internet without permission", "sharing your files with friends", "updating your software", "using a safe browser"], "a": 0, "hint": "دخول بدون إذن.", "exp": "القرصنة هي دخول شخص على جهازك عبر الإنترنت بدون تصريح.", "ref": "ICT assessments, Week 13 (p.40) — Homework"}, {"q": "Cyberbullying means ...", "opts": ["someone repeatedly treating another person badly online", "sharing useful information", "updating a program", "creating a strong password"], "a": 0, "hint": "التنمر بيتكرر.", "exp": "التنمر الإلكتروني هو تكرار التصرف السيئ تجاه شخص عبر الإنترنت.", "ref": "ICT assessments, Week 12 (p.36-37)"}, {"q": "If someone harasses you online, you can ... them.", "opts": ["block", "share", "like", "send"], "a": 0, "hint": "تقفل الباب في وشه.", "exp": "خاصية الحجب (block) بتمنع الشخص من التواصل معاك.", "ref": "ICT assessments, Week 12 (p.37) — Homework"}]}, {"name": "البيانات والأدوات الرقمية", "questions": [{"q": "Which of the following is a reliable source for collecting information?", "opts": ["Surveys, interviews and experiments", "Social media posts", "Entertainment videos", "Press talk shows only"], "a": 0, "hint": "المصادر العلمية المباشرة.", "exp": "الاستبيانات والمقابلات والتجارب من المصادر الموثوقة لجمع المعلومات.", "ref": "ICT assessments, Week 6 (p.19) — Homework"}, {"q": "Opinion polls are considered ... sources for collecting data.", "opts": ["among the most common", "the least reliable", "useless", "illegal"], "a": 0, "hint": "بيستخدمها الناس كتير.", "exp": "استطلاعات الرأي من المصادر الأكثر شيوعًا لجمع البيانات.", "ref": "ICT assessments, Week 6 (p.18) — Test 1"}, {"q": "Which program is best for representing data graphically (charts)?", "opts": ["Excel", "Paint", "Word", "PowerPoint"], "a": 0, "hint": "برنامج الجداول الحسابية.", "exp": "Excel أفضل برنامج لتمثيل البيانات بيانيًا.", "ref": "ICT assessments, Week 6 (p.19) — Homework"}, {"q": "Presentation software is used to ...", "opts": ["prepare digital reports about different topics", "create spreadsheets only", "browse the internet", "print photos"], "a": 0, "hint": "شرائح العرض.", "exp": "برنامج العروض التقديمية بيُستخدم لإعداد تقارير رقمية.", "ref": "ICT assessments, Week 14 (p.42) — Test 1"}, {"q": "Which program is used to prepare an attractive presentation?", "opts": ["PowerPoint", "Word", "Paint", "Excel"], "a": 0, "hint": "برنامج الشرائح.", "exp": "PowerPoint هو برنامج العروض التقديمية.", "ref": "ICT assessments, Week 14 (p.43) — Homework"}, {"q": "Which feature is used to mention a friend on social media?", "opts": ["Tag", "Send", "Like", "Share"], "a": 0, "hint": "بتعمله إشارة باسمه.", "exp": "خاصية Tag بتُستخدم للإشارة لصديقك على مواقع التواصل.", "ref": "ICT assessments, Week 9 (p.27-28)"}, {"q": "You should always mention the source of information when you publish it because ...", "opts": ["it makes the information trustworthy and honest", "it makes the post longer", "it hides your identity", "it deletes the post"], "a": 0, "hint": "الأمانة العلمية.", "exp": "ذكر المصدر بيخلي المعلومة موثوقة، وعدم ذكره خطأ.", "ref": "ICT assessments, Week 9 (p.27) — Test 1"}, {"q": "Paint program is considered ...", "opts": ["a useful digital drawing tool", "an antivirus program", "an operating system", "a web browser"], "a": 0, "hint": "برنامج الرسم.", "exp": "برنامج الرسام Paint من الأدوات الرقمية المفيدة للرسم.", "ref": "ICT assessments, Week 6 (p.18) — Test 2"}, {"q": "Excessive use of ICT devices can cause ...", "opts": ["eye strain and headaches", "better eyesight", "faster typing only", "stronger memory"], "a": 0, "hint": "الجلوس الطويل قدام الشاشة.", "exp": "الإفراط في استخدام الأجهزة بيسبب إجهاد العين والصداع.", "ref": "ICT assessments, Week 9 (p.28) — Homework"}, {"q": "Safe browsers are the ones that ...", "opts": ["alert users when trying to enter an unsafe website", "block all educational sites", "turn off the internet", "delete the history daily"], "a": 0, "hint": "بتنبهك قبل الخطر.", "exp": "المتصفحات الآمنة بترسل تنبيهات عند محاولة دخول موقع غير آمن.", "ref": "ICT assessments, Week 10 (p.30) — Test 1"}]}], "challenge": [{"q": "A school wants to know which sports students prefer. Which is the best method?", "opts": ["A survey given to the students", "Reading entertainment news", "Watching a press interview", "Checking social media trends"], "a": 0, "hint": "اسأل أصحاب الشأن مباشرة.", "exp": "الاستبيان المباشر للطلاب هو أدق وسيلة لجمع بياناتهم.", "ref": "ICT assessments, Week 6 (p.18-19)"}, {"q": "You need to present last term's grades as a chart. Which program do you use?", "opts": ["Excel", "Paint", "Word", "PowerPoint"], "a": 0, "hint": "الجداول والرسوم البيانية.", "exp": "Excel أفضل برنامج لتمثيل البيانات بيانيًا.", "ref": "ICT assessments, Week 6 (p.19)"}, {"q": "Which password is the strongest?", "opts": ["A long password mixing letters, numbers and symbols", "Your birth date", "abc123", "Your name"], "a": 0, "hint": "الطول والتنويع.", "exp": "كلمة المرور القوية طويلة ومتنوعة وصعبة التخمين.", "ref": "ICT assessments, Week 13 (p.39)"}, {"q": "Your computer's screen froze while working. What is the first sensible step?", "opts": ["Press Ctrl + Alt + Del to restart the display", "Install a new operating system", "Replace the keyboard", "Delete all your files"], "a": 0, "hint": "اختصار حل المشكلة المؤقتة.", "exp": "Ctrl + Alt + Del من الحلول المقترحة لتوقف الشاشة.", "ref": "ICT assessments, Week 5 (p.16)"}, {"q": "A friend shares a post with no source. What is the best action?", "opts": ["Verify the information before sharing it", "Share it immediately with everyone", "Add a comment supporting it", "Delete your account"], "a": 0, "hint": "التحقق قبل النشر.", "exp": "لازم نتأكد من صحة المعلومة ومصدرها قبل نشرها.", "ref": "ICT assessments, Week 6 & 9"}]};
+const KEY = "fikra_assess_" + DATA.id;
+let state = null;
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function beep(freq,dur,type){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;window._ac=window._ac||new C();const ac=window._ac;const o=ac.createOscillator();const g=ac.createGain();o.type=type||'sine';o.frequency.value=freq;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
+function sndOk(){beep(880,.12);setTimeout(()=>beep(1180,.14),110)}
+function sndBad(){beep(220,.22,'square')}
+function sndDone(){[660,880,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*130))}
+
+function loadBest(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function saveBest(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+
+function buildDots(){const d=$('dots');d.innerHTML='';for(let i=0;i<DATA.stages.length;i++){d.appendChild(document.createElement('i'))}}
+function paintDots(){const d=$('dots').children;for(let i=0;i<d.length;i++){d[i].className=i<state.stageIndex?'done':(i===state.stageIndex?'on':'')}}
+
+function start(){
+  state={items:[],i:0,stageIndex:0,answers:[],started:Date.now()};
+  DATA.stages.forEach((st,si)=>{
+    st.questions.forEach(q=>{
+      const sh=shuffle(q.opts.map((_,k)=>k));
+      state.items.push({q:q.q,opts:sh.map(k=>q.opts[k]),a:sh.indexOf(q.a),hint:q.hint,exp:q.exp,ref:q.ref,stage:si,stageName:st.name});
+    });
+  });
+  state.answers=new Array(state.items.length).fill(null);
+  $('screen-start').classList.add('hide');
+  $('screen-quiz').classList.remove('hide');
+  buildDots();render();
+}
+
+function current(){return state.items[state.i]}
+
+function render(){
+  const it=current();
+  state.stageIndex=it.stage;
+  $('stage-name').textContent='المرحلة '+(it.stage+1)+' — '+it.stageName;
+  $('q-counter').textContent='سؤال '+(state.i+1)+' من '+state.items.length;
+  $('prog').style.width=(state.i/state.items.length*100)+'%';
+  paintDots();
+  $('q-text').textContent=it.q;
+  const qd=(DATA.lang==='en')?'ltr':'rtl';
+  $('q-text').dir=qd;$('q-text').style.textAlign=(DATA.lang==='en')?'left':'right';
+  $('q-ref').textContent='';
+  $('feedback').innerHTML='';
+  $('btn-next').disabled=true;
+  $('btn-next').textContent=(state.i===state.items.length-1)?'أنهِ الاختبار وعرض التقرير':'التالي';
+  const box=$('options');box.innerHTML='';
+  const ans=state.answers[state.i];
+  it.opts.forEach((o,k)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;b.dataset.k=k;
+    if(DATA.lang==='en'){b.dir='ltr';b.style.textAlign='left'}
+    if(ans&&ans.picked===k){b.classList.add(ans.correct?'ok':'bad');b.disabled=true}
+    else if(ans&&ans.locked){b.disabled=true}
+    b.onclick=()=>pick(k);
+    box.appendChild(b);
+  });
+  if(ans&&ans.locked){
+    $('btn-next').disabled=false;
+    if(ans.correct){$('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>'}
+    else{$('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>'}
+    $('q-ref').textContent='المرجع: '+it.ref;
+  }
+}
+
+function pick(k){
+  const it=current();const ans=state.answers[state.i];
+  if(ans&&ans.locked)return;
+  const correct=(k===it.a);
+  const btn=$('options').querySelector('[data-k="'+k+'"]');
+  if(!ans){
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:1};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>';
+      $('q-ref').textContent='المرجع: '+it.ref;
+      $('btn-next').disabled=false;
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:false,tries:1};
+      sndBad();btn.classList.add('bad');btn.disabled=true;
+      $('feedback').innerHTML='<div class="hint"><b>مش صح.</b> جرّب تاني.<br>تلميح: '+it.hint+'</div>';
+    }
+  }else{
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:2};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة من المحاولة التانية.</span> '+it.exp+'</div>';
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:true,tries:2};
+      sndBad();btn.classList.add('bad');
+      const c=$('options').querySelector('[data-k="'+it.a+'"]');if(c)c.classList.add('ok');
+      lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>';
+    }
+    $('q-ref').textContent='المرجع: '+it.ref;
+    $('btn-next').disabled=false;
+  }
+}
+function lockAll(){[...$('options').children].forEach(b=>b.disabled=true)}
+
+function next(){
+  if(state.i<state.items.length-1){state.i++;render();window.scrollTo(0,0)}
+  else finish();
+}
+
+function finish(){
+  $('prog').style.width='100%';
+  const total=state.items.length;
+  const firstTry=state.answers.filter(a=>a&&a.correct&&a.tries===1).length;
+  const afterRetry=state.answers.filter(a=>a&&a.correct&&a.tries===2).length;
+  const wrong=state.answers.filter(a=>a&&!a.correct).length;
+  const secs=Math.round((Date.now()-state.started)/1000);
+  const pct=Math.round((firstTry+afterRetry)/total*100);
+  const stages=DATA.stages.map((st,si)=>{
+    const idx=state.items.map((it,i)=>it.stage===si?i:-1).filter(i=>i>=0);
+    const ok=idx.filter(i=>state.answers[i]&&state.answers[i].correct).length;
+    return {name:st.name,ok:ok,total:idx.length};
+  });
+  const best=loadBest();
+  if(!best||firstTry>best.firstTry)saveBest({date:new Date().toISOString(),firstTry:firstTry,afterRetry:afterRetry,wrong:wrong,total:total,secs:secs});
+  sndDone();
+  const weak=stages.filter(s=>s.ok<s.total).map(s=>s.name+' ('+s.ok+'/'+s.total+')');
+  let reviewHtml='';
+  state.items.forEach((it,i)=>{
+    const a=state.answers[i];
+    if(a&&!a.correct){
+      reviewHtml+='<div class="review-item"><div class="rq">'+(i+1)+'. '+it.q+'</div>'+
+      '<div class="wrong">إجابتك: '+it.opts[a.picked]+'</div>'+
+      '<div class="good">الصحيح: '+it.opts[it.a]+'</div>'+
+      '<div style="color:#cbbf9f;font-size:.9rem">'+it.exp+'</div>'+
+      '<div class="ref">'+it.ref+'</div></div>';
+    }
+  });
+  if(!reviewHtml)reviewHtml='<p class="good">مفيش أخطاء — ممتاز!</p>';
+  $('screen-quiz').classList.add('hide');
+  const e=$('screen-end');e.classList.remove('hide');
+  e.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">التقرير النهائي</h2>'+
+   '<div class="grid"><div class="stat"><b>'+firstTry+'</b>صح من أول مرة</div>'+
+   '<div class="stat"><b>'+afterRetry+'</b>صح بعد المحاولة التانية</div>'+
+   '<div class="stat"><b>'+wrong+'</b>خطأ</div>'+
+   '<div class="stat"><b>'+pct+'%</b>النسبة</div></div>'+
+   '<p style="margin-top:10px;color:#cbbf9f">الوقت: '+Math.floor(secs/60)+' د '+(secs%60)+' ث</p>'+
+   '<table><tr><th>المرحلة</th><th>النتيجة</th></tr>'+stages.map(s=>'<tr><td>'+s.name+'</td><td>'+s.ok+' / '+s.total+'</td></tr>').join('')+'</table>'+
+   '<p style="margin-top:12px;text-align:right"><b>تقرير ولي الأمر:</b> '+(pct>=85?'مستوى ممتاز، فهم قوي للمنهج.':pct>=70?'مستوى جيد، محتاج مراجعة نقاط محددة.':'محتاج مراجعة، خصوصًا المراحل الضعيفة.')+
+   (weak.length?' نقاط تحتاج مراجعة: '+weak.join('، ')+'.':'')+'</p></div>'+
+   '<div class="card"><h3 style="color:var(--gold2)">مراجعة الأخطاء</h3>'+reviewHtml+'</div>'+
+   '<div class="card center"><button class="btn" onclick="location.reload()">إعادة الاختبار</button>'+
+   '<button class="btn ghost" onclick="startChallenge()">تحدي العباقرة (منفصل عن الدرجة)</button>'+
+   '<a class="btn ghost" href="index.html">الرئيسية</a></div>';
+  window.scrollTo(0,0);
+}
+
+function startChallenge(){
+  const ch=DATA.challenge||[];
+  $('screen-end').classList.add('hide');
+  const c=$('screen-challenge');c.classList.remove('hide');
+  if(!ch.length){c.innerHTML='<div class="card">مفيش تحدي إضافي للمادة دي.</div>';return}
+  let ci=0,score=0;
+  function renderCh(){
+    if(ci>=ch.length){
+      c.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">تحدي العباقرة</h2><p style="font-size:1.4rem;margin:10px 0">'+score+' / '+ch.length+'</p><p style="color:#cbbf9f">تحدٍّ إضافي، مش داخل في درجة الاختبار.</p><a class="btn" href="index.html">الرئيسية</a><button class="btn ghost" onclick="location.reload()">إعادة</button></div>';
+      return;
+    }
+    const q=ch[ci];
+    c.innerHTML='<div class="card"><div class="row"><span>تحدي العباقرة</span><span>'+(ci+1)+' / '+ch.length+'</span></div>'+
+      '<div class="q">'+q.q+'</div><div id="chopts"></div><div id="chfb"></div><div class="ref">'+q.ref+'</div></div>';
+    const box=$('chopts');
+    q.opts.forEach((o,k)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{
+        [...box.children].forEach(x=>x.disabled=true);
+        if(k===q.a){score++;b.classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="good">صح.</span> '+q.exp+'</div>';beep(900,.12)}
+        else{b.classList.add('bad');box.children[q.a].classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="wrong">الصحيح: '+q.opts[q.a]+'</span><br>'+q.exp+'</div>';beep(220,.2,'square')}
+        const nb=document.createElement('button');nb.className='btn';nb.textContent='التالي';nb.onclick=()=>{ci++;renderCh()};$('chfb').appendChild(nb);
+      };
+      box.appendChild(b);
+    });
+  }
+  renderCh();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const best=loadBest();
+  if(best)$('start-best').textContent=best.firstTry+'/'+best.total;
+  $('btn-start').onclick=start;
+  $('btn-next').onclick=next;
+  $('btn-reset').onclick=()=>{localStorage.removeItem(KEY);$('start-best').textContent='—'};
+});
+</script>
+</body>
+</html>
