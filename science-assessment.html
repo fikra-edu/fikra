@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science — Grade 4 Term 1 Assessment Quiz | فكرة</title>
+<meta name="description" content="اختبار ساينس تفاعلي للصف الرابع الابتدائي لغات، الترم الأول، مبني على كتاب التقييمات الرسمي لوزارة التربية والتعليم — ٥٠ سؤال في ٥ مراحل.">
+<style>
+  :root{--navy:#12203a;--cream:#f7f1e3;--gold:#d4a548;--gold2:#e8c77d;--ok:#2e9e5b;--bad:#c8483f;--card:#1a2b48}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+  header{text-align:center;padding:18px 0 10px}
+  .logo{font-size:1.9rem;font-weight:800;color:var(--gold)}
+  .logo span{color:var(--cream)}
+  .sub{color:#cbbf9f;font-size:.95rem;margin-top:4px}
+  .card{background:var(--card);border:1px solid #263a5c;border-radius:14px;padding:18px;margin:14px 0}
+  .bar{height:10px;background:#0e1b30;border-radius:8px;overflow:hidden;margin:10px 0}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .3s}
+  .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;color:#cbbf9f}
+  .q{font-size:1.12rem;font-weight:700;margin:6px 0 14px}
+  .ref{font-size:.8rem;color:#8fa3c0;margin-top:10px}
+  .opt{display:block;width:100%;text-align:right;background:#152742;border:1px solid #2c4368;color:var(--cream);padding:12px 14px;border-radius:10px;margin:8px 0;font-size:1rem;cursor:pointer;font-family:inherit;transition:.15s}
+  .opt:hover{background:#1c3355;border-color:var(--gold)}
+  .opt.ok{border-color:var(--ok);background:#173a26}
+  .opt.bad{border-color:var(--bad);background:#3a1a18}
+  .opt:disabled{opacity:.85;cursor:default}
+  .btn{display:inline-block;background:var(--gold);color:#12203a;font-weight:800;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;cursor:pointer;font-family:inherit;margin:6px 6px 0 0;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .hint{background:#1f3050;border-inline-start:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .exp{background:#16283f;border-inline-start:4px solid #4c8fd6;padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .good{color:#7fd7a1;font-weight:700}
+  .wrong{color:#f0908a;font-weight:700}
+  .center{text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .stat{background:#152742;border:1px solid #2c4368;border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--gold2)}
+  .stage-dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+  .stage-dots i{width:10px;height:10px;border-radius:50%;background:#2c4368;display:block}
+  .stage-dots i.on{background:var(--gold)}
+  .stage-dots i.done{background:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
+  th,td{border-bottom:1px solid #2c4368;padding:8px 6px;text-align:right}
+  th{color:var(--gold2);font-weight:700}
+  .hide{display:none!important}
+  .review-item{border-bottom:1px dashed #2c4368;padding:10px 0}
+  .review-item .rq{font-weight:700}
+  .topnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:.9rem}
+  .topnav a{color:#cbbf9f;text-decoration:none;border:1px solid #2c4368;border-radius:999px;padding:4px 12px}
+  .topnav a:hover{color:var(--gold)}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+  <header>
+    <div class="logo">فكرة<span> | Science</span></div>
+    <div class="sub">اختبار تفاعلي من كتاب التقييمات الرسمي — الصف الرابع لغات، الترم الأول</div>
+    <div class="topnav"><a href="index.html">الرئيسية</a><a href="assessments/term1/science-g4-t1-en.pdf" target="_blank" rel="noopener">كتاب التقييمات (PDF)</a></div>
+  </header>
+
+  <div id="screen-start" class="card center">
+    <h2 style="color:var(--gold2)">Science — اختبار من كتاب التقييمات الرسمي</h2>
+    <p style="margin:10px 0;color:#cbbf9f">الأسئلة كلها من كتاب «Performance and reviews – Science – Primary Four – First Term» الصادر من وزارة التربية والتعليم. ٥٠ سؤال في ٥ مراحل، وكل سؤال له مرجع في الكتاب.</p>
+    <div class="grid">
+      <div class="stat"><b>50</b>سؤال</div>
+      <div class="stat"><b>5</b>مراحل × 10</div>
+      <div class="stat"><b id="start-best">—</b>أفضل نتيجة</div>
+    </div>
+    <p style="margin-top:14px;font-size:.9rem;color:#8fa3c0">الطالب: رياض — الصف الرابع الابتدائي لغات — الترم الأول</p>
+    <button class="btn" id="btn-start" style="margin-top:16px">ابدأ الاختبار</button>
+    <button class="btn ghost" id="btn-reset">مسح النتيجة المحفوظة</button>
+  </div>
+
+  <div id="screen-quiz" class="hide">
+    <div class="card">
+      <div class="row"><span id="stage-name"></span><span id="q-counter"></span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="stage-dots" id="dots"></div>
+      <div class="q" id="q-text"></div>
+      <div id="options"></div>
+      <div id="feedback"></div>
+      <div style="margin-top:14px"><button class="btn" id="btn-next" disabled>التالي</button></div>
+      <div class="ref" id="q-ref"></div>
+    </div>
+  </div>
+
+  <div id="screen-end" class="hide"></div>
+  <div id="screen-challenge" class="hide"></div>
+
+  <footer style="text-align:center;color:#6f83a0;font-size:.8rem;margin-top:26px">
+    المصدر: كتاب التقييمات الرسمي — Science, Primary Four, First Term (وزارة التربية والتعليم) — موقع فكرة، مجاني وبدون إعلانات.
+  </footer>
+</div>
+
+<script>
+const DATA = {"id": "science-t1", "stages": [{"name": "الكائنات الحية والبيئة", "questions": [{"q": "Living organisms differ from non-living things because they ...", "opts": ["feed, breathe and grow", "stay the same size for years", "never change their shape", "do not need any water"], "a": 0, "hint": "افتكر خصائص الكائن الحي اللي في أول صفحة من الفصل الأول.", "exp": "الكائنات الحية بتتغذى وتتنفس وتنمو، أما غير الحية زي الصخر والمية والهوا فمش كده.", "ref": "Science assessment book, p.5 — Chapter 1, Lesson 1-1"}, {"q": "The place where an organism lives and finds its needs is called its ...", "opts": ["habitat", "burrow", "nest", "soil"], "a": 0, "hint": "الكلمة اللي بتتكرر في أسئلة الفصل الأول عن مكان العيش.", "exp": "الـ habitat هو المكان اللي بيعيش فيه الكائن ويلاقي فيه احتياجاته.", "ref": "Science assessment book, p.8 — Chapter 1"}, {"q": "Which of the following is a non-living thing?", "opts": ["A rock", "A lotus plant", "A fennec fox", "A bee"], "a": 0, "hint": "شوف مين فيهم مش بيتغذى ولا بيتنفس ولا بينمو.", "exp": "الصخر جماد، مش بيتغذى ولا بيتنفس ولا بينمو.", "ref": "Science assessment book, p.5 — Chapter 1, Lesson 1-1"}, {"q": "The habitat that suits a fish is ...", "opts": ["seas and rivers", "dry deserts", "under hot rocks", "inside dry burrows"], "a": 0, "hint": "السمكة محتاجة وسط فيه مية.", "exp": "البحار والأنهار هي البيئة المناسبة للسمك لأنه محتاج مية.", "ref": "Science assessment book, p.6 — Learning Journey"}, {"q": "A tree provides a bird with ...", "opts": ["a suitable habitat", "only a hiding place from rain", "warm sand to walk on", "salt water to drink"], "a": 0, "hint": "الشجرة مش بس أكل، دي مكان عيش كامل.", "exp": "الشجرة بتوفر للعصفور بيئة مناسبة يعيش فيها ويحصّل احتياجاته.", "ref": "Science assessment book, p.6 — Learning Journey"}, {"q": "Some animals hide in burrows during hot weather to ...", "opts": ["protect themselves from the sun's heat", "get more sunlight on their bodies", "find more water on the surface", "stay closer to the hot sand"], "a": 0, "hint": "الجحر تحت الأرض، فإيه اللي بيتغير؟", "exp": "الجحور تحت الأرض أبرد، فبتحمي الحيوان من حرارة الشمس.", "ref": "Science assessment book, p.6 — Learning Journey"}, {"q": "Putting living organisms with similar characteristics in groups is called ...", "opts": ["classification", "adaptation", "observation", "germination"], "a": 0, "hint": "الكلمة اللي في سؤال «What is meant by ...?» في التقييم الأسبوعي.", "exp": "التصنيف (classification) هو وضع الكائنات المتشابهة في مجموعات.", "ref": "Science assessment book, p.13 — Weekly assessment, Chapter 1"}, {"q": "When you examine an organism and record it on an observation card, you should write ...", "opts": ["its shape, colour and location", "your favourite colour and food", "the names of your classmates", "the price of your clothes"], "a": 0, "hint": "الكارت فيه خانات محددة عن الكائن نفسه.", "exp": "كارت الملاحظة بيسجّل شكل الكائن ولونه ومكانه وملاحظاتك عنه.", "ref": "Science assessment book, pp.7, 10 — Little Explorer card"}, {"q": "The change in body parts or behaviour that helps a living organism survive in its habitat is called ...", "opts": ["adaptation", "classification", "reflection", "vibration"], "a": 0, "hint": "الكلمة دي مرتبطة بالصحراء والجربوع والثعلب.", "exp": "التكيّف (adaptation) هو تغيّر في تركيب الجسم أو السلوك بيساعد الكائن يعيش في بيئته.", "ref": "Science assessment book, p.12 — Chapter 1, Lesson 1-4"}, {"q": "Which of the following is a living organism?", "opts": ["A lotus plant", "A door", "A glass of water", "A stone"], "a": 0, "hint": "واحد بس فيهم بينمو وبيتغذى.", "exp": "نبات اللوتس كائن حي، والباب والمية والصخر جماد.", "ref": "Science assessment book, p.5 — Chapter 1, Lesson 1-1"}]}, {"name": "التكيّف في الصحراء والنيل", "questions": [{"q": "Desert plants such as the Acacia tree have small-sized leaves because ...", "opts": ["small leaves lose less water", "small leaves store more water", "small leaves catch more insects", "small leaves need more sunlight"], "a": 0, "hint": "الصحراء فيها مية قليلة، فالورقة الكبيرة بتفقد مية أكتر.", "exp": "الأوراق الصغيرة بتقلل فقد الماء، وده تكيّف مع قلة المية في الصحراء.", "ref": "Science assessment book, p.12 — Chapter 1, Lesson 1-4"}, {"q": "The roots of the Acacia tree grow very deep underground to ...", "opts": ["reach water far below the surface", "hide from the sunlight", "store the leaves inside the soil", "keep the trunk cool"], "a": 0, "hint": "الجذور تحت الأرض بتدور على إيه؟", "exp": "الجذور العميقة بتوصل للمية اللي بعيد تحت سطح الأرض.", "ref": "Science assessment book, p.13 — Weekly assessment, Chapter 1"}, {"q": "The big ears of the fennec fox help it to ...", "opts": ["get rid of extra body heat", "hear sounds from the Nile only", "store water inside them", "dig burrows faster"], "a": 0, "hint": "الأذن الكبيرة مساحة سطح كبيرة، وده بيساعد في إيه؟", "exp": "الأذن الكبيرة بتزود مساحة فقد الحرارة، فبتساعد الثعلب يبرد جسمه.", "ref": "Science assessment book, pp.16, 18 — Chapter 1, Lesson 1-5"}, {"q": "The thick fur on the soles of a fennec fox's feet helps it to ...", "opts": ["walk on hot sand without burning", "swim in the Nile for long hours", "dig deep burrows quickly", "climb the Acacia tree"], "a": 0, "hint": "الفراء تحت الرجلين بيعمل عزل بين الجسم والرمال.", "exp": "الفراء السميك تحت الأقدام بيعزل حرارة الرمال عن جسم الثعلب.", "ref": "Science assessment book, p.15 — Chapter 1, Lesson 1-5"}, {"q": "The long hind legs of the jerboa help it to ...", "opts": ["move in rapid leaps over hot sand", "store water inside its body", "grow thick fur on its feet", "cool its body through large ears"], "a": 0, "hint": "الجربوع بيتحرك إزاي على الرمل السخن؟", "exp": "الأرجل الخلفية الطويلة بتخلي الجربوع ينط نطات سريعة على الرمل السخن.", "ref": "Science assessment book, p.17 — Weekly assessment, Chapter 1"}, {"q": "The jerboa rarely drinks water because it ...", "opts": ["gets most of its water from its food", "stores rain water in its burrow", "drinks a huge amount only once a year", "moves to the Nile every day"], "a": 0, "hint": "الجربوع بياكل بذور ونباتات.", "exp": "الجربوع بياخد معظم احتياجه من المية من الأكل زي البذور والنباتات.", "ref": "Science assessment book, p.18 — Group (C)"}, {"q": "The Nile River banks environment is characterized by ...", "opts": ["moist soil and abundant water", "dry soil and very little water", "hot sand and no plants", "salty water and dry air"], "a": 0, "hint": "قارن بين بيئة النيل وبيئة الصحراء.", "exp": "بيئة ضفاف النيل فيها تربة رطبة ومية كتيرة، عكس الصحراء.", "ref": "Science assessment book, p.13 — Group (A)"}, {"q": "Many desert animals are active at night and rest in cool burrows during the day in order to ...", "opts": ["escape extreme heat and keep body moisture", "hunt more animals in the daylight", "compete with other animals for shelter", "practise very fast jumps"], "a": 0, "hint": "بالليل الجو أبرد والرطوبة أعلى.", "exp": "النشاط الليلي بيجنّبهم حرارة الشمس ويحافظ على رطوبة الجسم.", "ref": "Science assessment book, p.17 — Group (A)"}, {"q": "What would happen if the fennec fox's feet had no thick fur while walking on hot sand?", "opts": ["Its feet would be burned by the hot sand", "It would run much faster than before", "It would store more water in its ears", "It would need less food every day"], "a": 0, "hint": "الفراء عزل حراري؛ من غيره إيه اللي يحصل للقدم؟", "exp": "من غير الفراء العازل، الرمل السخن هيحرق أقدام الثعلب.", "ref": "Science assessment book, p.16 — Group (A)"}, {"q": "A camel drinks a large quantity of water at once because it ...", "opts": ["stores water for long desert journeys", "lives only near the Nile River", "needs to cool its feet on sand", "feeds on small desert leaves"], "a": 0, "hint": "الجمل بيسافر مسافات طويلة في الصحرا.", "exp": "الجمل بيشرب كمية كبيرة مرة واحدة ويخزنها لرحلات الصحراء الطويلة.", "ref": "Science assessment book, pp.30-31 — First monthly training"}]}, {"name": "الحشرات ودورة حياتها", "questions": [{"q": "Which is the correct order of the butterfly life cycle?", "opts": ["Egg → Larva → Pupa → Adult", "Egg → Pupa → Larva → Adult", "Larva → Egg → Pupa → Adult", "Pupa → Larva → Egg → Adult"], "a": 0, "hint": "الأول البيضة، وبعدها اليرقة اللي بتاكل كتير.", "exp": "الترتيب الصحيح: بيضة ← يرقة ← عذراء ← حشرة كاملة.", "ref": "Science assessment book, p.31 — Question Three"}, {"q": "The stage that eats the most extensively in the butterfly life cycle is the ...", "opts": ["larva", "pupa", "adult", "egg"], "a": 0, "hint": "المرحلة دي بتبني جسمها من الصفر.", "exp": "اليرقة (أبو دقيق الشرسة) هي أكتر مرحلة بتتغذى.", "ref": "Science assessment book, p.20 — Learning journey"}, {"q": "A tiny insect that has just hatched from the egg is called the ...", "opts": ["larva", "pupa", "adult", "chrysalis"], "a": 0, "hint": "الكلمة معناها الصغير اللي لسه خارج من البيضة.", "exp": "اليرقة (larva) هي الحشرة الصغيرة اللي بتخرج من البيضة.", "ref": "Science assessment book, p.24 — Group (B)"}, {"q": "The process of molting in insects means ...", "opts": ["shedding the old skin and replacing it with a larger one", "laying eggs abundantly on leaf surfaces", "storing huge amounts of food", "sleeping under the soil for a long time"], "a": 0, "hint": "الجسم بيكبر، والجلد القديم مبقاش على مقاسه.", "exp": "الانسلاخ (molting) هو طرح الجلد القديم واستبداله بجلد أكبر.", "ref": "Science assessment book, pp.22, 24 — Group (C)"}, {"q": "The body of a butterfly consists of ...", "opts": ["three parts: head, thorax and abdomen", "four parts: head, neck, chest and tail", "two parts: head and legs", "one part only: the abdomen"], "a": 0, "hint": "نفس تقسيم جسم الحشرات اللي درسناه.", "exp": "جسم الحشرة تلات أجزاء: رأس وصدر وبطن.", "ref": "Science assessment book, p.20 — Learning journey"}, {"q": "The number of legs on a bee is ...", "opts": ["6", "4", "8", "10"], "a": 0, "hint": "الحشرات ليها عدد ثابت من الأرجل.", "exp": "النحلة حشرة، والحشرات ليها ٦ أرجل.", "ref": "Science assessment book, pp.21, 23 — Chapter 2"}, {"q": "The number of wings on a bee is ...", "opts": ["4", "2", "6", "8"], "a": 0, "hint": "الحشرة الكاملة ليها زوجين من الأجنحة.", "exp": "النحلة ليها ٤ أجنحة (زوجين).", "ref": "Science assessment book, p.24 — Group (B)"}, {"q": "Most insects usually lay their eggs on ...", "opts": ["the lower surface of plant leaves", "dead and dry tree trunks", "very high mountain peaks", "dry rocks in open deserts"], "a": 0, "hint": "المكان لازم يكون فيه أكل لليرقة اللي هتفقس.", "exp": "بتحط البيض على السطح السفلي للورق عشان اليرقات تلاقي أكل وحماية.", "ref": "Science assessment book, p.23 — Group (A)"}, {"q": "Is a spider considered an insect? Why?", "opts": ["No, because it has 8 legs and no antennae", "Yes, because it has wings and 6 legs", "Yes, because it lives on plants", "No, because it has only 2 body parts"], "a": 0, "hint": "عدّ رجلين العنكبوت وقارنهم بالحشرة.", "exp": "العنكبوت مش حشرة: عنده ٨ أرجل ومفيش قرون استشعار ولا أجنحة.", "ref": "Science assessment book, p.21 — Science Application Fun"}, {"q": "Which statement about the pupa stage is correct?", "opts": ["It does not feed, and the next stage is the adult", "It feeds heavily, and the next stage is the egg", "It lays eggs, and the next stage is the larva", "It moves fast, and the next stage is the pupa"], "a": 0, "hint": "المرحلة دي مرحلة تحول وسكون.", "exp": "العذراء مش بتتغذى، والمرحلة اللي بعدها هي الحشرة الكاملة.", "ref": "Science assessment book, pp.20, 22 — Chapter 2"}]}, {"name": "النباتات والضوء", "questions": [{"q": "The main function of the plant root is to ...", "opts": ["anchor the plant and absorb water from the soil", "carry water from the leaves to the flowers", "capture sunlight and make food", "turn into fruits and seeds"], "a": 0, "hint": "الجذر تحت الأرض، فإيه اللي يقدر يعمله؟", "exp": "الجذر بيثبّت النبات في التربة ويمتص المية منها.", "ref": "Science assessment book, pp.27-28 — Chapter 3"}, {"q": "The main function of the stem is to ...", "opts": ["support the plant and carry water to the leaves", "absorb water and salts from the soil", "capture the greatest amount of sunlight", "produce seeds inside the fruit"], "a": 0, "hint": "الساق وصلة بين الجذر والأوراق.", "exp": "الساق بيدعم النبات وبيعمل كممر لنقل المية لباقي الأجزاء.", "ref": "Science assessment book, p.28 — Group (A)"}, {"q": "Some plant leaves are broad and flat because ...", "opts": ["this helps them capture the greatest amount of sunlight", "this helps them absorb water from the soil", "this helps them carry water to the roots", "this helps them store seeds inside"], "a": 0, "hint": "الورقة العريضة مساحة أكبر للضوء.", "exp": "الورقة العريضة المسطحة بتزود مساحة استقبال الضوء لعمل الغذاء.", "ref": "Science assessment book, pp.27, 29 — Chapter 3"}, {"q": "Which is the correct order of seed growth stages?", "opts": ["Seed absorbs water and swells → radicle grows down → plume grows up → first green leaves open", "Radicle grows down → seed swells → leaves open → plume grows up", "First green leaves open → seed swells → plume grows up → radicle grows down", "Plume grows up → radicle grows down → seed swells → leaves open"], "a": 0, "hint": "البداية دايماً بامتصاص المية.", "exp": "الترتيب: امتصاص المية وانتفاخ البذرة ← خروج الجذير لتحت ← خروج الريشة لفوق ← فتح الأوراق.", "ref": "Science assessment book, p.26 — Germination passport"}, {"q": "The seed does not need sunlight in the first stages of germination because ...", "opts": ["it is below the soil surface and uses its stored food", "sunlight stops the seed from absorbing water", "the seed has no leaves to open yet", "the radicle grows towards the light"], "a": 0, "hint": "البذرة تحت الأرض، والضوء مش واصلها.", "exp": "في البداية البذرة تحت سطح التربة وبتعتمد على الغذاء المخزّن فيها.", "ref": "Science assessment book, p.30 — First monthly training"}, {"q": "Which plant part turns into the fruit and the seeds?", "opts": ["The flower", "The root", "The stem", "The leaf"], "a": 0, "hint": "بعد التلقيح، الجزء الملون بيتحول.", "exp": "الزهرة هي اللي بتتحول لثمرة جواها بذور.", "ref": "Science assessment book, p.27 — Plant parts table"}, {"q": "Light travels in ...", "opts": ["straight lines", "curved lines only", "circles around objects", "zigzag lines after mirrors"], "a": 0, "hint": "تجربة الكروت الثلاثة المخرومة أثبتت حاجة واحدة.", "exp": "الضوء بينتشر في خطوط مستقيمة، وحتى بعد الانعكاس بيفضل مستقيم.", "ref": "Science assessment book, pp.33-34 — Chapter 4, Lesson 4-1"}, {"q": "The bouncing back of light in straight lines when it touches a polished surface is called ...", "opts": ["reflection", "refraction", "absorption", "vibration"], "a": 0, "hint": "المراية بترجّع الضوء.", "exp": "انعكاس الضوء (reflection) هو ارتداده في خطوط مستقيمة عن سطح لامع.", "ref": "Science assessment book, p.35 — Group (B)"}, {"q": "Why do we sprinkle a small amount of starch in the air through which light passes?", "opts": ["To make the path of light visible", "To make the light travel faster", "To change the colour of the light", "To stop the light from moving"], "a": 0, "hint": "الضوء نفسه مش بنشوفه وهو ماشي.", "exp": "حبيبات النشا بترجع جزء من الضوء، فنقدر نشوف مساره.", "ref": "Science assessment book, pp.34-35 — Chapter 4"}, {"q": "The smaller the focused spot of light becomes, the ...", "opts": ["brighter and hotter it becomes", "less bright and less hot it becomes", "brighter and less hot it becomes", "less bright and hotter it becomes"], "a": 0, "hint": "نفس كمية الضوء في مساحة أصغر.", "exp": "لما الضوء يتركز في نقطة أصغر، بيبقى ألمع وأسخن، وده اللي بيحرق الورق.", "ref": "Science assessment book, p.36 — Group (C)"}]}, {"name": "الظل والصوت والقوى والتربة", "questions": [{"q": "A shadow is formed when ...", "opts": ["an opaque object blocks the light", "light passes through clear glass", "the object reflects light in one direction", "the light source moves very slowly"], "a": 0, "hint": "لازم حاجة تحجب الضوء.", "exp": "الظل بيتكوّن لما جسم معتم يحجب الضوء، فتظهر منطقة مظلمة وراه.", "ref": "Science assessment book, p.37 — Chapter 4, shadows"}, {"q": "When the sun is at its highest point (noon), the shadow of an object is ...", "opts": ["very short, directly under the object", "very long to the west", "very long to the east", "the same as at sunrise"], "a": 0, "hint": "الشمس فوق بالظبط في وقت الظهر.", "exp": "وقت الظهر الشمس عمودية تقريبًا، فالظل بيبقى قصير جدًا تحت الجسم.", "ref": "Science assessment book, pp.37-39 — Shadows and Sun"}, {"q": "The direction of a shadow is always ...", "opts": ["opposite to the direction of the sun", "the same as the direction of the sun", "towards the east at noon", "towards the south at sunrise"], "a": 0, "hint": "الشمس من الشرق، فالظل بيروح فين؟", "exp": "الظل بيقع في الاتجاه المضاد لمصدر الضوء.", "ref": "Science assessment book, p.37 — Activity (1)"}, {"q": "Sound is produced when objects ...", "opts": ["move rapidly up and down or back and forth", "stay completely still for a long time", "reflect light in straight lines", "absorb water from the air"], "a": 0, "hint": "الحركة دي اسمها إيه؟", "exp": "الصوت بينتج عن الاهتزاز (vibration) — حركة سريعة لتحت وفوق أو لقدام وورا.", "ref": "Science assessment book, pp.40-41 — Chapter 5"}, {"q": "Sound stops completely in a string phone if ...", "opts": ["we touch the string with our fingers", "we make the string tighter", "we speak more loudly", "we use longer cups"], "a": 0, "hint": "الاهتزاز محتاج يمشي في الخيط.", "exp": "لمس الخيط بيمنع الاهتزاز، فالصوت بيقف.", "ref": "Science assessment book, pp.41, 43 — Chapter 5"}, {"q": "Sound vibrations travel ...", "opts": ["through solids, liquids and gases", "through air only", "through solids only", "only through empty space"], "a": 0, "hint": "افتكر جدول تصنيف المواد (حديد، إسفنج، خشب، هوا).", "exp": "الاهتزازات بتنتقل في المواد الصلبة والسائلة والغازية بدرجات مختلفة.", "ref": "Science assessment book, p.41 — Materials table"}, {"q": "As the wind force acting on a sailboat increases, ...", "opts": ["the sailboat moves faster", "the sailboat moves slower", "the sailboat stops completely", "the sailboat moves backwards"], "a": 0, "hint": "قوة أكبر = حركة إيه؟", "exp": "زيادة قوة الرياح بتزوّد سرعة تحرك القارب.", "ref": "Science assessment book, p.51 — Chapter 6, wind force"}, {"q": "In a rubber band car, increasing the stretching distance of the band makes the car travel ...", "opts": ["a longer distance", "a shorter distance", "the same distance always", "no distance at all"], "a": 0, "hint": "الشد الأكبر بيخزن طاقة أكبر.", "exp": "زيادة الشد بتزود القوة الناتجة، فالعربية بتقطع مسافة أطول.", "ref": "Science assessment book, pp.52-53 — Chapter 7"}, {"q": "Sandy soil drains water faster than clay soil because ...", "opts": ["it has large spaces between its particles", "its particles are very small and close", "it contains more Nile silt", "it holds water for a long time"], "a": 0, "hint": "المسافات بين الحبيبات هي السر.", "exp": "التربة الرملية حبيباتها كبيرة والمسافات بينها واسعة، فالمية بتعدي بسرعة.", "ref": "Science assessment book, pp.55-56 — Chapter 8"}, {"q": "Nile silt retains water for a long time because ...", "opts": ["its particles are fine and the spaces between them are small", "its particles are large with wide spaces", "it contains a lot of sand and gravel", "it dries out very quickly after rain"], "a": 0, "hint": "الغرين ناعم جدًا.", "exp": "حبيبات الغرين الناعمة والمسافات الصغيرة بينها بتحافظ على المية لفترة طويلة.", "ref": "Science assessment book, pp.55-56 — Chapter 8"}]}], "challenge": [{"q": "What would happen if the larval stage were absent from the butterfly life cycle?", "opts": ["The butterfly would not grow and no adult would form", "The butterfly would grow faster than usual", "The eggs would turn directly into pupae with no feeding", "The adult would lay more eggs than before"], "a": 0, "hint": "المرحلة دي هي اللي بتبني جسم الحشرة.", "exp": "من غير يرقة مفيش نمو ولا تكوّن عذراء ولا حشرة كاملة — دورة الحياة بتتكسر.", "ref": "Science assessment book, p.31 — Question Two (B)"}, {"q": "Compare the ears of a forest fox with those of the fennec fox: the fennec fox's ears are ...", "opts": ["much larger, to lose extra heat", "much smaller, to keep heat inside", "the same size, for better hearing", "larger, to store water inside"], "a": 0, "hint": "الصحراء سخنة، والجسم محتاج يتخلص من الحرارة.", "exp": "أذن الثعلب الصحراوي أكبر بكتير، وده بيساعده يفقد حرارة أكتر.", "ref": "Science assessment book, p.18 — Group (C)"}, {"q": "A student looks directly towards the sun using a magnifying lens. Why is this behaviour wrong?", "opts": ["The lens focuses light and heat and can damage the eye", "The lens makes the sun look smaller and cooler", "The lens stops light from reaching the eye", "The lens changes sunlight into sound"], "a": 0, "hint": "العدسة بتجمع الضوء في نقطة.", "exp": "العدسة المكبرة بتركز الضوء والحرارة، والنظر للشمس بيها ممكن يضر العين بشدة.", "ref": "Science assessment book, p.35 — Group (A)"}, {"q": "Which paper heats up faster when sunlight is focused on it, and why?", "opts": ["Black paper, because it absorbs more light", "White paper, because it reflects more light", "Both heat at exactly the same rate", "Neither, because paper does not absorb light"], "a": 0, "hint": "الأسود بيمتص الضوء أكتر من الأبيض.", "exp": "الورق الأسود بيمتص ضوء وحرارة أكتر، فبيسخن ويحرق أسرع.", "ref": "Science assessment book, p.45 — Second section"}, {"q": "What happens if a plant's roots grow above the soil surface instead of extending beneath it?", "opts": ["The plant cannot absorb enough water and is not fixed in the soil", "The plant absorbs more water and grows faster", "The plant captures more sunlight through its roots", "The plant produces more flowers and fruits"], "a": 0, "hint": "الجذر وظيفته تحت الأرض.", "exp": "الجذر لازم يكون تحت سطح التربة عشان يمتص المية ويثبّت النبات.", "ref": "Science assessment book, p.29 — Group (C)"}]};
+const KEY = "fikra_assess_" + DATA.id;
+let state = null;
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function beep(freq,dur,type){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;window._ac=window._ac||new C();const ac=window._ac;const o=ac.createOscillator();const g=ac.createGain();o.type=type||'sine';o.frequency.value=freq;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
+function sndOk(){beep(880,.12);setTimeout(()=>beep(1180,.14),110)}
+function sndBad(){beep(220,.22,'square')}
+function sndDone(){[660,880,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*130))}
+
+function loadBest(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function saveBest(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+
+function buildDots(){const d=$('dots');d.innerHTML='';for(let i=0;i<DATA.stages.length;i++){d.appendChild(document.createElement('i'))}}
+function paintDots(){const d=$('dots').children;for(let i=0;i<d.length;i++){d[i].className=i<state.stageIndex?'done':(i===state.stageIndex?'on':'')}}
+
+function start(){
+  state={items:[],i:0,stageIndex:0,answers:[],started:Date.now()};
+  DATA.stages.forEach((st,si)=>{
+    st.questions.forEach(q=>{
+      const sh=shuffle(q.opts.map((_,k)=>k));
+      state.items.push({q:q.q,opts:sh.map(k=>q.opts[k]),a:sh.indexOf(q.a),hint:q.hint,exp:q.exp,ref:q.ref,stage:si,stageName:st.name});
+    });
+  });
+  state.answers=new Array(state.items.length).fill(null);
+  $('screen-start').classList.add('hide');
+  $('screen-quiz').classList.remove('hide');
+  buildDots();render();
+}
+
+function current(){return state.items[state.i]}
+
+function render(){
+  const it=current();
+  state.stageIndex=it.stage;
+  $('stage-name').textContent='المرحلة '+(it.stage+1)+' — '+it.stageName;
+  $('q-counter').textContent='سؤال '+(state.i+1)+' من '+state.items.length;
+  $('prog').style.width=(state.i/state.items.length*100)+'%';
+  paintDots();
+  $('q-text').textContent=it.q;
+  const qd=(DATA.lang==='en')?'ltr':'rtl';
+  $('q-text').dir=qd;$('q-text').style.textAlign=(DATA.lang==='en')?'left':'right';
+  $('q-ref').textContent='';
+  $('feedback').innerHTML='';
+  $('btn-next').disabled=true;
+  $('btn-next').textContent=(state.i===state.items.length-1)?'أنهِ الاختبار وعرض التقرير':'التالي';
+  const box=$('options');box.innerHTML='';
+  const ans=state.answers[state.i];
+  it.opts.forEach((o,k)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;b.dataset.k=k;
+    if(DATA.lang==='en'){b.dir='ltr';b.style.textAlign='left'}
+    if(ans&&ans.picked===k){b.classList.add(ans.correct?'ok':'bad');b.disabled=true}
+    else if(ans&&ans.locked){b.disabled=true}
+    b.onclick=()=>pick(k);
+    box.appendChild(b);
+  });
+  if(ans&&ans.locked){
+    $('btn-next').disabled=false;
+    if(ans.correct){$('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>'}
+    else{$('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>'}
+    $('q-ref').textContent='المرجع: '+it.ref;
+  }
+}
+
+function pick(k){
+  const it=current();const ans=state.answers[state.i];
+  if(ans&&ans.locked)return;
+  const correct=(k===it.a);
+  const btn=$('options').querySelector('[data-k="'+k+'"]');
+  if(!ans){
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:1};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>';
+      $('q-ref').textContent='المرجع: '+it.ref;
+      $('btn-next').disabled=false;
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:false,tries:1};
+      sndBad();btn.classList.add('bad');btn.disabled=true;
+      $('feedback').innerHTML='<div class="hint"><b>مش صح.</b> جرّب تاني.<br>تلميح: '+it.hint+'</div>';
+    }
+  }else{
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:2};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة من المحاولة التانية.</span> '+it.exp+'</div>';
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:true,tries:2};
+      sndBad();btn.classList.add('bad');
+      const c=$('options').querySelector('[data-k="'+it.a+'"]');if(c)c.classList.add('ok');
+      lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>';
+    }
+    $('q-ref').textContent='المرجع: '+it.ref;
+    $('btn-next').disabled=false;
+  }
+}
+function lockAll(){[...$('options').children].forEach(b=>b.disabled=true)}
+
+function next(){
+  if(state.i<state.items.length-1){state.i++;render();window.scrollTo(0,0)}
+  else finish();
+}
+
+function finish(){
+  $('prog').style.width='100%';
+  const total=state.items.length;
+  const firstTry=state.answers.filter(a=>a&&a.correct&&a.tries===1).length;
+  const afterRetry=state.answers.filter(a=>a&&a.correct&&a.tries===2).length;
+  const wrong=state.answers.filter(a=>a&&!a.correct).length;
+  const secs=Math.round((Date.now()-state.started)/1000);
+  const pct=Math.round((firstTry+afterRetry)/total*100);
+  const stages=DATA.stages.map((st,si)=>{
+    const idx=state.items.map((it,i)=>it.stage===si?i:-1).filter(i=>i>=0);
+    const ok=idx.filter(i=>state.answers[i]&&state.answers[i].correct).length;
+    return {name:st.name,ok:ok,total:idx.length};
+  });
+  const best=loadBest();
+  if(!best||firstTry>best.firstTry)saveBest({date:new Date().toISOString(),firstTry:firstTry,afterRetry:afterRetry,wrong:wrong,total:total,secs:secs});
+  sndDone();
+  const weak=stages.filter(s=>s.ok<s.total).map(s=>s.name+' ('+s.ok+'/'+s.total+')');
+  let reviewHtml='';
+  state.items.forEach((it,i)=>{
+    const a=state.answers[i];
+    if(a&&!a.correct){
+      reviewHtml+='<div class="review-item"><div class="rq">'+(i+1)+'. '+it.q+'</div>'+
+      '<div class="wrong">إجابتك: '+it.opts[a.picked]+'</div>'+
+      '<div class="good">الصحيح: '+it.opts[it.a]+'</div>'+
+      '<div style="color:#cbbf9f;font-size:.9rem">'+it.exp+'</div>'+
+      '<div class="ref">'+it.ref+'</div></div>';
+    }
+  });
+  if(!reviewHtml)reviewHtml='<p class="good">مفيش أخطاء — ممتاز!</p>';
+  $('screen-quiz').classList.add('hide');
+  const e=$('screen-end');e.classList.remove('hide');
+  e.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">التقرير النهائي</h2>'+
+   '<div class="grid"><div class="stat"><b>'+firstTry+'</b>صح من أول مرة</div>'+
+   '<div class="stat"><b>'+afterRetry+'</b>صح بعد المحاولة التانية</div>'+
+   '<div class="stat"><b>'+wrong+'</b>خطأ</div>'+
+   '<div class="stat"><b>'+pct+'%</b>النسبة</div></div>'+
+   '<p style="margin-top:10px;color:#cbbf9f">الوقت: '+Math.floor(secs/60)+' د '+(secs%60)+' ث</p>'+
+   '<table><tr><th>المرحلة</th><th>النتيجة</th></tr>'+stages.map(s=>'<tr><td>'+s.name+'</td><td>'+s.ok+' / '+s.total+'</td></tr>').join('')+'</table>'+
+   '<p style="margin-top:12px;text-align:right"><b>تقرير ولي الأمر:</b> '+(pct>=85?'مستوى ممتاز، فهم قوي للمنهج.':pct>=70?'مستوى جيد، محتاج مراجعة نقاط محددة.':'محتاج مراجعة، خصوصًا المراحل الضعيفة.')+
+   (weak.length?' نقاط تحتاج مراجعة: '+weak.join('، ')+'.':'')+'</p></div>'+
+   '<div class="card"><h3 style="color:var(--gold2)">مراجعة الأخطاء</h3>'+reviewHtml+'</div>'+
+   '<div class="card center"><button class="btn" onclick="location.reload()">إعادة الاختبار</button>'+
+   '<button class="btn ghost" onclick="startChallenge()">تحدي العباقرة (منفصل عن الدرجة)</button>'+
+   '<a class="btn ghost" href="index.html">الرئيسية</a></div>';
+  window.scrollTo(0,0);
+}
+
+function startChallenge(){
+  const ch=DATA.challenge||[];
+  $('screen-end').classList.add('hide');
+  const c=$('screen-challenge');c.classList.remove('hide');
+  if(!ch.length){c.innerHTML='<div class="card">مفيش تحدي إضافي للمادة دي.</div>';return}
+  let ci=0,score=0;
+  function renderCh(){
+    if(ci>=ch.length){
+      c.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">تحدي العباقرة</h2><p style="font-size:1.4rem;margin:10px 0">'+score+' / '+ch.length+'</p><p style="color:#cbbf9f">تحدٍّ إضافي، مش داخل في درجة الاختبار.</p><a class="btn" href="index.html">الرئيسية</a><button class="btn ghost" onclick="location.reload()">إعادة</button></div>';
+      return;
+    }
+    const q=ch[ci];
+    c.innerHTML='<div class="card"><div class="row"><span>تحدي العباقرة</span><span>'+(ci+1)+' / '+ch.length+'</span></div>'+
+      '<div class="q">'+q.q+'</div><div id="chopts"></div><div id="chfb"></div><div class="ref">'+q.ref+'</div></div>';
+    const box=$('chopts');
+    q.opts.forEach((o,k)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{
+        [...box.children].forEach(x=>x.disabled=true);
+        if(k===q.a){score++;b.classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="good">صح.</span> '+q.exp+'</div>';beep(900,.12)}
+        else{b.classList.add('bad');box.children[q.a].classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="wrong">الصحيح: '+q.opts[q.a]+'</span><br>'+q.exp+'</div>';beep(220,.2,'square')}
+        const nb=document.createElement('button');nb.className='btn';nb.textContent='التالي';nb.onclick=()=>{ci++;renderCh()};$('chfb').appendChild(nb);
+      };
+      box.appendChild(b);
+    });
+  }
+  renderCh();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const best=loadBest();
+  if(best)$('start-best').textContent=best.firstTry+'/'+best.total;
+  $('btn-start').onclick=start;
+  $('btn-next').onclick=next;
+  $('btn-reset').onclick=()=>{localStorage.removeItem(KEY);$('start-best').textContent='—'};
+});
+</script>
+</body>
+</html>
