@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدراسات الاجتماعية — اختبار الترم الأول | فكرة</title>
+<meta name="description" content="اختبار دراسات اجتماعية تفاعلي للصف الرابع الابتدائي، الترم الأول، مبني على كتاب التقييمات الرسمي لوزارة التربية والتعليم — ٥٠ سؤال في ٥ مراحل.">
+<style>
+  :root{--navy:#12203a;--cream:#f7f1e3;--gold:#d4a548;--gold2:#e8c77d;--ok:#2e9e5b;--bad:#c8483f;--card:#1a2b48}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+  header{text-align:center;padding:18px 0 10px}
+  .logo{font-size:1.9rem;font-weight:800;color:var(--gold)}
+  .logo span{color:var(--cream)}
+  .sub{color:#cbbf9f;font-size:.95rem;margin-top:4px}
+  .card{background:var(--card);border:1px solid #263a5c;border-radius:14px;padding:18px;margin:14px 0}
+  .bar{height:10px;background:#0e1b30;border-radius:8px;overflow:hidden;margin:10px 0}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .3s}
+  .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;color:#cbbf9f}
+  .q{font-size:1.12rem;font-weight:700;margin:6px 0 14px}
+  .ref{font-size:.8rem;color:#8fa3c0;margin-top:10px}
+  .opt{display:block;width:100%;text-align:right;background:#152742;border:1px solid #2c4368;color:var(--cream);padding:12px 14px;border-radius:10px;margin:8px 0;font-size:1rem;cursor:pointer;font-family:inherit;transition:.15s}
+  .opt:hover{background:#1c3355;border-color:var(--gold)}
+  .opt.ok{border-color:var(--ok);background:#173a26}
+  .opt.bad{border-color:var(--bad);background:#3a1a18}
+  .opt:disabled{opacity:.85;cursor:default}
+  .btn{display:inline-block;background:var(--gold);color:#12203a;font-weight:800;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;cursor:pointer;font-family:inherit;margin:6px 6px 0 0;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .hint{background:#1f3050;border-inline-start:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .exp{background:#16283f;border-inline-start:4px solid #4c8fd6;padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.95rem}
+  .good{color:#7fd7a1;font-weight:700}
+  .wrong{color:#f0908a;font-weight:700}
+  .center{text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .stat{background:#152742;border:1px solid #2c4368;border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--gold2)}
+  .stage-dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+  .stage-dots i{width:10px;height:10px;border-radius:50%;background:#2c4368;display:block}
+  .stage-dots i.on{background:var(--gold)}
+  .stage-dots i.done{background:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
+  th,td{border-bottom:1px solid #2c4368;padding:8px 6px;text-align:right}
+  th{color:var(--gold2);font-weight:700}
+  .hide{display:none!important}
+  .review-item{border-bottom:1px dashed #2c4368;padding:10px 0}
+  .review-item .rq{font-weight:700}
+  .topnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:.9rem}
+  .topnav a{color:#cbbf9f;text-decoration:none;border:1px solid #2c4368;border-radius:999px;padding:4px 12px}
+  .topnav a:hover{color:var(--gold)}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+  <header>
+    <div class="logo">فكرة<span> | الدراسات الاجتماعية</span></div>
+    <div class="sub">اختبار تفاعلي من كتاب التقييمات الرسمي — الصف الرابع، الترم الأول</div>
+    <div class="topnav"><a href="index.html">الرئيسية</a><a href="assessments/term1/social-studies-g4-t1-ar.pdf" target="_blank" rel="noopener">كتاب التقييمات (PDF)</a></div>
+  </header>
+
+  <div id="screen-start" class="card center">
+    <h2 style="color:var(--gold2)">الدراسات الاجتماعية — اختبار من كتاب التقييمات الرسمي</h2>
+    <p style="margin:10px 0;color:#cbbf9f">الأسئلة من كتاب التقييمات الرسمي للدراسات الاجتماعية (الصف الرابع — الترم الأول) الصادر من وزارة التربية والتعليم. ٥٠ سؤال في ٥ مراحل، وكل سؤال له مرجع في الكتاب.</p>
+    <div class="grid">
+      <div class="stat"><b>50</b>سؤال</div>
+      <div class="stat"><b>5</b>مراحل × 10</div>
+      <div class="stat"><b id="start-best">—</b>أفضل نتيجة</div>
+    </div>
+    <p style="margin-top:14px;font-size:.9rem;color:#8fa3c0">الطالب: رياض — الصف الرابع الابتدائي لغات — الترم الأول</p>
+    <button class="btn" id="btn-start" style="margin-top:16px">ابدأ الاختبار</button>
+    <button class="btn ghost" id="btn-reset">مسح النتيجة المحفوظة</button>
+  </div>
+
+  <div id="screen-quiz" class="hide">
+    <div class="card">
+      <div class="row"><span id="stage-name"></span><span id="q-counter"></span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="stage-dots" id="dots"></div>
+      <div class="q" id="q-text"></div>
+      <div id="options"></div>
+      <div id="feedback"></div>
+      <div style="margin-top:14px"><button class="btn" id="btn-next" disabled>التالي</button></div>
+      <div class="ref" id="q-ref"></div>
+    </div>
+  </div>
+
+  <div id="screen-end" class="hide"></div>
+  <div id="screen-challenge" class="hide"></div>
+
+  <footer style="text-align:center;color:#6f83a0;font-size:.8rem;margin-top:26px">
+    المصدر: كتاب التقييمات الرسمي — الدراسات الاجتماعية، الصف الرابع، الترم الأول (وزارة التربية والتعليم) — موقع فكرة، مجاني وبدون إعلانات.
+  </footer>
+</div>
+
+<script>
+const DATA = {"id": "social-t1", "stages": [{"name": "الاتجاهات والخرائط", "questions": [{"q": "النجم القطبي في السماء يشير دائمًا إلى اتجاه ...", "opts": ["الشمال", "الجنوب", "الشرق", "الغرب"], "a": 0, "hint": "النجم القطبي هو دليل المسافرين في الصحراء.", "exp": "النجم القطبي يشير إلى الشمال، ومنه نحدد باقي الاتجاهات.", "ref": "كتاب التقييمات — دراسات، ص.5 — الوحدة الأولى، الدرس الأول"}, {"q": "الشمس تشرق من جهة ... وتغرب من جهة ...", "opts": ["الشرق — الغرب", "الغرب — الشرق", "الشمال — الجنوب", "الجنوب — الشمال"], "a": 0, "hint": "ابدأ يومك بالشمس وهي طالعة.", "exp": "الشمس تشرق من الشرق وتغرب في الغرب، ومنها نعرف الاتجاهات.", "ref": "كتاب التقييمات — دراسات، ص.5 — الدرس الأول"}, {"q": "الخريطة تمثيل ... لسطح الأرض على ورقة.", "opts": ["مصغر", "مكبر", "حقيقي بالحجم نفسه", "ثلاثي الأبعاد"], "a": 0, "hint": "المسافات على الخريطة أصغر بكتير من الحقيقة.", "exp": "الخريطة تمثيل مصغر لسطح الأرض، بتستخدم مقياس رسم عشان تحول المسافات.", "ref": "كتاب التقييمات — دراسات، ص.4-6 — الدرس الثاني: الخريطة في حياتنا"}, {"q": "من عناصر الخريطة الأساسية ...", "opts": ["العنوان ومفتاح الخريطة ومقياس الرسم وسهم الاتجاه", "اسم الطالب وتاريخ اليوم", "عدد السكان وأعمارهم", "أسماء الشوارع فقط"], "a": 0, "hint": "أي خريطة لازم يكون فيها حاجات تنظم قراءتها.", "exp": "عناصر الخريطة: العنوان، المفتاح، مقياس الرسم، سهم الاتجاه.", "ref": "كتاب التقييمات — دراسات، ص.6 — الدرس الثاني"}, {"q": "إذا كانت المسافة بين الإسكندرية وأسيوط على الخريطة ٦ سم، ومقياس الرسم ١ سم : ١٠٠ كم، فما المسافة الحقيقية؟", "opts": ["٦٠٠ كم", "٦٠ كم", "٦٠٠٠ كم", "١٠٠ كم"], "a": 0, "hint": "اضرب المسافة على الخريطة × قيمة السنتمتر.", "exp": "٦ × ١٠٠ = ٦٠٠ كم.", "ref": "كتاب التقييمات — دراسات، ص.8 — التقييم الأسبوعي (أ)"}, {"q": "نستخدم مفتاح الخريطة لمعرفة ...", "opts": ["معنى الرموز والألوان المستخدمة", "عدد سكان الدولة", "تاريخ رسم الخريطة", "اسم من رسم الخريطة"], "a": 0, "hint": "المفتاح زي قاموس الرموز.", "exp": "مفتاح الخريطة بيشرح معاني الرموز والألوان.", "ref": "كتاب التقييمات — دراسات، ص.6-9 — الدرس الثاني"}, {"q": "أهمية الخريطة للمزارع أنها تساعده على ...", "opts": ["معرفة توزيع الأراضي والمحاصيل ومساحاتها", "معرفة أسعار السوق العالمية", "حساب عدد العمال فقط", "معرفة حالة الجو غدًا"], "a": 0, "hint": "المزارع بيهمه الأرض والمحصول.", "exp": "الخريطة بتساعد المزارع يحدد أراضيه وتوزيع المحاصيل والمساحات.", "ref": "كتاب التقييمات — دراسات، ص.7 — أهمية الخريطة"}, {"q": "العنصر الذي يساعدنا على معرفة موضوع الخريطة هو ...", "opts": ["عنوان الخريطة", "مقياس الرسم", "سهم الاتجاه", "شبكة الإحداثيات"], "a": 0, "hint": "مكتوب في أعلى الخريطة.", "exp": "العنوان بيقول لنا الخريطة عن إيه.", "ref": "كتاب التقييمات — دراسات، ص.9 — التقييم الأسبوعي"}, {"q": "سهم الاتجاه على الخريطة نستخدمه لتحديد ...", "opts": ["جهة الشمال", "عدد السكان", "أعماق البحار", "مواعيد الرحلات"], "a": 0, "hint": "السهم بيشاور على جهة واحدة.", "exp": "سهم الاتجاه بيحدد الشمال، وباقي الجهات بتتحدد منه.", "ref": "كتاب التقييمات — دراسات، ص.6 — الدرس الثاني"}, {"q": "لماذا نرسم مخططًا للمنزل أو المدرسة؟", "opts": ["لتمثيل الأماكن والمسافات بشكل مبسط ومصغر", "لتزيين الحوائط", "لحساب عدد الطلاب فقط", "لتحديد أسعار الأثاث"], "a": 0, "hint": "المخطط زي خريطة صغيرة للمكان.", "exp": "المخطط بيمثل المكان ومسافاته بشكل مصغر يسهّل فهمه.", "ref": "كتاب التقييمات — دراسات، ص.4 — الفترة الأولى: مخطط المنزل والمدرسة"}]}, {"name": "تطور الخرائط ومصادر المعلومات", "questions": [{"q": "نظام GPS يستخدم في ...", "opts": ["تحديد المواقع بدقة على سطح الأرض", "قياس درجة الحرارة", "معرفة أسماء النجوم", "حساب عدد السكان"], "a": 0, "hint": "النظام ده اللي في الموبايل والملاحة.", "exp": "GPS نظام عالمي لتحديد المواقع بدقة.", "ref": "كتاب التقييمات — دراسات، ص.12 — نموذج (ج)"}, {"q": "الصور الجوية هي صور تُلتقط ...", "opts": ["من أعلى بواسطة الطائرات أو الأقمار الصناعية", "من تحت سطح الأرض", "داخل المتاحف", "بواسطة التليسكوب من الفضاء فقط"], "a": 0, "hint": "الاسم بيقول لنا من فين بتتصور.", "exp": "الصور الجوية بتتصور من أعلى، وبتساعد في رسم الخرائط وتحديثها.", "ref": "كتاب التقييمات — دراسات، ص.11 — الأداء المنزلي"}, {"q": "من المصادر الأولية للمعلومات ...", "opts": ["الآثار والوثائق التاريخية", "الموسوعات الحديثة", "الكتب المدرسية", "مقالات الإنترنت"], "a": 0, "hint": "المصادر الأولية قريبة من الحدث نفسه.", "exp": "المصادر الأولية زي الآثار والوثائق، أما الكتب والموسوعات فمصادر ثانوية.", "ref": "كتاب التقييمات — دراسات، ص.13 — المصادر الأولية والثانوية"}, {"q": "من المصادر الثانوية للمعلومات ...", "opts": ["الكتب والموسوعات", "الآثار القديمة", "الوثائق الأصلية", "العملات القديمة"], "a": 0, "hint": "المصدر الثانوي كتبه حد بعد الحدث.", "exp": "الكتب والموسوعات مصادر ثانوية لأنها نُقلت عن مصادر أخرى.", "ref": "كتاب التقييمات — دراسات، ص.13 — الأداء المنزلي"}, {"q": "الشائعة هي ...", "opts": ["معلومة غير مؤكدة تنتشر بين الناس بسرعة", "رأي شخصي معروف صاحبه", "معلومة موثقة من مصدر رسمي", "تحليل علمي مدعوم بالأدلة"], "a": 0, "hint": "لازم نتحقق منها قبل ما نصدقها.", "exp": "الشائعة معلومة غير مؤكدة، بتنتشر بسرعة، ولازم نتأكد من المصدر الرسمي.", "ref": "كتاب التقييمات — دراسات، ص.15 — قارن بين الشائعات والآراء"}, {"q": "الرأي هو ...", "opts": ["وجهة نظر شخصية يقبلها النقاش", "معلومة رسمية موثقة", "حدث تاريخي مسجل", "نتيجة علمية ثابتة"], "a": 0, "hint": "الرأي بيختلف من شخص لآخر.", "exp": "الرأي وجهة نظر شخصية، عكس الشائعة اللي هي معلومة غير مؤكدة.", "ref": "كتاب التقييمات — دراسات، ص.15"}, {"q": "استخدم المصريون القدماء الخرائط لتحديد مواقع ...", "opts": ["المدن والأراضي والمنشآت", "النجوم والكواكب", "الأسعار والأسواق", "أعمار الملوك"], "a": 0, "hint": "قديمًا كانوا بيعملوا خرائط للأرض والزراعة.", "exp": "القدماء استخدموا الخرائط لتحديد مواقع المدن والأراضي.", "ref": "كتاب التقييمات — دراسات، ص.12 — نموذج (ج)"}, {"q": "من أشهر العلماء العرب الذين برعوا في رسم الخرائط ...", "opts": ["الإدريسي", "ابن سينا", "الخوارزمي في الرياضيات فقط", "جابر بن حيان"], "a": 0, "hint": "عالم رسم خريطة العالم المشهورة.", "exp": "الإدريسي من أشهر علماء العرب في رسم الخرائط.", "ref": "كتاب التقييمات — دراسات، ص.10 — تطور الخريطة"}, {"q": "من مميزات الخرائط الرقمية الحديثة ...", "opts": ["إمكانية تحديثها بسرعة وتحديد المواقع بدقة", "أنها لا تحتاج إلى مقياس رسم", "أنها تُرسم باليد فقط", "أنها لا تُستخدم في الملاحة"], "a": 0, "hint": "فكر في تطبيقات الخرائط على الموبايل.", "exp": "الخرائط الرقمية سهلة التحديث وبتشتغل مع GPS لتحديد المواقع.", "ref": "كتاب التقييمات — دراسات، ص.10-12 — تطور الخريطة"}, {"q": "قبل أن ننشر معلومة سمعناها يجب أن ...", "opts": ["نتأكد منها من مصدر رسمي موثوق", "ننشرها بسرعة قبل غيرنا", "نضيف عليها رأينا الشخصي", "نحذف اسم المصدر"], "a": 0, "hint": "الشائعة بتنتشر بالسرعة، والصح هو التحقق.", "exp": "التحقق من المصادر الرسمية هو الطريقة الصحيحة قبل نشر أي معلومة.", "ref": "كتاب التقييمات — دراسات، ص.13-15 — مصادر المعلومات"}]}, {"name": "مدينتنا وخدماتها", "questions": [{"q": "النشاط الاقتصادي السائد في القرية هو ...", "opts": ["الزراعة", "الصناعة الثقيلة", "الخدمات البنكية", "السياحة الدولية"], "a": 0, "hint": "القرية فيها أرض وزرع.", "exp": "الزراعة هي النشاط الأساسي في القرية، أما المدينة فيها صناعة وخدمات أكتر.", "ref": "كتاب التقييمات — دراسات، ص.19-20 — الوحدة الثانية، الدرس الأول"}, {"q": "من المدن التي تقع على ضفاف نهر النيل ...", "opts": ["المنيا", "الإسكندرية", "الغردقة", "شرم الشيخ"], "a": 0, "hint": "مدن النيل على طول النهر من الجنوب للشمال.", "exp": "المنيا من مدن الصعيد الواقعة على ضفاف النيل، زي القاهرة وأسيوط.", "ref": "كتاب التقييمات — دراسات، ص.21 — التقييم الأسبوعي (أ)"}, {"q": "أنشأت الدولة مدنًا جديدة في الصحراء بهدف ...", "opts": ["توسيع العمران وتقليل التزاحم على المدن القديمة", "تقليل عدد السكان في مصر", "منع الزراعة في الوادي", "تحويل الصحراء إلى جبال"], "a": 0, "hint": "المدن القديمة بقت مزحومة.", "exp": "المدن الجديدة في الصحراء بتوسّع العمران وتقلل الزحام في الوادي.", "ref": "كتاب التقييمات — دراسات، ص.25 — نموذج (ب)"}, {"q": "تعرضت مدينة السويس للتدمير عام ١٩٧٣ بسبب ...", "opts": ["الأعمال الحربية", "الزلازل", "الفيضانات", "الجفاف"], "a": 0, "hint": "١٩٧٣ كانت سنة حرب.", "exp": "تدمير السويس كان نتيجة الأعمال الحربية، وأُعيد بناؤها بعد ذلك.", "ref": "كتاب التقييمات — دراسات، ص.25 — نموذج (ب)"}, {"q": "من الأماكن الخدمية في المدينة ...", "opts": ["المدارس والمستشفيات", "الحقول والمزارع", "الجبال والصحاري", "الأنهار والبحار"], "a": 0, "hint": "الخدمات اللي بيستخدمها السكان كل يوم.", "exp": "الأماكن الخدمية تشمل التعليمية والصحية والتجارية والأمنية.", "ref": "كتاب التقييمات — دراسات، ص.26-28 — الدرس الثالث"}, {"q": "التخطيط لبناء المدن يعني ...", "opts": ["التفكير المسبق لتنظيم استخدام الأرض وتحسين حياة السكان", "بناء المباني بشكل عشوائي", "هدم المدن القديمة كلها", "زيادة عدد السكان"], "a": 0, "hint": "التخطيط بيحصل قبل البناء.", "exp": "التخطيط هو التفكير المسبق لتنظيم استخدام الأرض وتحسين حياة السكان.", "ref": "كتاب التقييمات — دراسات، ص.31 — الدرس الرابع"}, {"q": "من ملامح الحياة في المدن المستقبلية ...", "opts": ["استخدام التكنولوجيا والذكاء الاصطناعي في الخدمات", "الاعتماد على الزراعة اليدوية فقط", "إلغاء المدارس والمستشفيات", "منع استخدام الكهرباء"], "a": 0, "hint": "فكر في المدن الذكية.", "exp": "المدن المستقبلية بتعتمد على التكنولوجيا والذكاء الاصطناعي في الخدمات.", "ref": "كتاب التقييمات — دراسات، ص.30-34 — الدرس الرابع"}, {"q": "تطور المدن يُعد «سلاحًا ذا حدين» لأن ...", "opts": ["له فوائد كثيرة وله مشكلات يجب معالجتها", "يفيد الحيوانات فقط", "لا يفيد السكان أبدًا", "يحدث في الصحراء فقط"], "a": 0, "hint": "التطور بيفيد، بس بيجيب معاه زحام وتلوث.", "exp": "التطور بيوفر خدمات وفرص عمل، وفي نفس الوقت بيجيب زحام وتلوث ومشكلات محتاجة حلول.", "ref": "كتاب التقييمات — دراسات، ص.24 — الأداء المنزلي"}, {"q": "تُصنَّف محافظات مصر إلى ...", "opts": ["محافظات الوجه البحري والقبلي والحدودية", "محافظات شمال وجنوب فقط", "محافظات زراعية وصناعية فقط", "محافظات ساحلية وصحراوية فقط"], "a": 0, "hint": "التقسيم الثلاثي المشهور.", "exp": "المحافظات بتنقسم لوجه بحري وقبلي وحدودي.", "ref": "كتاب التقييمات — دراسات، ص.35-37 — الدرس الخامس"}, {"q": "محافظة البحر الأحمر تُعد من محافظات ...", "opts": ["الوجه الحدودي", "الوجه البحري", "الوجه القبلي", "الدلتا"], "a": 0, "hint": "البحر الأحمر بعيد عن الوادي والدلتا.", "exp": "البحر الأحمر محافظة حدودية، مش من الوجه البحري.", "ref": "كتاب التقييمات — دراسات، ص.36 — الدرس الخامس"}]}, {"name": "علم مصر ومصر في العالم", "questions": [{"q": "اللون الأحمر في علم مصر يرمز إلى ...", "opts": ["دم الشهداء", "السلام", "فترات الاستعمار", "الزراعة"], "a": 0, "hint": "اللون الأحمر في أعلى العلم.", "exp": "الأحمر يرمز لدم الشهداء، والأبيض للسلام، والأسود لفترات الاستعمار.", "ref": "كتاب التقييمات — دراسات، ص.44-46 — الوحدة الثالثة، الدرس الأول"}, {"q": "اللون الأبيض في علم مصر يرمز إلى ...", "opts": ["السلام", "دم الشهداء", "فترات الاستعمار", "الصحراء"], "a": 0, "hint": "اللون الهادي في المنتصف.", "exp": "الأبيض يرمز للسلام.", "ref": "كتاب التقييمات — دراسات، ص.47 — نموذج (ج)"}, {"q": "اللون الذي يرمز إلى فترات الاستعمار في علم مصر هو ...", "opts": ["الأسود", "الأحمر", "الأبيض", "الأصفر"], "a": 0, "hint": "اللون الغامق في أسفل العلم.", "exp": "الأسود يرمز لفترات الاستعمار اللي مرت بيها مصر.", "ref": "كتاب التقييمات — دراسات، ص.46 — التقييم الأسبوعي (أ)"}, {"q": "يتوسط علم مصر ... لونه أصفر.", "opts": ["نسر صلاح الدين", "نجمة خماسية", "هلال ونجمة", "شمس مشرقة"], "a": 0, "hint": "شعار موجود في النص.", "exp": "نسر صلاح الدين الذهبي هو الشعار الذي يتوسط العلم.", "ref": "كتاب التقييمات — دراسات، ص.60 — التدريب الشهري"}, {"q": "عدد قارات العالم ...", "opts": ["سبع قارات", "خمس قارات", "ست قارات", "ثماني قارات"], "a": 0, "hint": "آسيا وأفريقيا وأوروبا...", "exp": "الكرة الأرضية فيها سبع قارات.", "ref": "كتاب التقييمات — دراسات، ص.49 — التقييم الأسبوعي (أ)"}, {"q": "أكبر قارات العالم من حيث المساحة هي ...", "opts": ["آسيا", "أفريقيا", "أمريكا الشمالية", "أستراليا"], "a": 0, "hint": "فيها أكبر عدد من السكان كمان.", "exp": "آسيا أكبر القارات مساحةً وسكانًا.", "ref": "كتاب التقييمات — دراسات، ص.63 — السؤال الثالث"}, {"q": "أكبر محيطات العالم هو ...", "opts": ["المحيط الهادي", "المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد الشمالي"], "a": 0, "hint": "بين آسيا وأمريكا.", "exp": "المحيط الهادي هو أكبر المحيطات.", "ref": "كتاب التقييمات — دراسات، ص.60 — التدريب الشهري"}, {"q": "أصغر المحيطات هو ...", "opts": ["المحيط المتجمد الشمالي", "المحيط الهادي", "المحيط الهندي", "المحيط الأطلسي"], "a": 0, "hint": "في أقصى الشمال.", "exp": "المحيط المتجمد الشمالي أصغر المحيطات.", "ref": "كتاب التقييمات — دراسات، ص.48 — السؤال الثالث"}, {"q": "البحر هو ...", "opts": ["مساحة كبيرة من الماء المالح أقل عمقًا من المحيط", "مساحة من الماء العذب داخل اليابس", "جزء من اليابس تحيط به المياه", "نهر كبير يصب في الصحراء"], "a": 0, "hint": "قارنه بالمحيط: أقل عمقًا.", "exp": "البحر مساحة كبيرة من الماء المالح أقل عمقًا من المحيط.", "ref": "كتاب التقييمات — دراسات، ص.51 — السؤال الرابع"}, {"q": "تقع مصر في ...", "opts": ["شمال شرق قارة أفريقيا", "جنوب غرب آسيا", "شمال قارة أوروبا", "وسط أفريقيا"], "a": 0, "hint": "لها سواحل على البحر المتوسط والبحر الأحمر.", "exp": "مصر في شمال شرق أفريقيا، ويحدها المتوسط شمالًا والبحر الأحمر شرقًا.", "ref": "كتاب التقييمات — دراسات، ص.48 — الفترة الثانية"}]}, {"name": "موارد مصر ومعالمها", "questions": [{"q": "يُعد الفحم موردًا ...", "opts": ["طبيعيًا غير متجدد", "بشريًا متجددًا", "صناعيًا مصنوعًا", "زراعيًا متجددًا"], "a": 0, "hint": "الفحم بيتكوّن في ملايين السنين.", "exp": "الفحم مورد طبيعي غير متجدد، لأن مخزونه محدود ولا يتجدد بسرعة.", "ref": "كتاب التقييمات — دراسات، ص.55 — التقييم الأسبوعي (أ)"}, {"q": "الموارد البشرية هي ...", "opts": ["السكان وما لديهم من مهارات وقدرات على العمل", "المعادن والفحم", "الأنهار والبحار", "الأراضي الزراعية"], "a": 0, "hint": "الموارد البشرية مرتبطة بالإنسان نفسه.", "exp": "الموارد البشرية هي قدرات السكان ومهاراتهم وعملهم.", "ref": "كتاب التقييمات — دراسات، ص.53 — الدرس الرابع"}, {"q": "الحياة المستدامة تعني ...", "opts": ["استخدام الموارد بحيث تبقى للأجيال القادمة", "استهلاك كل الموارد بسرعة", "منع استخدام الموارد", "تصدير كل الموارد"], "a": 0, "hint": "يعني نفكر في الأجيال الجاية.", "exp": "الحياة المستدامة هي ترشيد استخدام الموارد وعدم إهدارها.", "ref": "كتاب التقييمات — دراسات، ص.54 — الأداء المنزلي"}, {"q": "يقع دير سانت كاترين في ...", "opts": ["جنوب شبه جزيرة سيناء", "الصحراء الغربية", "الدلتا", "ساحل البحر المتوسط"], "a": 0, "hint": "في الجبال جنوب سيناء.", "exp": "دير سانت كاترين في جنوب سيناء، وهو من أهم المعالم الدينية والتاريخية.", "ref": "كتاب التقييمات — دراسات، ص.59 — نموذج (ب)"}, {"q": "جبل سانت كاترين يوجد في ...", "opts": ["جنوب سيناء", "الصحراء الشرقية", "الصحراء الغربية", "الدلتا"], "a": 0, "hint": "العبارة الشهيرة في الكتاب بتقول إنه في الصحراء الشرقية — وده غلط.", "exp": "جبل سانت كاترين في جنوب سيناء، مش في الصحراء الشرقية.", "ref": "كتاب التقييمات — دراسات، ص.52 — السؤال الرابع"}, {"q": "تم بناء برج القاهرة في عهد الرئيس ...", "opts": ["جمال عبد الناصر", "محمد أنور السادات", "محمد حسني مبارك", "محمد نجيب"], "a": 0, "hint": "افتُتح في الستينيات.", "exp": "برج القاهرة اتبنى في عهد الرئيس جمال عبد الناصر.", "ref": "كتاب التقييمات — دراسات، ص.59 — نموذج (ب)"}, {"q": "السياحة من مصادر الدخل المهمة لأنها توفر ...", "opts": ["عملة أجنبية وفرص عمل", "مياهًا عذبة", "أراضي زراعية جديدة", "فحمًا ومحروقات"], "a": 0, "hint": "السائح بيصرف بالعملة الصعبة.", "exp": "السياحة بتوفر عملة أجنبية وفرص عمل وتحريك الاقتصاد.", "ref": "كتاب التقييمات — دراسات، ص.57 — السؤال الثالث"}, {"q": "التعامل الصحيح مع السائحين الوافدين إلى بلدنا هو ...", "opts": ["الترحيب بهم وحسن معاملتهم", "عدم التعامل معهم", "رفض تقديم أي معلومات", "معاملتهم بشكل غير ودود"], "a": 0, "hint": "السياحة محتاجة حسن استقبال.", "exp": "الترحيب وحسن المعاملة بيشجع السياحة وبيعكس صورة جيدة عن مصر.", "ref": "كتاب التقييمات — دراسات، ص.57 — تصويب الخطأ"}, {"q": "للتكنولوجيا دور في التعرف على المعالم التاريخية، مثل ...", "opts": ["الجولات الافتراضية والخرائط الرقمية", "حساب عدد السكان", "قياس درجة الحرارة", "زراعة الأرض"], "a": 0, "hint": "تقدر تزور مكان من بيتك.", "exp": "الجولات الافتراضية والخرائط الرقمية بتعرّفنا بالمعالم التاريخية.", "ref": "كتاب التقييمات — دراسات، ص.58 — السؤال الثالث"}, {"q": "وفرة المياه العذبة والتربة الخصبة في مصر قديمًا أدت إلى ...", "opts": ["استقرار المصري القديم وقيام الزراعة", "هجرة المصريين خارج مصر", "بناء المدن في الصحراء فقط", "وقف الزراعة"], "a": 0, "hint": "الناس بتبني حضارتها جانب المية والأرض الخصبة.", "exp": "وفرة المياه والتربة الخصبة ساعدت على الاستقرار والزراعة وقيام الحضارة.", "ref": "كتاب التقييمات — دراسات، ص.41 — السؤال السادس"}]}], "challenge": [{"q": "خريطة مقياس رسمها ١ سم : ٥٠ كم، والمسافة بين مدينتين عليها ٤ سم ونصف. ما المسافة الحقيقية؟", "opts": ["٢٢٥ كم", "٢٠٠ كم", "٢٥٠ كم", "٤٥٠ كم"], "a": 0, "hint": "٤ سم = ٢٠٠ كم، ونص سم = ٢٥ كم.", "exp": "٤٫٥ × ٥٠ = ٢٢٥ كم.", "ref": "كتاب التقييمات — دراسات، ص.8 — مقياس الرسم"}, {"q": "لو حصل تعارض بين شائعة منتشرة ومعلومة من مصدر رسمي، فالأصح ...", "opts": ["الأخذ بالمصدر الرسمي والتحقق قبل النشر", "الأخذ بالشائعة لأنها أسرع انتشارًا", "الأخذ برأي الأغلبية بدون تحقق", "نشر الاثنين معًا"], "a": 0, "hint": "الشائعة مش مصدر موثوق.", "exp": "المصدر الرسمي الموثق هو المرجع، ولازم نتحقق قبل النشر.", "ref": "كتاب التقييمات — دراسات، ص.13-15 — المصادر والشائعات"}, {"q": "لماذا لا يصح وصف البحر الأحمر بأنه من محافظات الوجه البحري؟", "opts": ["لأنه محافظة حدودية بعيدة عن الوادي والدلتا", "لأن البحر الأحمر نهر وليس محافظة", "لأنه في قارة أخرى", "لأنه لا يوجد به سكان"], "a": 0, "hint": "الوجه البحري معناه الدلتا وشمال الوادي.", "exp": "محافظات الوجه البحري في الدلتا وشمال الوادي، والبحر الأحمر محافظة حدودية.", "ref": "كتاب التقييمات — دراسات، ص.36 — الدرس الخامس"}, {"q": "مدينة تعرضت للتدمير وأُعيد بناؤها، وأصبحت مركزًا صناعيًا على قناة السويس. هي ...", "opts": ["السويس", "المنيا", "أسوان", "الإسكندرية"], "a": 0, "hint": "المدينة اللي على رأس الخليج.", "exp": "السويس تعرضت للتدمير عام ١٩٧٣ وأُعيد بناؤها وأصبحت مركزًا صناعيًا.", "ref": "كتاب التقييمات — دراسات، ص.25 — نموذج (ب)"}, {"q": "أي مما يلي يُعد موردًا بشريًا وليس طبيعيًا؟", "opts": ["مهارات العمال والمهندسين", "الفحم", "المياه العذبة", "الأراضي الزراعية"], "a": 0, "hint": "الموارد البشرية مرتبطة بالإنسان.", "exp": "مهارات العمال والمهندسين موارد بشرية، أما الفحم والمياه والأرض فموارد طبيعية.", "ref": "كتاب التقييمات — دراسات، ص.53 — الدرس الرابع"}]};
+const KEY = "fikra_assess_" + DATA.id;
+let state = null;
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function beep(freq,dur,type){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;window._ac=window._ac||new C();const ac=window._ac;const o=ac.createOscillator();const g=ac.createGain();o.type=type||'sine';o.frequency.value=freq;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
+function sndOk(){beep(880,.12);setTimeout(()=>beep(1180,.14),110)}
+function sndBad(){beep(220,.22,'square')}
+function sndDone(){[660,880,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*130))}
+
+function loadBest(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function saveBest(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+
+function buildDots(){const d=$('dots');d.innerHTML='';for(let i=0;i<DATA.stages.length;i++){d.appendChild(document.createElement('i'))}}
+function paintDots(){const d=$('dots').children;for(let i=0;i<d.length;i++){d[i].className=i<state.stageIndex?'done':(i===state.stageIndex?'on':'')}}
+
+function start(){
+  state={items:[],i:0,stageIndex:0,answers:[],started:Date.now()};
+  DATA.stages.forEach((st,si)=>{
+    st.questions.forEach(q=>{
+      const sh=shuffle(q.opts.map((_,k)=>k));
+      state.items.push({q:q.q,opts:sh.map(k=>q.opts[k]),a:sh.indexOf(q.a),hint:q.hint,exp:q.exp,ref:q.ref,stage:si,stageName:st.name});
+    });
+  });
+  state.answers=new Array(state.items.length).fill(null);
+  $('screen-start').classList.add('hide');
+  $('screen-quiz').classList.remove('hide');
+  buildDots();render();
+}
+
+function current(){return state.items[state.i]}
+
+function render(){
+  const it=current();
+  state.stageIndex=it.stage;
+  $('stage-name').textContent='المرحلة '+(it.stage+1)+' — '+it.stageName;
+  $('q-counter').textContent='سؤال '+(state.i+1)+' من '+state.items.length;
+  $('prog').style.width=(state.i/state.items.length*100)+'%';
+  paintDots();
+  $('q-text').textContent=it.q;
+  const qd=(DATA.lang==='en')?'ltr':'rtl';
+  $('q-text').dir=qd;$('q-text').style.textAlign=(DATA.lang==='en')?'left':'right';
+  $('q-ref').textContent='';
+  $('feedback').innerHTML='';
+  $('btn-next').disabled=true;
+  $('btn-next').textContent=(state.i===state.items.length-1)?'أنهِ الاختبار وعرض التقرير':'التالي';
+  const box=$('options');box.innerHTML='';
+  const ans=state.answers[state.i];
+  it.opts.forEach((o,k)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;b.dataset.k=k;
+    if(DATA.lang==='en'){b.dir='ltr';b.style.textAlign='left'}
+    if(ans&&ans.picked===k){b.classList.add(ans.correct?'ok':'bad');b.disabled=true}
+    else if(ans&&ans.locked){b.disabled=true}
+    b.onclick=()=>pick(k);
+    box.appendChild(b);
+  });
+  if(ans&&ans.locked){
+    $('btn-next').disabled=false;
+    if(ans.correct){$('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>'}
+    else{$('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>'}
+    $('q-ref').textContent='المرجع: '+it.ref;
+  }
+}
+
+function pick(k){
+  const it=current();const ans=state.answers[state.i];
+  if(ans&&ans.locked)return;
+  const correct=(k===it.a);
+  const btn=$('options').querySelector('[data-k="'+k+'"]');
+  if(!ans){
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:1};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة.</span> '+it.exp+'</div>';
+      $('q-ref').textContent='المرجع: '+it.ref;
+      $('btn-next').disabled=false;
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:false,tries:1};
+      sndBad();btn.classList.add('bad');btn.disabled=true;
+      $('feedback').innerHTML='<div class="hint"><b>مش صح.</b> جرّب تاني.<br>تلميح: '+it.hint+'</div>';
+    }
+  }else{
+    if(correct){
+      state.answers[state.i]={picked:k,correct:true,locked:true,tries:2};
+      sndOk();btn.classList.add('ok');lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="good">إجابة صحيحة من المحاولة التانية.</span> '+it.exp+'</div>';
+    }else{
+      state.answers[state.i]={picked:k,correct:false,locked:true,tries:2};
+      sndBad();btn.classList.add('bad');
+      const c=$('options').querySelector('[data-k="'+it.a+'"]');if(c)c.classList.add('ok');
+      lockAll();
+      $('feedback').innerHTML='<div class="exp"><span class="wrong">الإجابة الصحيحة: '+it.opts[it.a]+'</span><br>'+it.exp+'</div>';
+    }
+    $('q-ref').textContent='المرجع: '+it.ref;
+    $('btn-next').disabled=false;
+  }
+}
+function lockAll(){[...$('options').children].forEach(b=>b.disabled=true)}
+
+function next(){
+  if(state.i<state.items.length-1){state.i++;render();window.scrollTo(0,0)}
+  else finish();
+}
+
+function finish(){
+  $('prog').style.width='100%';
+  const total=state.items.length;
+  const firstTry=state.answers.filter(a=>a&&a.correct&&a.tries===1).length;
+  const afterRetry=state.answers.filter(a=>a&&a.correct&&a.tries===2).length;
+  const wrong=state.answers.filter(a=>a&&!a.correct).length;
+  const secs=Math.round((Date.now()-state.started)/1000);
+  const pct=Math.round((firstTry+afterRetry)/total*100);
+  const stages=DATA.stages.map((st,si)=>{
+    const idx=state.items.map((it,i)=>it.stage===si?i:-1).filter(i=>i>=0);
+    const ok=idx.filter(i=>state.answers[i]&&state.answers[i].correct).length;
+    return {name:st.name,ok:ok,total:idx.length};
+  });
+  const best=loadBest();
+  if(!best||firstTry>best.firstTry)saveBest({date:new Date().toISOString(),firstTry:firstTry,afterRetry:afterRetry,wrong:wrong,total:total,secs:secs});
+  sndDone();
+  const weak=stages.filter(s=>s.ok<s.total).map(s=>s.name+' ('+s.ok+'/'+s.total+')');
+  let reviewHtml='';
+  state.items.forEach((it,i)=>{
+    const a=state.answers[i];
+    if(a&&!a.correct){
+      reviewHtml+='<div class="review-item"><div class="rq">'+(i+1)+'. '+it.q+'</div>'+
+      '<div class="wrong">إجابتك: '+it.opts[a.picked]+'</div>'+
+      '<div class="good">الصحيح: '+it.opts[it.a]+'</div>'+
+      '<div style="color:#cbbf9f;font-size:.9rem">'+it.exp+'</div>'+
+      '<div class="ref">'+it.ref+'</div></div>';
+    }
+  });
+  if(!reviewHtml)reviewHtml='<p class="good">مفيش أخطاء — ممتاز!</p>';
+  $('screen-quiz').classList.add('hide');
+  const e=$('screen-end');e.classList.remove('hide');
+  e.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">التقرير النهائي</h2>'+
+   '<div class="grid"><div class="stat"><b>'+firstTry+'</b>صح من أول مرة</div>'+
+   '<div class="stat"><b>'+afterRetry+'</b>صح بعد المحاولة التانية</div>'+
+   '<div class="stat"><b>'+wrong+'</b>خطأ</div>'+
+   '<div class="stat"><b>'+pct+'%</b>النسبة</div></div>'+
+   '<p style="margin-top:10px;color:#cbbf9f">الوقت: '+Math.floor(secs/60)+' د '+(secs%60)+' ث</p>'+
+   '<table><tr><th>المرحلة</th><th>النتيجة</th></tr>'+stages.map(s=>'<tr><td>'+s.name+'</td><td>'+s.ok+' / '+s.total+'</td></tr>').join('')+'</table>'+
+   '<p style="margin-top:12px;text-align:right"><b>تقرير ولي الأمر:</b> '+(pct>=85?'مستوى ممتاز، فهم قوي للمنهج.':pct>=70?'مستوى جيد، محتاج مراجعة نقاط محددة.':'محتاج مراجعة، خصوصًا المراحل الضعيفة.')+
+   (weak.length?' نقاط تحتاج مراجعة: '+weak.join('، ')+'.':'')+'</p></div>'+
+   '<div class="card"><h3 style="color:var(--gold2)">مراجعة الأخطاء</h3>'+reviewHtml+'</div>'+
+   '<div class="card center"><button class="btn" onclick="location.reload()">إعادة الاختبار</button>'+
+   '<button class="btn ghost" onclick="startChallenge()">تحدي العباقرة (منفصل عن الدرجة)</button>'+
+   '<a class="btn ghost" href="index.html">الرئيسية</a></div>';
+  window.scrollTo(0,0);
+}
+
+function startChallenge(){
+  const ch=DATA.challenge||[];
+  $('screen-end').classList.add('hide');
+  const c=$('screen-challenge');c.classList.remove('hide');
+  if(!ch.length){c.innerHTML='<div class="card">مفيش تحدي إضافي للمادة دي.</div>';return}
+  let ci=0,score=0;
+  function renderCh(){
+    if(ci>=ch.length){
+      c.innerHTML='<div class="card center"><h2 style="color:var(--gold2)">تحدي العباقرة</h2><p style="font-size:1.4rem;margin:10px 0">'+score+' / '+ch.length+'</p><p style="color:#cbbf9f">تحدٍّ إضافي، مش داخل في درجة الاختبار.</p><a class="btn" href="index.html">الرئيسية</a><button class="btn ghost" onclick="location.reload()">إعادة</button></div>';
+      return;
+    }
+    const q=ch[ci];
+    c.innerHTML='<div class="card"><div class="row"><span>تحدي العباقرة</span><span>'+(ci+1)+' / '+ch.length+'</span></div>'+
+      '<div class="q">'+q.q+'</div><div id="chopts"></div><div id="chfb"></div><div class="ref">'+q.ref+'</div></div>';
+    const box=$('chopts');
+    q.opts.forEach((o,k)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{
+        [...box.children].forEach(x=>x.disabled=true);
+        if(k===q.a){score++;b.classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="good">صح.</span> '+q.exp+'</div>';beep(900,.12)}
+        else{b.classList.add('bad');box.children[q.a].classList.add('ok');$('chfb').innerHTML='<div class="exp"><span class="wrong">الصحيح: '+q.opts[q.a]+'</span><br>'+q.exp+'</div>';beep(220,.2,'square')}
+        const nb=document.createElement('button');nb.className='btn';nb.textContent='التالي';nb.onclick=()=>{ci++;renderCh()};$('chfb').appendChild(nb);
+      };
+      box.appendChild(b);
+    });
+  }
+  renderCh();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const best=loadBest();
+  if(best)$('start-best').textContent=best.firstTry+'/'+best.total;
+  $('btn-start').onclick=start;
+  $('btn-next').onclick=next;
+  $('btn-reset').onclick=()=>{localStorage.removeItem(KEY);$('start-best').textContent='—'};
+});
+</script>
+</body>
+</html>
